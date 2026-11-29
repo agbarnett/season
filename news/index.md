@@ -1,6 +1,6 @@
 # Changelog
 
-## season 0.3.16.9000
+## season 1.0.0
 
 - Added a `NEWS.md` file to track changes to the package.
 

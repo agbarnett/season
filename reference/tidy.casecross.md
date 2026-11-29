@@ -39,6 +39,10 @@ tidy(x, exponentiate, conf.int, conf.level, ...)
   For [`tidy()`](https://generics.r-lib.org/reference/tidy.html),
   additional arguments passed to `summary(x, ...)`. Otherwise ignored.
 
+## Value
+
+A tibble with the coefficient estimates
+
 ## Examples
 
 ``` r

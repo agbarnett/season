@@ -1,9 +1,9 @@
 # Plot the region of the third-order moment outside the test limits
 
-Returns a ggplot contour plot of the third-order moment region that
-exceeds the bootstrap test limits computed by
-[`nonlintest()`](nonlintest.md). Returns `NULL` invisibly with an
-informational message if no points exceed the limits.
+Returns a ggplot tile plot of the third-order moment region that exceeds
+the bootstrap test limits computed by [`nonlintest()`](nonlintest.md).
+Returns `NULL` invisibly with an informational message if no points
+exceed the limits.
 
 ## Usage
 
@@ -24,8 +24,8 @@ autoplot(object, ...)
 
 ## Value
 
-a ggplot contour plot, or `NULL` invisibly when no points exceed the
-test limits.
+a ggplot tile plot, or `NULL` invisibly when no points exceed the test
+limits.
 
 ## See also
 

@@ -60,375 +60,18 @@ ggplot(
   geom_line() +
   scale_x_continuous(
     breaks = Januarys,
-    labels = years
+    labels = years,
+    expand = 0
   ) +
   labs(
     x = "Time",
     y = "Daily number of CVD deaths"
-  )
+  ) +
+  theme_bw() +
+  theme(panel.grid.minor = element_blank())
 ```
 
 ![](season-vignette_files/figure-html/lineplot-time-1.png)
-
-``` r
-
-theme_bw() +
-  theme(panel.grid.minor = element_blank())
-#> <theme> List of 144
-#>  $ line                            : <ggplot2::element_line>
-#>   ..@ colour       : chr "black"
-#>   ..@ linewidth    : num 0.5
-#>   ..@ linetype     : num 1
-#>   ..@ lineend      : chr "butt"
-#>   ..@ linejoin     : chr "round"
-#>   ..@ arrow        : logi FALSE
-#>   ..@ arrow.fill   : chr "black"
-#>   ..@ inherit.blank: logi TRUE
-#>  $ rect                            : <ggplot2::element_rect>
-#>   ..@ fill         : chr "white"
-#>   ..@ colour       : chr "black"
-#>   ..@ linewidth    : num 0.5
-#>   ..@ linetype     : num 1
-#>   ..@ linejoin     : chr "round"
-#>   ..@ inherit.blank: logi TRUE
-#>  $ text                            : <ggplot2::element_text>
-#>   ..@ family       : chr ""
-#>   ..@ face         : chr "plain"
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : chr "black"
-#>   ..@ size         : num 11
-#>   ..@ hjust        : num 0.5
-#>   ..@ vjust        : num 0.5
-#>   ..@ angle        : num 0
-#>   ..@ lineheight   : num 0.9
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 0 0 0 0
-#>   ..@ debug        : logi FALSE
-#>   ..@ inherit.blank: logi TRUE
-#>  $ title                           : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : NULL
-#>   ..@ vjust        : NULL
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : NULL
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ point                           : <ggplot2::element_point>
-#>   ..@ colour       : chr "black"
-#>   ..@ shape        : num 19
-#>   ..@ size         : num 1.5
-#>   ..@ fill         : chr "white"
-#>   ..@ stroke       : num 0.5
-#>   ..@ inherit.blank: logi TRUE
-#>  $ polygon                         : <ggplot2::element_polygon>
-#>   ..@ fill         : chr "white"
-#>   ..@ colour       : chr "black"
-#>   ..@ linewidth    : num 0.5
-#>   ..@ linetype     : num 1
-#>   ..@ linejoin     : chr "round"
-#>   ..@ inherit.blank: logi TRUE
-#>  $ geom                            : <ggplot2::element_geom>
-#>   ..@ ink        : chr "black"
-#>   ..@ paper      : chr "white"
-#>   ..@ accent     : chr "#3366FF"
-#>   ..@ linewidth  : num 0.5
-#>   ..@ borderwidth: num 0.5
-#>   ..@ linetype   : int 1
-#>   ..@ bordertype : int 1
-#>   ..@ family     : chr ""
-#>   ..@ fontsize   : num 3.87
-#>   ..@ pointsize  : num 1.5
-#>   ..@ pointshape : num 19
-#>   ..@ colour     : NULL
-#>   ..@ fill       : NULL
-#>  $ spacing                         : 'simpleUnit' num 5.5points
-#>   ..- attr(*, "unit")= int 8
-#>  $ margins                         : <ggplot2::margin> num [1:4] 5.5 5.5 5.5 5.5
-#>  $ aspect.ratio                    : NULL
-#>  $ axis.title                      : NULL
-#>  $ axis.title.x                    : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : NULL
-#>   ..@ vjust        : num 1
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 2.75 0 0 0
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.title.x.top                : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : NULL
-#>   ..@ vjust        : num 0
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 0 0 2.75 0
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.title.x.bottom             : NULL
-#>  $ axis.title.y                    : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : NULL
-#>   ..@ vjust        : num 1
-#>   ..@ angle        : num 90
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 0 2.75 0 0
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.title.y.left               : NULL
-#>  $ axis.title.y.right              : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : NULL
-#>   ..@ vjust        : num 1
-#>   ..@ angle        : num -90
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 0 0 0 2.75
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.text                       : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : chr "#4D4D4DFF"
-#>   ..@ size         : 'rel' num 0.8
-#>   ..@ hjust        : NULL
-#>   ..@ vjust        : NULL
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : NULL
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.text.x                     : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : NULL
-#>   ..@ vjust        : num 1
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 2.2 0 0 0
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.text.x.top                 : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : NULL
-#>   ..@ vjust        : num 0
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 0 0 2.2 0
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.text.x.bottom              : NULL
-#>  $ axis.text.y                     : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : num 1
-#>   ..@ vjust        : NULL
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 0 2.2 0 0
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.text.y.left                : NULL
-#>  $ axis.text.y.right               : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : num 0
-#>   ..@ vjust        : NULL
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 0 0 0 2.2
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.text.theta                 : NULL
-#>  $ axis.text.r                     : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : num 0.5
-#>   ..@ vjust        : NULL
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> num [1:4] 0 2.2 0 2.2
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.ticks                      : <ggplot2::element_line>
-#>   ..@ colour       : chr "#333333FF"
-#>   ..@ linewidth    : NULL
-#>   ..@ linetype     : NULL
-#>   ..@ lineend      : NULL
-#>   ..@ linejoin     : NULL
-#>   ..@ arrow        : logi FALSE
-#>   ..@ arrow.fill   : chr "#333333FF"
-#>   ..@ inherit.blank: logi TRUE
-#>  $ axis.ticks.x                    : NULL
-#>  $ axis.ticks.x.top                : NULL
-#>  $ axis.ticks.x.bottom             : NULL
-#>  $ axis.ticks.y                    : NULL
-#>  $ axis.ticks.y.left               : NULL
-#>  $ axis.ticks.y.right              : NULL
-#>  $ axis.ticks.theta                : NULL
-#>  $ axis.ticks.r                    : NULL
-#>  $ axis.minor.ticks.x.top          : NULL
-#>  $ axis.minor.ticks.x.bottom       : NULL
-#>  $ axis.minor.ticks.y.left         : NULL
-#>  $ axis.minor.ticks.y.right        : NULL
-#>  $ axis.minor.ticks.theta          : NULL
-#>  $ axis.minor.ticks.r              : NULL
-#>  $ axis.ticks.length               : 'rel' num 0.5
-#>  $ axis.ticks.length.x             : NULL
-#>  $ axis.ticks.length.x.top         : NULL
-#>  $ axis.ticks.length.x.bottom      : NULL
-#>  $ axis.ticks.length.y             : NULL
-#>  $ axis.ticks.length.y.left        : NULL
-#>  $ axis.ticks.length.y.right       : NULL
-#>  $ axis.ticks.length.theta         : NULL
-#>  $ axis.ticks.length.r             : NULL
-#>  $ axis.minor.ticks.length         : 'rel' num 0.75
-#>  $ axis.minor.ticks.length.x       : NULL
-#>  $ axis.minor.ticks.length.x.top   : NULL
-#>  $ axis.minor.ticks.length.x.bottom: NULL
-#>  $ axis.minor.ticks.length.y       : NULL
-#>  $ axis.minor.ticks.length.y.left  : NULL
-#>  $ axis.minor.ticks.length.y.right : NULL
-#>  $ axis.minor.ticks.length.theta   : NULL
-#>  $ axis.minor.ticks.length.r       : NULL
-#>  $ axis.line                       : <ggplot2::element_blank>
-#>  $ axis.line.x                     : NULL
-#>  $ axis.line.x.top                 : NULL
-#>  $ axis.line.x.bottom              : NULL
-#>  $ axis.line.y                     : NULL
-#>  $ axis.line.y.left                : NULL
-#>  $ axis.line.y.right               : NULL
-#>  $ axis.line.theta                 : NULL
-#>  $ axis.line.r                     : NULL
-#>  $ legend.background               : <ggplot2::element_rect>
-#>   ..@ fill         : NULL
-#>   ..@ colour       : logi NA
-#>   ..@ linewidth    : NULL
-#>   ..@ linetype     : NULL
-#>   ..@ linejoin     : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ legend.margin                   : NULL
-#>  $ legend.spacing                  : 'rel' num 2
-#>  $ legend.spacing.x                : NULL
-#>  $ legend.spacing.y                : NULL
-#>  $ legend.key                      : NULL
-#>  $ legend.key.size                 : 'simpleUnit' num 1.2lines
-#>   ..- attr(*, "unit")= int 3
-#>  $ legend.key.height               : NULL
-#>  $ legend.key.width                : NULL
-#>  $ legend.key.spacing              : NULL
-#>  $ legend.key.spacing.x            : NULL
-#>  $ legend.key.spacing.y            : NULL
-#>  $ legend.key.justification        : NULL
-#>  $ legend.frame                    : NULL
-#>  $ legend.ticks                    : NULL
-#>  $ legend.ticks.length             : 'rel' num 0.2
-#>  $ legend.axis.line                : NULL
-#>  $ legend.text                     : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : 'rel' num 0.8
-#>   ..@ hjust        : NULL
-#>   ..@ vjust        : NULL
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : NULL
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ legend.text.position            : NULL
-#>  $ legend.title                    : <ggplot2::element_text>
-#>   ..@ family       : NULL
-#>   ..@ face         : NULL
-#>   ..@ italic       : chr NA
-#>   ..@ fontweight   : num NA
-#>   ..@ fontwidth    : num NA
-#>   ..@ colour       : NULL
-#>   ..@ size         : NULL
-#>   ..@ hjust        : num 0
-#>   ..@ vjust        : NULL
-#>   ..@ angle        : NULL
-#>   ..@ lineheight   : NULL
-#>   ..@ margin       : NULL
-#>   ..@ debug        : NULL
-#>   ..@ inherit.blank: logi TRUE
-#>  $ legend.title.position           : NULL
-#>  $ legend.position                 : chr "right"
-#>  $ legend.position.inside          : NULL
-#>  $ legend.direction                : NULL
-#>  $ legend.byrow                    : NULL
-#>  $ legend.justification            : chr "center"
-#>  $ legend.justification.top        : NULL
-#>  $ legend.justification.bottom     : NULL
-#>  $ legend.justification.left       : NULL
-#>  $ legend.justification.right      : NULL
-#>  $ legend.justification.inside     : NULL
-#>   [list output truncated]
-#>  @ complete: logi TRUE
-#>  @ validate: logi TRUE
-```
 
 ### Daily deaths and temperatures plot
 
@@ -481,8 +124,8 @@ alive, but dies in hospital some days later. To account for this we
 include a lag of 14 days. By using a lagged temperature we lose a few
 observations at the start of the data, because we do not have
 temperature data from the year 1986. We use the
-`[dlnm](https://cran.r-project.org/web/packages/dlnm/index.html)`
-library to create the non-linear and lagged spline basis.
+[`dlnm`](https://CRAN.R-project.org/package=dlnm) library to create the
+non-linear and lagged spline basis.
 
 We include a categorical variable of day of the week, because there is
 evidence that deaths vary by day of the week.
@@ -737,14 +380,14 @@ summary(ns.season)
 #> Number of MCMC samples = 1501
 #> 
 #> Standard deviations
-#> Residual, mean=113.402, 95% CI [100.492, 127.221]
+#> Residual, mean=112.558, 95% CI [99.5543, 126.793]
 #> Cycle=12
-#> Season, mean=0.157644, 95% CI [0.0446635, 0.319579]
+#> Season, mean=0.178266, 95% CI [0.046364, 0.381692]
 #> 
 #> Phase and amplitude
 #> Cycle=12
-#> Amplitude, mean=205.995, 95% CI [180.267, 233.145]
-#> Phase (radians), mean=0.69756, 95% CI [0.579905, 0.829052]
+#> Amplitude, mean=207.576, 95% CI [183.021, 232.673]
+#> Phase (radians), mean=0.693658, 95% CI [0.573692, 0.817381]
 plot(ns.season)
 ```
 
@@ -814,16 +457,16 @@ ntest.residuals
 #> Largest positive difference at lags:
 #> 4 4 
 #> Size of largest largest difference:
-#> 402602.8 
+#> 387738.8 
 #> Largest negative difference at lags:
 #> 0 2 
 #> Size of largest negative difference:
-#> -689838.6 
+#> -676365.8 
 #> 
 #> Bootstrap test of non-linearity using the third-order moment
 #> Statistics for areas outside test limits:
 #> observed     obs/SD     median-null    95%-null    p-value
-#> 2961568 7.056636 283627.3 1253176 0
+#> 2825518 7.180007 283324.3 1189583 0
 ```
 
 There is evidence of remaining non-linearity in the residuals at lags of
@@ -831,30 +474,16 @@ There is evidence of remaining non-linearity in the residuals at lags of
 
 ``` r
 
-plot <- plot(
+plot <- autoplot(
   ntest.residuals,
   plot = FALSE
 )
-#> Warning: `plot.nonlintest()` was deprecated in season 0.3.17.
-#> Use `autoplot()` for a ggplot object you can extend:
-#> ℹ  autoplot(x) + ggplot2::theme_bw()
-#> This warning is displayed once per session.
-#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-#> generated.
-#> Warning: The `plot` argument of `plot.nonlintest()` is deprecated as of season 0.3.17.
-#> ℹ Assign the return value of `autoplot(x)` instead.
-#> This warning is displayed once per session.
-#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-#> generated.
 plot +
-  scale_x_continuous(breaks = 0:12) +
-  scale_y_continuous(breaks = 0:12) +
   theme_bw() +
   labs(
     x = "Lag 1 (months)",
     y = "Lag 2 (months)"
-  ) +
-  theme(panel.grid.minor = element_blank())
+  ) 
 ```
 
 ![](season-vignette_files/figure-html/plot-non-linear-resid-1.png)

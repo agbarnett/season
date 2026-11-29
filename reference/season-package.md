@@ -41,6 +41,6 @@ Useful links:
 
 Adrian Barnett <a.barnett@qut.edu.au>  
 Peter Baker  
-Oliver Hughes
+Nicholas Tierney
 
 Maintainer: Adrian Barnett <a.barnett@qut.edu.au>

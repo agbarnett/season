@@ -19,6 +19,10 @@ glance(x, ...)
 
   other arguments passed to methods.
 
+## Value
+
+A tibble with the one line summary
+
 ## Examples
 
 ``` r

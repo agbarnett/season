@@ -26,3 +26,7 @@ augment(x, ...)
 - ...:
 
   Addition arguments to augment method.
+
+## Value
+
+A tibble with the model object
