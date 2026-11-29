@@ -107,7 +107,7 @@ plot.monthglm <- function(
     lines(c(1, 12), c(1, 1), lty = 2) # reference list
     points(x$call$refmonth, 1) # reference point
   }
-  par(op) # restore graphic settings
+  on.exit(par(op)) # restore graphic settings
 }
 
 #' Plot the monthly estimates from [monthglm()]

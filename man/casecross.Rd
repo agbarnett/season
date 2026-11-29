@@ -137,7 +137,7 @@ summary(model3)
 Janes, H., Sheppard, L., Lumley, T. (2005) Case-crossover
 analyses of air pollution exposure data: Referent selection strategies and
 their implications for bias. \emph{Epidemiology} 16(6), 717--726.
-\doi{doi:10.1097/01.ede.0000181315.18836.9d.}
+\doi{doi:10.1097/01.ede.0000181315.18836.9d}
 
 Barnett, A.G., Dobson, A.J. (2010) \emph{Analysing Seasonal Health Data}.
 Springer. \doi{doi:10.1007/978-3-642-10748-1}

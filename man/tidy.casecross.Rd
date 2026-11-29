@@ -24,6 +24,9 @@ Defaults to 0.95, which corresponds to a 95 percent confidence interval.}
 \item{...}{For \code{tidy()}, additional arguments passed to \code{summary(x, ...)}.
 Otherwise ignored.}
 }
+\value{
+A tibble with the coefficient estimates
+}
 \description{
 This implements the tidy method for \code{\link[broom:tidy.coxph]{broom::tidy.coxph()}}.
 }

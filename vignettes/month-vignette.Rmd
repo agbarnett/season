@@ -13,6 +13,7 @@ vignette: >
 #| label: setup
 #| include: FALSE
 knitr::opts_chunk$set(
+  dpi = 300,
   collapse = TRUE,
   comment = "#>"
 )
@@ -33,6 +34,8 @@ First we load the data and then use `ggplot2` to draw a lineplot of the monthly 
 
 ```{r}
 #| label: plot-cvd-yearmon-cvd
+#| fig-width: 5
+#| fig-height: 5
 ggplot(CVD, aes(x = yrmon, y = cvd)) +
   geom_line(colour = 'darkred', linewidth = 1.05) +
   labs(
@@ -50,6 +53,8 @@ In the first model, we treat each month as a separate category with a fixed para
 
 ```{r}
 #| label: month-fixed-effect
+#| fig-width: 5
+#| fig-height: 5
 model1 <- monthglm(
   formula = cvd ~ 1,
   data = CVD,
@@ -58,7 +63,7 @@ model1 <- monthglm(
   offsetmonth = TRUE,
   refmonth = 6
 )
-plot(model1, ylab = 'Rate ratio')
+autoplot(model1, ylab = 'Rate ratio')
 ```
 
 The outcome is counts, so it is best to use a Poisson distribution. Using the `family = quasipoisson` instead of `family = poisson` accounts for any over-dispersion in the data, where the variance in counts is greater than the mean. Without acknowledging this over-dispersion, the confidence intervals for the estimated effects would be too narrow. You can see this if you change the `quasipoisson` to `poisson`.
@@ -78,7 +83,7 @@ To fit the random effects model we switch to a Bayesian approach using the `nimb
 ```{r}
 #| label: code-random-month
 code_random_month <- nimbleCode({
-  ## Likelihood
+  # Likelihood
   for (i in 1:N) {
     # loop through time
     cvd[i] ~ dpois(mu[i])
@@ -111,10 +116,9 @@ constants <- list(
   # scaled to per 100,000 people
   offset = CVD$pop / 100000,
   # scaled to per 30 days
-  n_days_month = (CVD$n_days_month) / 30
+  n_days_month = (CVD$ndaysmonth) / 30
 )
 data <- list(cvd = CVD$cvd)
-
 ```
 
 Next we create the initial values to get the chains started, using an estimate of the mean for the intercept.
@@ -128,7 +132,7 @@ inits <- list(
 )
 ```
 
-Next we run the Markov chain Monte Carlo (MCMC) estimates using two chains. We plot the samples for both chains for the intercept as a quick check that the estimates have converged.
+Then we set up the model and run the model. 
 
 ```{r}
 #| label: run-mcmc
@@ -158,15 +162,19 @@ mcmc_random <- nimbleMCMC(
   setSeed = c(1, 2), 
   WAIC = TRUE
 )
-# check chains for intercept
-plot(mcmc_random$samples$chain1[, 1], type = 'l')
-lines(mcmc_random$samples$chain2[, 1], type = 'l', col = 'red')
+# check chains for intercept - commented out because of file size for CRAN
+#plot(mcmc_random$samples$chain1[, 1], type = 'l')
+#lines(mcmc_random$samples$chain2[, 1], type = 'l', col = 'red')
 ```
+
+The next stage is to plot the Markov chain Monte Carlo (MCMC) estimates for the two chains. However, this is skipped in this vignette because the file size is too large.
 
 Next we plot the estimated month effect with the 95% credible intervals.
 
 ```{r}
 #| label: plot-month-effect
+#| fig-width: 5
+#| fig-height: 5
 # prepare estimates for plot
 to_plot <- as.data.frame(mcmc_random$summary$all.chains) |>
   rownames_to_column() |>
@@ -194,7 +202,6 @@ ggplot(
   scale_x_continuous(breaks = 1:12, labels = month.letter) +
   theme_bw() +
   theme(panel.grid.minor = element_blank())
-
 ```
 
 This approach can be described as a `global smooth' because we applied a shrinkage factor to all months equally using the Normal distribution.
@@ -210,7 +217,6 @@ neighbours <- toeplitz(c(NA, 1, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA))
 neighbours[1, 12] <- neighbours[12, 1] <- 1 
 neighbours
 adj <- createAdj(neighbours)
-adj
 ```
 
 In the 12 by 12 matrix, each month has two neighbours. The `createAdj` function is to create the adjacency matrix needed for the spatial CAR function, where CAR stands for conditional autoregressive. In this case the autoregression will be applied to neighbouring months to create the smooth.
@@ -218,7 +224,7 @@ In the 12 by 12 matrix, each month has two neighbours. The `createAdj` function 
 ```{r}
 #| label: neighbour-nimble
 code_neighbour_month <- nimbleCode({
-  ## Likelihood
+  # Likelihood
   for (i in 1:N) {
     # loop through time
     cvd[i] ~ dpois(mu[i])
@@ -256,10 +262,12 @@ constants <- list(
   # scaled to per 100,000 people
   offset = CVD$pop / 100000, 
   # scaled to per 30 days
-  n_days_month = (CVD$n_days_month) / 30
+  n_days_month = (CVD$ndaysmonth) / 30
 ) 
 
 ```
+
+Next we run this alternative model.   
 
 ```{r}
 #| label: nimble-mcmc-plot
@@ -289,11 +297,13 @@ mcmc_neighbours <- nimbleMCMC(
   setSeed = c(1, 2), 
   WAIC = TRUE
 )
-# check chains for intercept
-plot(mcmc_neighbours$samples$chain1[, 1], type = 'l')
-lines(mcmc_neighbours$samples$chain2[, 1], type = 'l', col = 'red')
+# check chains for intercept - commented out for file size
+#plot(mcmc_neighbours$samples$chain1[, 1], type = 'l')
+#lines(mcmc_neighbours$samples$chain2[, 1], type = 'l', col = 'red')
 
 ```
+
+And then plot the estimates.
 
 ```{r}
 #| label: plot-estimates

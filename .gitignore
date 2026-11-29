@@ -4,6 +4,9 @@
 .Ruserdata
 .Rproj
 .positai
+.git
+.github
+.gitignore
 
 /docs/
 docs

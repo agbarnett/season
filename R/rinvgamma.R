@@ -1,7 +1,7 @@
 #' Random Inverse Gamma Distribution
 #'
 #' Internal function to simulate a value from an inverse Gamma distribution,
-#' used by [nscosinor()]. See the [MCMCpack::rinvgamma()].
+#' used by [nscosinor()]. 
 #'
 #' @param n number of observations.
 #' @param shape Gamma shape parameter.

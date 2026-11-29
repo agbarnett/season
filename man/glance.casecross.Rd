@@ -11,6 +11,9 @@
 
 \item{...}{other arguments passed to methods.}
 }
+\value{
+A tibble with the one line summary
+}
 \description{
 Construct a single row summary "glance" of a model, fit, or other object
 }

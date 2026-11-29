@@ -1,20 +1,16 @@
 Type: Package
 Package: season
 Title: Seasonal Analysis of Health Data
-Version: 0.3.16.9000
+Version: 1.0.0
 Authors@R: c(
-    person("Adrian", "Barnett", , "a.barnett@qut.edu.au", role = c("aut", "cre"),
+    person("Adrian", "Barnett", , "a.barnett@qut.edu.au", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "https://orcid.org/0000-0001-6339-0374")),
     person("Peter", "Baker", , "p.baker1@uq.edu.au", role = "aut",
            comment = c(ORCID = "https://orcid.org/0000-0002-1241-7263")),
     person("Nicholas", "Tierney", , "nicholas.tierney@gmail.com", role = "aut",
            comment = c(ORCID = "https://orcid.org/0000-0003-1460-8722"))
   )
-Description: Routines for the seasonal analysis of health data, including
-    regression models, time-stratified case-crossover, plotting functions
-    and residual checks, see Barnett and Dobson (2010) ISBN
-    978-3-642-10748-1. Thanks to Yuming Guo for checking the
-    case-crossover code.
+Description: Routines for the seasonal analysis of health data, including regression models, time-stratified case-crossover, plotting functions and residual checks, see Barnett and Dobson (2010) International Standard Book Number 978-3-642-10748-1. 
 License: GPL (>= 3)
 URL: https://github.com/agbarnett/season, https://agbarnett.github.io/season/
 BugReports: https://github.com/agbarnett/season/issues

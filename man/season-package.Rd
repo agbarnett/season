@@ -38,7 +38,7 @@ Useful links:
 
 }
 \author{
-Adrian Barnett \href{mailto:a.barnett@qut.edu.au}{a.barnett@qut.edu.au}\cr Peter Baker\cr Oliver Hughes
+Adrian Barnett \href{mailto:a.barnett@qut.edu.au}{a.barnett@qut.edu.au}\cr Peter Baker\cr Nicholas Tierney
 
 Maintainer: Adrian Barnett \href{mailto:a.barnett@qut.edu.au}{a.barnett@qut.edu.au}
 }

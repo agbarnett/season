@@ -1,4 +1,4 @@
-# season 0.3.16.9000
+# season 1.0.0
 
 * Added a `NEWS.md` file to track changes to the package.
 
@@ -15,8 +15,7 @@
 * made `sinusoid()` return a tibble(), and made an autoplot method
 * removed cat() print in `wtest()` and return a `tibble` not a `list()`
 * For `nscosinor`, now optionally specify year and month column name, so you don't need to have columns specifically named "year" or "month" - they could be "yr", or "mn" even. #44
-* For `casecross`, now optionally specify date column name, so you don't need 
-  to have columns specifically named "date". #44
+* For `casecross`, now optionally specify date column name, so you don't need to have columns specifically named "date". #44
   
 ## Deprecations
 

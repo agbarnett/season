@@ -33,6 +33,7 @@ plot.Monthmean <- function(x, ...) {
       i = "  autoplot(x) + ggplot2::theme_bw()"
     )
   )
+  op <- par(no.readonly = TRUE)
   par(lwd = 2)
   plot(
     x$mean,
@@ -47,6 +48,7 @@ plot.Monthmean <- function(x, ...) {
   x.ticks <- seq(1, 12, 1)
   x.labels <- c('J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D')
   axis(side = 1, at = x.ticks, labels = x.labels)
+  on.exit(par(op), add = TRUE) # restore graphic settings
 }
 
 #' Plot the monthly mean estimates from [monthmean()]

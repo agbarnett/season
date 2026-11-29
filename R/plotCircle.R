@@ -134,7 +134,7 @@ plotCircle <- function(months, dp = 1, ...) {
     clabel2 <- formatC(unstan[nbars - i + 1], format = "f", digits = dp)
     text(2 * width, yref, clabel2)
   }
-  par(op) # restore graphic settings
+  on.exit(par(op)) # restore graphic settings
 }
 
 #' Circular plot of monthly values (ggplot2)

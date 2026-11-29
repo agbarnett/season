@@ -46,6 +46,7 @@ generics::augment
 #' tidy(model1, conf.int = TRUE)
 #' # change confidence interval amount
 #' tidy(model1, conf.int = TRUE)
+#' @return A tibble with the coefficient estimates
 #' @export
 tidy.casecross <- function(x, exponentiate, conf.int, conf.level, ...) {
   broom::tidy(x$cox_model, ...)
@@ -67,6 +68,7 @@ tidy.casecross <- function(x, exponentiate, conf.int, conf.level, ...) {
 #' summary(model1)
 #' # one-line summary for each model
 #' glance(model1)
+#' @return A tibble with the one line summary
 #' @export
 glance.casecross <- function(x, ...) {
   broom::glance(x$cox_model, ...)
@@ -80,6 +82,7 @@ glance.casecross <- function(x, ...) {
 #'  observations.
 #' @param ... Addition arguments to augment method.
 #'
+#' @return A tibble with the model object
 #' @export
 augment.casecross <- function(x, ...) {
   broom::augment(x$cox_model, ...)

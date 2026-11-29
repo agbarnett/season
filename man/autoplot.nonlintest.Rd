@@ -12,11 +12,11 @@
 \item{...}{unused, for S3 generic compatibility.}
 }
 \value{
-a ggplot contour plot, or \code{NULL} invisibly when no points
+a ggplot tile plot, or \code{NULL} invisibly when no points
 exceed the test limits.
 }
 \description{
-Returns a ggplot contour plot of the third-order moment region that
+Returns a ggplot tile plot of the third-order moment region that
 exceeds the bootstrap test limits computed by \code{\link[=nonlintest]{nonlintest()}}. Returns
 \code{NULL} invisibly with an informational message if no points exceed
 the limits.

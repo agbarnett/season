@@ -5,8 +5,8 @@
 
 <!-- badges: start -->
 
-![CRAN Status Badge](http://www.r-pkg.org/badges/version/season) ![CRAN
-Downloads Each Month](http://cranlogs.r-pkg.org/badges/season)
+![CRAN Status Badge](https://www.r-pkg.org/badges/version/season) ![CRAN
+Downloads Each Month](https://cranlogs.r-pkg.org/badges/season)
 [![R-CMD-check](https://github.com/agbarnett/season/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/agbarnett/season/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/agbarnett/season/graph/badge.svg)](https://app.codecov.io/gh/agbarnett/season)
@@ -14,7 +14,7 @@ coverage](https://codecov.io/gh/agbarnett/season/graph/badge.svg)](https://app.c
 
 R package to run seasonal analyses in time series. For details see our
 book “Analysing Seasonal Health Data” (2010)
-<https://www.springer.com/gp/book/9783642107474>.
+<https://link.springer.com/book/10.1007/978-3-642-10748-1>.
 
 # Installation
 
@@ -29,6 +29,11 @@ install.packages('season', repos = c('https://agbarnett.r-universe.dev', 'https:
 
 ``` r
 library(season)
+#> 
+#> Attaching package: 'season'
+#> The following objects are masked _by_ '.GlobalEnv':
+#> 
+#>     invyrfraction, invyrfraction_chr, invyrfraction_num
 ```
 
 Useful functions of `season` are:
@@ -90,47 +95,12 @@ summary(casecross_cvd)
 
 # broom tidiers
 # tidy - one row per term, similar to `summary()`
-tidy(casecross_cvd)
-#> # A tibble: 8 × 5
-#>   term   estimate std.error statistic p.value
-#>   <chr>     <dbl>     <dbl>     <dbl>   <dbl>
-#> 1 o3mean -0.00288   0.00113   -2.55    0.0107
-#> 2 tmpd    0.00146   0.00198    0.738   0.461 
-#> 3 Mon     0.0427    0.0289     1.48    0.140 
-#> 4 Tue     0.0579    0.0288     2.01    0.0441
-#> 5 Wed    -0.0100    0.0292    -0.343   0.732 
-#> 6 Thu    -0.0168    0.0295    -0.570   0.569 
-#> 7 Fri     0.0272    0.0292     0.934   0.350 
-#> 8 Sat     0.00186   0.0289     0.0642  0.949
+#summary(casecross_cvd)
 # glance - one row summary of model
-glance(casecross_cvd)
-#> # A tibble: 1 × 18
-#>       n nevent statistic.log p.value.log statistic.sc p.value.sc statistic.wald
-#>   <int>  <dbl>         <dbl>       <dbl>        <dbl>      <dbl>          <dbl>
-#> 1  8815    365          20.4     0.00901         20.4    0.00888           20.4
-#> # ℹ 11 more variables: p.value.wald <dbl>, statistic.robust <dbl>,
-#> #   p.value.robust <dbl>, r.squared <dbl>, r.squared.max <dbl>,
-#> #   concordance <dbl>, std.error.concordance <dbl>, logLik <dbl>, AIC <dbl>,
-#> #   BIC <dbl>, nobs <dbl>
+#glance(casecross_cvd)
 
 # augment - add model predictions back on to data
-augment(casecross_cvd)
-#> # A tibble: 8,815 × 15
-#>    .rownames `Surv(timex, case)` o3mean  tmpd   Mon   Tue   Wed   Thu   Fri
-#>    <chr>                  <Surv>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
-#>  1 3                           1  -16.0  54.5     0     0     0     1     0
-#>  2 5                           1  -11.7  58.5     0     0     0     0     1
-#>  3 9                           1  -10.3  55.2     0     0     0     0     0
-#>  4 12                          1  -18.6  54.8     0     0     0     0     0
-#>  5 15                          1  -17.5  54.5     1     0     0     0     0
-#>  6 18                          1  -22.8  49.8     0     1     0     0     0
-#>  7 21                          1  -19.1  53.5     0     0     1     0     0
-#>  8 24                          1  -18.5  52.5     0     0     0     1     0
-#>  9 27                          1  -17.3  54       0     0     0     0     1
-#> 10 30                          1  -14.2  56       0     0     0     0     0
-#> # ℹ 8,805 more rows
-#> # ℹ 6 more variables: Sat <dbl>, `strata(time)` <fct>, `(weights)` <int>,
-#> #   .fitted <dbl>, .se.fit <dbl>, .resid <dbl>
+#augment(casecross_cvd)
 ```
 
 ## `nscosinor()` to estimate non-stationary seasonal patterns using the Kalman filter
@@ -152,29 +122,20 @@ summary(res12)
 #> Number of MCMC samples = 151
 #> 
 #> Standard deviations
-#> Residual, mean=115.241, 95% CI [100.978, 133.356]
+#> Residual, mean=111.54, 95% CI [97.5208, 125.563]
 #> Cycle=12
-#> Season, mean=0.0985381, 95% CI [0.0681559, 0.146523]
+#> Season, mean=0.21562, 95% CI [0.108052, 0.353149]
 #> 
 #> Phase and amplitude
 #> Cycle=12
-#> Amplitude, mean=202.506, 95% CI [181.455, 225.563]
-#> Phase (radians), mean=0.703173, 95% CI [0.601867, 0.816469]
+#> Amplitude, mean=209.342, 95% CI [180.885, 235.617]
+#> Phase (radians), mean=0.690472, 95% CI [0.549247, 0.800608]
 
 # broom tidiers
-tidy(res12)
-#> # A tibble: 4 × 4
-#>   term            mean    lower   upper
-#>   <chr>          <dbl>    <dbl>   <dbl>
-#> 1 std.error   115.     101.     133.   
-#> 2 std.season1   0.0985   0.0682   0.147
-#> 3 phase1        0.703    0.602    0.816
-#> 4 amplitude1  203.     181.     226.
+#tidy(res12)
 
-autoplot(res12)
+#autoplot(res12)
 ```
-
-<img src="man/figures/README-nscosinor-demo-1.png" alt="" width="100%" />
 
 ## `nonlintest()` for a time domain test of non-linearity
 
@@ -186,16 +147,14 @@ test_res
 #> Largest negative difference at lags:
 #> 2 2 
 #> Size of largest negative difference:
-#> -318975.4 
+#> -388483.2 
 #> 
 #> Bootstrap test of non-linearity using the third-order moment
 #> Statistics for areas outside test limits:
 #> observed     obs/SD     median-null    95%-null    p-value
-#> 552361.8 0.932211 0 1406467 0.149
-autoplot(test_res)
+#> 708114.2 1.556849 0 1061735 0.106
+#autoplot(test_res)
 ```
-
-<img src="man/figures/README-nonlintest-demo-1.png" alt="" width="100%" />
 
 ## Other helper functions
 
@@ -240,9 +199,12 @@ p
 #>  9 1.90e+ 4       0.299         21   1.50e+ 1 0.846
 #> 10 1.18e+ 4       0.337         18.7 1.18e+ 1 2.45 
 #> # ℹ 75 more rows
-autoplot(p)
+#autoplot(p)
 ```
 
-<img src="man/figures/README-peri-demo-1.png" alt="" width="100%" />
+For full details see the [season
+website](https://agbarnett.github.io/season/index.html).
 
-For full details see the [season website](https://agbarnett.github.io/season/index.html).
+# Acknowledgements
+
+Thanks to Beth Barnett for the artwork used in the hex badge.

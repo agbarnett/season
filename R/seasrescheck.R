@@ -42,5 +42,5 @@ seasrescheck <- function(res) {
   stats::cpgram(res, main = '')
   par(mfrow = c(1, 1))
   # box plot?
-  par(op) # restore graphic settings
+  on.exit(par(op)) # restore graphic settings
 }

@@ -33,7 +33,7 @@ ggplot2::autoplot
 #' @docType package
 #' @importFrom grDevices gray
 #' @importFrom graphics axis box hist lines par plot points polygon rug text
-#' @author Adrian Barnett <a.barnett@qut.edu.au>\cr Peter Baker\cr Oliver Hughes
+#' @author Adrian Barnett <a.barnett@qut.edu.au>\cr Peter Baker\cr Nicholas Tierney
 #'
 #' Maintainer: Adrian Barnett <a.barnett@qut.edu.au>
 #' @references Barnett, A.G., Dobson, A.J. (2010) *Analysing Seasonal

@@ -74,13 +74,14 @@ ggplot(
   geom_line() +
   scale_x_continuous(
     breaks = Januarys,
-    labels = years
+    labels = years,
+	expand = 0
   ) +
   labs(
     x = "Time",
     y = "Daily number of CVD deaths"
-  )
-theme_bw() +
+  ) +
+  theme_bw() +
   theme(panel.grid.minor = element_blank())
 
 ```
@@ -113,7 +114,7 @@ We now examine the association between temperature and death using a case-crosso
 
 To model a non-linear effect for temperature, we first create a spline for temperature with knots at 60 and 75 degrees Fahrenheit, which essentially means we expect a change in the association around these temperatures. 
 
-Deaths due to temperature can occur days after exposure. For example, when a person has a heart attack on a hot day, is admitted to hospital alive, but dies in hospital some days later. To account for this we include a lag of 14 days. By using a lagged temperature we lose a few observations at the start of the data, because we do not have temperature data from the year 1986. We use the `[dlnm](https://cran.r-project.org/web/packages/dlnm/index.html)` library to create the non-linear and lagged spline basis. 
+Deaths due to temperature can occur days after exposure. For example, when a person has a heart attack on a hot day, is admitted to hospital alive, but dies in hospital some days later. To account for this we include a lag of 14 days. By using a lagged temperature we lose a few observations at the start of the data, because we do not have temperature data from the year 1986. We use the [`dlnm`](https://CRAN.R-project.org/package=dlnm) library to create the non-linear and lagged spline basis. 
 
 We include a categorical variable of day of the week, because there is evidence that deaths vary by day of the week.
 
@@ -364,19 +365,16 @@ There is evidence of remaining non-linearity in the residuals at lags of 2 to 4 
 #| warnings: false
 #| fig-width: 5
 #| fig-height: 5
-plot <- plot(
+plot <- autoplot(
   ntest.residuals,
   plot = FALSE
 )
 plot +
-  scale_x_continuous(breaks = 0:12) +
-  scale_y_continuous(breaks = 0:12) +
   theme_bw() +
   labs(
     x = "Lag 1 (months)",
     y = "Lag 2 (months)"
-  ) +
-  theme(panel.grid.minor = element_blank())
+  ) 
 ```
 
 The plot of the third order moment shows the lags with the strongest non-linear interactions at (0,2), (4,4) and (10,10).
