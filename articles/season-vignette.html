@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">Adrian
 Barnett</h4>
             
-            <h4 data-toc-skip class="date">2026-11-29</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/agbarnett/season/blob/main/vignettes/season-vignette.Rmd" class="external-link"><code>vignettes/season-vignette.Rmd</code></a></small>
       <div class="d-none name"><code>season-vignette.Rmd</code></div>
@@ -416,7 +416,8 @@ Monte Carlo samples to estimate the model parameters.</p>
 <span>  div <span class="op">=</span> <span class="fl">1000</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Iteration number 1000 of 2000 Iteration number 2000 of 2000 </span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">ns.season</span><span class="op">)</span></span>
+<span><span class="va">summary_ns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">ns.season</span><span class="op">)</span></span>
+<span><span class="va">summary_ns</span></span>
 <span><span class="co">#&gt; Statistics for non-stationary cosinor based on MCMC chains</span></span>
 <span><span class="co">#&gt; Number of MCMC samples = 1501</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -431,10 +432,10 @@ Monte Carlo samples to estimate the model parameters.</p>
 <span><span class="co">#&gt; Phase (radians), mean=0.693658, 95% CI [0.573692, 0.817381]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">ns.season</span><span class="op">)</span></span></code></pre></div>
 <p><img src="season-vignette_files/figure-html/ncosinor-1.png" class="r-plt" alt="" width="672"></p>
-<p>The estimated mean amplitude is 207, so on average there 207 extra
-deaths per month in the seasonal winter peak compared with the
-year-round average. The 95% confidence interval for the peak is from 182
-to 232 monthly deaths.</p>
+<p>The estimated mean amplitude is 208, so on average there are 208
+extra deaths per month in the seasonal winter peak compared with the
+year-round average. The 95% confidence interval for the peak is from 183
+to 233 monthly deaths.</p>
 <p>The plot shows the long-term non-linear trend and non-stationary
 seasonal pattern. The seasonal peaks are higher in some years, including
 1989 and 2000, which matches the above plot of the data.</p>
@@ -447,27 +448,17 @@ given in radians (on a scale of 0 to
 We can transform this to a more useful time scale by transforming the
 summary statistics.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Mean phase = "</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/invyrfraction.html">invyrfraction</a></span><span class="op">(</span><span class="fl">0.6952055</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"monthly"</span>, text <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  <span class="st">" months.\n"</span>,</span>
-<span>  sep <span class="op">=</span> <span class="st">""</span></span>
+<code class="sourceCode R"><span><span class="va">phasestats</span> <span class="op">&lt;-</span> <span class="va">summary_ns</span><span class="op">$</span><span class="va">stats</span><span class="op">$</span><span class="va">phasestats</span></span>
+<span><span class="va">phase_months</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/invyrfraction.html">invyrfraction</a></span><span class="op">(</span><span class="va">phasestats</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"monthly"</span>, text <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>  <span class="fl">2</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Mean phase = 2.33 months.</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Lower 95% interval = "</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/invyrfraction.html">invyrfraction</a></span><span class="op">(</span><span class="fl">0.5732958</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"monthly"</span>, text <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  <span class="st">" months.\n"</span>,</span>
-<span>  sep <span class="op">=</span> <span class="st">""</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Lower 95% interval = 2.09 months.</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Upper 95% interval = "</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/invyrfraction.html">invyrfraction</a></span><span class="op">(</span><span class="fl">0.8216251</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"monthly"</span>, text <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  <span class="st">" months.\n"</span>,</span>
-<span>  sep <span class="op">=</span> <span class="st">""</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Upper 95% interval = 2.57 months.</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Mean phase = "</span>, <span class="va">phase_months</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="st">" months.\n"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Mean phase = 2.32 months.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Lower 95% interval = "</span>, <span class="va">phase_months</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="st">" months.\n"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Lower 95% interval = 2.1 months.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Upper 95% interval = "</span>, <span class="va">phase_months</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span>, <span class="st">" months.\n"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Upper 95% interval = 2.56 months.</span></span></code></pre></div>
 <p>The estimated peak in deaths is in early February.</p>
 </div>
 </div>

@@ -2,6 +2,8 @@
 
 ## season 1.0.0
 
+CRAN release: 2026-11-29
+
 - Added a `NEWS.md` file to track changes to the package.
 
 ### New features

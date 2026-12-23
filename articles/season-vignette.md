@@ -375,7 +375,8 @@ ns.season <- nscosinor(
   div = 1000
 )
 #> Iteration number 1000 of 2000 Iteration number 2000 of 2000 
-summary(ns.season)
+summary_ns <- summary(ns.season)
+summary_ns
 #> Statistics for non-stationary cosinor based on MCMC chains
 #> Number of MCMC samples = 1501
 #> 
@@ -393,10 +394,10 @@ plot(ns.season)
 
 ![](season-vignette_files/figure-html/ncosinor-1.png)
 
-The estimated mean amplitude is 207, so on average there 207 extra
+The estimated mean amplitude is 208, so on average there are 208 extra
 deaths per month in the seasonal winter peak compared with the
-year-round average. The 95% confidence interval for the peak is from 182
-to 232 monthly deaths.
+year-round average. The 95% confidence interval for the peak is from 183
+to 233 monthly deaths.
 
 The plot shows the long-term non-linear trend and non-stationary
 seasonal pattern. The seasonal peaks are higher in some years, including
@@ -410,27 +411,17 @@ more useful time scale by transforming the summary statistics.
 
 ``` r
 
-cat(
-  "Mean phase = ",
-  round(invyrfraction(0.6952055 / (2 * pi), type = "monthly", text = FALSE), 2),
-  " months.\n",
-  sep = ""
+phasestats <- summary_ns$stats$phasestats
+phase_months <- round(
+  invyrfraction(phasestats / (2 * pi), type = "monthly", text = FALSE),
+  2
 )
-#> Mean phase = 2.33 months.
-cat(
-  "Lower 95% interval = ",
-  round(invyrfraction(0.5732958 / (2 * pi), type = "monthly", text = FALSE), 2),
-  " months.\n",
-  sep = ""
-)
-#> Lower 95% interval = 2.09 months.
-cat(
-  "Upper 95% interval = ",
-  round(invyrfraction(0.8216251 / (2 * pi), type = "monthly", text = FALSE), 2),
-  " months.\n",
-  sep = ""
-)
-#> Upper 95% interval = 2.57 months.
+cat("Mean phase = ", phase_months[1], " months.\n", sep = "")
+#> Mean phase = 2.32 months.
+cat("Lower 95% interval = ", phase_months[2], " months.\n", sep = "")
+#> Lower 95% interval = 2.1 months.
+cat("Upper 95% interval = ", phase_months[3], " months.\n", sep = "")
+#> Upper 95% interval = 2.56 months.
 ```
 
 The estimated peak in deaths is in early February.
