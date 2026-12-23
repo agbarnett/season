@@ -217,3 +217,81 @@ test_that("nscosinor fails when year/month columns don't exist", {
     )
   )
 })
+
+test_that("season-vignette computes nscosinor amplitude and phase dynamically", {
+  skip_if_not_installed("knitr")
+  vignette_candidates <- c(
+    testthat::test_path("..", "..", "vignettes", "season-vignette.Rmd"),
+    system.file("doc", "season-vignette.Rmd", package = "season")
+  )
+  vignette_path <- vignette_candidates[file.exists(vignette_candidates)][1]
+  skip_if(
+    is.na(vignette_path) || !nzchar(vignette_path),
+    "season-vignette.Rmd source not found"
+  )
+
+  lines <- readLines(vignette_path, warn = FALSE)
+  start_idx <- grep("^## Non-stationary seasonal patterns", lines)
+  end_idx <- grep("^## Testing for non-linearity in time series", lines)
+  expect_length(start_idx, 1L)
+  expect_length(end_idx, 1L)
+
+  section <- lines[start_idx:(end_idx - 1L)]
+  section_text <- paste(section, collapse = "\n")
+
+  expect_no_match(section_text, "amplitude is 207|from 182 to 232")
+  expect_no_match(section_text, "0\\.6952055|0\\.5732958|0\\.8216251")
+  expect_match(section_text, "amplitude is `r [^`]+`")
+
+  fast_section <- sub("niters = 2000", "niters = 40", section, fixed = TRUE)
+  fast_section <- sub("burnin = 500", "burnin = 10", fast_section, fixed = TRUE)
+
+  tmp_dir <- withr::local_tempdir()
+  withr::local_dir(tmp_dir)
+  knit_env <- new.env(parent = globalenv())
+  rendered <- knitr::knit(
+    text = fast_section,
+    envir = knit_env,
+    quiet = TRUE
+  )
+
+  s <- summary(knit_env$ns.season)
+  expected_amp <- round(s$stats$ampstats)
+  expected_phase <- round(
+    invyrfraction(
+      s$stats$phasestats / (2 * pi),
+      type = "monthly",
+      text = FALSE
+    ),
+    2
+  )
+
+  expect_match(
+    rendered,
+    sprintf(
+      "The estimated mean amplitude is %s, so on average there.* %s extra deaths",
+      expected_amp[1],
+      expected_amp[1]
+    )
+  )
+  expect_match(
+    rendered,
+    sprintf(
+      "from %s to %s monthly deaths\\.",
+      expected_amp[2],
+      expected_amp[3]
+    )
+  )
+  expect_match(
+    rendered,
+    sprintf("Mean phase = %s months\\.", expected_phase[1])
+  )
+  expect_match(
+    rendered,
+    sprintf("Lower 95%% interval = %s months\\.", expected_phase[2])
+  )
+  expect_match(
+    rendered,
+    sprintf("Upper 95%% interval = %s months\\.", expected_phase[3])
+  )
+})

@@ -304,11 +304,21 @@ ns.season <- nscosinor(
   tau = tau,
   div = 1000
 )
-summary(ns.season)
+summary_ns <- summary(ns.season)
+summary_ns
 plot(ns.season)
 ```
 
-The estimated mean amplitude is 207, so on average there 207 extra deaths per month in the seasonal winter peak compared with the year-round average. The 95% confidence interval for the peak is from 182 to 232 monthly deaths.
+```{r}
+#| label: ncosinor-stats
+#| include: false
+ampstats <- summary_ns$stats$ampstats
+mean_amp <- ampstats[1] |> round()
+amp_ci_low <- ampstats[2] |> round()
+amp_ci_hi <- ampstats[3] |> round()
+```
+
+The estimated mean amplitude is `r mean_amp`, so on average there are `r mean_amp` extra deaths per month in the seasonal winter peak compared with the year-round average. The 95% confidence interval for the peak is from `r amp_ci_low` to `r amp_ci_hi` monthly deaths.
 
 The plot shows the long-term non-linear trend and non-stationary seasonal pattern.
 The seasonal peaks are higher in some years, including 1989 and 2000, which matches the above plot of the data.
@@ -319,24 +329,14 @@ The phase, or timing of the seasonal peak, in the results above is given in radi
 
 ```{r}
 #| label: backtransform-phase
-cat(
-  "Mean phase = ",
-  round(invyrfraction(0.6952055 / (2 * pi), type = "monthly", text = FALSE), 2),
-  " months.\n",
-  sep = ""
+phasestats <- summary_ns$stats$phasestats
+phase_months <- round(
+  invyrfraction(phasestats / (2 * pi), type = "monthly", text = FALSE),
+  2
 )
-cat(
-  "Lower 95% interval = ",
-  round(invyrfraction(0.5732958 / (2 * pi), type = "monthly", text = FALSE), 2),
-  " months.\n",
-  sep = ""
-)
-cat(
-  "Upper 95% interval = ",
-  round(invyrfraction(0.8216251 / (2 * pi), type = "monthly", text = FALSE), 2),
-  " months.\n",
-  sep = ""
-)
+cat("Mean phase = ", phase_months[1], " months.\n", sep = "")
+cat("Lower 95% interval = ", phase_months[2], " months.\n", sep = "")
+cat("Upper 95% interval = ", phase_months[3], " months.\n", sep = "")
 ```
 
 The estimated peak in deaths is in early February.
