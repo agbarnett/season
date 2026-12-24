@@ -11,8 +11,8 @@
 #'   year (e.g., 1973).
 #' @param report Logical. Produce a brief report on the range of time used?
 #' Default is TRUE.
-#' @param matchin Expand result to match start and end dates, otherwise only
-#'   dates in the data will be returned. Default is FALSE.
+#' @param matchin Return one row for each row of `data`, in the same order,
+#'   otherwise one row for each month of the years in `data`. Default is FALSE.
 #' @returns Data frame with columns:
 #'   * year: year (4 digits),
 #'   * month: month (2 digits),
@@ -43,10 +43,10 @@ flagleap <- function(data, report = TRUE, matchin = FALSE) {
   if (matchin) {
     year_month <- data$year + ((data$month - 1) / 12)
     year_month_days <- days$year + ((days$month - 1) / 12)
-    index <- year_month_days >= min(year_month) &
-      year_month_days <= max(year_month)
+    # one row per row of data, in the order of the data
+    index <- match(year_month, year_month_days)
     if (report) {
-      cli::cli_inform("Number of index times: {sum(index)}")
+      cli::cli_inform("Number of index times: {length(index)}")
     }
     days <- days[index, ]
   }

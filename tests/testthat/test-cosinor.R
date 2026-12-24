@@ -168,3 +168,17 @@ test_that("cosinor refuses offsetmonth=TRUE for hourly data", {
     )
   )
 })
+
+test_that("cosinor() offsetmonth does not depend on the row order", {
+  fit <- function(d) {
+    cosinor(
+      cvd ~ 1,
+      date = "month",
+      data = d,
+      type = "monthly",
+      family = poisson(),
+      offsetmonth = TRUE
+    )$glm
+  }
+  expect_equal(coef(fit(CVD[order(CVD$month), ])), coef(fit(CVD)))
+})

@@ -110,3 +110,24 @@ test_that("monthglm omits the reference month from the coefficients", {
   expect_false("monthsJan" %in% names(coef(m_jan$glm)))
   expect_false("monthsJul" %in% names(coef(m_jul$glm)))
 })
+
+test_that("monthglm() offsetmonth does not depend on the row order", {
+  dat <- CVD[order(CVD$month), ]
+  fit <- monthglm(cvd ~ 1, data = dat, family = poisson(), offsetmonth = TRUE)
+  dat$days <- as.numeric(format(
+    as.Date(sprintf(
+      "%d-%02d-01",
+      dat$year + dat$month %/% 12,
+      dat$month %% 12 + 1
+    )) -
+      1,
+    "%d"
+  ))
+  expected <- glm(
+    cvd ~ factor(month),
+    data = dat,
+    family = poisson(),
+    offset = log(days / (365.25 / 12))
+  )
+  expect_equal(unname(coef(fit$glm)), unname(coef(expected)))
+})
