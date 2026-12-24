@@ -78,15 +78,18 @@ monthglm <- function(
   }
 
   if (inherits(monthvar, "factor")) {
+    # the levels can be in any order, for example alphabetical
+    nums <- match(substr(levels(monthvar), 1, 3), month.abb)
+    if (anyNA(nums)) {
+      nums <- seq_along(nums)
+    }
+    monthvar <- nums[monthvar]
     # add to data for flagleap
-    data$month <- as.numeric(monthvar)
-    months <- relevel_months_by_ref(monthvar, refmonth)
+    data$month <- monthvar
   }
 
   ## Transform month numbers to names
-  if (inherits(monthvar, "integer") || inherits(monthvar, "numeric")) {
-    months <- relevel_months_by_ref_name(monthvar, refmonth)
-  }
+  months <- relevel_months_by_ref(monthvar, refmonth)
 
   # get the number of days in each month
   days <- flagleap(data = data, report = FALSE, matchin = TRUE)
