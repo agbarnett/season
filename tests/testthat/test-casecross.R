@@ -211,3 +211,36 @@ test_that("casecross works with differetn date columns", {
 # })
 
 # match on temperature to within a degree
+
+test_that("casecross() does not depend on row order or gaps in the dates", {
+  dat <- subset(CVDdaily, date <= as.Date("1987-06-30"))
+  fit <- function(d) coef(casecross(cvd ~ o3mean + tmpd, data = d)$cox_model)
+
+  expect_equal(fit(dat[rev(seq_len(nrow(dat))), ]), fit(dat))
+
+  # maximize the conditional logistic likelihood of the case-crossover
+  gappy <- dat[-(10:12), ]
+  day <- as.numeric(gappy$date - min(gappy$date))
+  stratum <- day %/% 28
+  in_stratum <- day %% 28
+  lik <- function(beta) {
+    eta <- drop(as.matrix(gappy[, c("o3mean", "tmpd")]) %*% beta)
+    -sum(vapply(
+      seq_len(nrow(gappy)),
+      function(i) {
+        # the case day plus control days more than 2 days away
+        set <- stratum == stratum[i] &
+          (abs(in_stratum - in_stratum[i]) > 2 | seq_along(day) == i)
+        gappy$cvd[i] * (eta[i] - log(sum(exp(eta[set]))))
+      },
+      numeric(1)
+    ))
+  }
+  expected <- optim(
+    c(0, 0),
+    lik,
+    method = "BFGS",
+    control = list(reltol = 1e-12)
+  )
+  expect_equal(unname(fit(gappy)), expected$par, tolerance = 1e-3)
+})
