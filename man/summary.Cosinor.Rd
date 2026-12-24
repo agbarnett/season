@@ -30,7 +30,7 @@
 regression; "probability scale" for logistic regression;
 "absolute scale" for Poisson regression).
 \item phase: estimated peak phase on a time scale.
-\item lphase: estimated low phase on a time scale (half a year after/before
+\item lphase: estimated low phase on a time scale (half a cycle after/before
 \code{phase}).
 \item significant: statistically significant sinusoid (TRUE/FALSE).
 \item alpha: statistical significance level.

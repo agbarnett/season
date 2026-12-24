@@ -24,7 +24,7 @@
 #'     regression; "probability scale" for logistic regression;
 #'     "absolute scale" for Poisson regression).
 #'   * phase: estimated peak phase on a time scale.
-#'   * lphase: estimated low phase on a time scale (half a year after/before
+#'   * lphase: estimated low phase on a time scale (half a cycle after/before
 #' `phase`).
 #'   * significant: statistically significant sinusoid (TRUE/FALSE).
 #'   * alpha: statistical significance level.
@@ -101,13 +101,13 @@ summary.Cosinor <- function(object, digits = 2, ...) {
   )
   # convert radian phase to a date
   phase <- invyrfraction(
-    frac = phaser / (2 * pi),
+    frac = phaser / (2 * pi * object$call$cycles),
     type = type,
     text = object$call$text
   )
   lphaser <- (phaser + pi) %% (2 * pi)
   lphase <- invyrfraction(
-    frac = lphaser / (2 * pi),
+    frac = lphaser / (2 * pi * object$call$cycles),
     type = type,
     text = object$call$text
   )
