@@ -112,6 +112,7 @@ cosinor <- function(
   ## original call with defaults (see amer package)
   call <- match_call_with_defaults(match.call(), sys.function())
   call$link <- family$link
+  call$cycles <- cycles
 
   data <- add_cosw_sinw(data, date, type, cycles)
 

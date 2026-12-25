@@ -149,3 +149,20 @@ test_that("summary.casecross errors on non-casecross input", {
     summary.casecross(list(a = 1))
   )
 })
+
+test_that("summary.Cosinor() gives the peak and trough for cycles > 1", {
+  dat <- data.frame(month = rep(1:12, 4))
+  # two cycles per year, peaks in March and September
+  dat$y <- 10 + cos(2 * pi * 2 * (dat$month - 3) / 12)
+  fit <- cosinor(
+    y ~ 1,
+    date = "month",
+    data = dat,
+    type = "monthly",
+    cycles = 2,
+    text = FALSE
+  )
+  s <- summary(fit)
+  expect_equal(s$phase, 3)
+  expect_equal(s$lphase, 6)
+})
