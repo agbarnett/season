@@ -135,7 +135,9 @@ January (around 40% higher than June).</p>
 </h2>
 <p>Next we fit month as a random instead of fixed effect. This allows
 the monthly estimates to follow a distribution. The distribution most
-often used for random effects is the Normal distribution.</p>
+often used for random effects is the Normal distribution. This approach
+can be described as a `global smooth’ because we applied a shrinkage
+factor to all months equally using the Normal distribution.</p>
 <p>To fit the random effects model we switch to a Bayesian approach
 using the <code>nimble</code> package.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -264,9 +266,14 @@ intervals.</p>
 <span>  <span class="fu">theme_bw</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">theme</span><span class="op">(</span>panel.grid.minor <span class="op">=</span> <span class="fu">element_blank</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="month-vignette_files/figure-html/plot-month-effect-1.png" class="r-plt" alt="" width="1500"></p>
-<p>This approach can be described as a `global smooth’ because we
-applied a shrinkage factor to all months equally using the Normal
-distribution.</p>
+<p>There are some key differences from the fixed effect estimates above.
+The reference point for the rate ratio is now the average rather than
+June as a fixed reference. Four months are above average, six months
+below average, and two months (April and November) are close to the
+average. We might have expected an equal number of months to be below
+and above the average, but there’s a strong positive skew to the months
+with high death rates. Another difference from the fixed effect model is
+that every month now has a credible interval.</p>
 </div>
 <div class="section level2">
 <h2 id="month-as-a-correlated-random-effect">Month as a correlated random effect<a class="anchor" aria-label="anchor" href="#month-as-a-correlated-random-effect"></a>
@@ -295,7 +302,8 @@ neighbourhood matrix for the 12 months.</p>
 <span><span class="co">#&gt; [11,]   NA   NA   NA   NA   NA   NA   NA   NA   NA     1    NA     1</span></span>
 <span><span class="co">#&gt; [12,]    1   NA   NA   NA   NA   NA   NA   NA   NA    NA     1    NA</span></span>
 <span><span class="va">adj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/createAdj.html">createAdj</a></span><span class="op">(</span><span class="va">neighbours</span><span class="op">)</span></span></code></pre></div>
-<p>In the 12 by 12 matrix, each month has two neighbours. The
+<p>In the 12 by 12 matrix, each month has two neighbours; for example,
+January’s (1) neighbours are December and February (12 and 2). The
 <code>createAdj</code> function is to create the adjacency matrix needed
 for the spatial CAR function, where CAR stands for conditional
 autoregressive. In this case the autoregression will be applied to

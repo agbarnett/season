@@ -72,7 +72,9 @@ seasonal pattern with a winter increase in deaths that peaks in January
 
 Next we fit month as a random instead of fixed effect. This allows the
 monthly estimates to follow a distribution. The distribution most often
-used for random effects is the Normal distribution.
+used for random effects is the Normal distribution. This approach can be
+described as a \`global smooth’ because we applied a shrinkage factor to
+all months equally using the Normal distribution.
 
 To fit the random effects model we switch to a Bayesian approach using
 the `nimble` package.
@@ -225,8 +227,14 @@ ggplot(
 
 ![](month-vignette_files/figure-html/plot-month-effect-1.png)
 
-This approach can be described as a \`global smooth’ because we applied
-a shrinkage factor to all months equally using the Normal distribution.
+There are some key differences from the fixed effect estimates above.
+The reference point for the rate ratio is now the average rather than
+June as a fixed reference. Four months are above average, six months
+below average, and two months (April and November) are close to the
+average. We might have expected an equal number of months to be below
+and above the average, but there’s a strong positive skew to the months
+with high death rates. Another difference from the fixed effect model is
+that every month now has a credible interval.
 
 ## Month as a correlated random effect
 
@@ -258,11 +266,12 @@ neighbours
 adj <- createAdj(neighbours)
 ```
 
-In the 12 by 12 matrix, each month has two neighbours. The `createAdj`
-function is to create the adjacency matrix needed for the spatial CAR
-function, where CAR stands for conditional autoregressive. In this case
-the autoregression will be applied to neighbouring months to create the
-smooth.
+In the 12 by 12 matrix, each month has two neighbours; for example,
+January’s (1) neighbours are December and February (12 and 2). The
+`createAdj` function is to create the adjacency matrix needed for the
+spatial CAR function, where CAR stands for conditional autoregressive.
+In this case the autoregression will be applied to neighbouring months
+to create the smooth.
 
 ``` r
 

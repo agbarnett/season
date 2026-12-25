@@ -27,11 +27,12 @@ Berlin, Heidelberg.
       year = {2010},
     }
 
-Barnett A, Baker P, Dobson A (????). *season: Analysing Seasonal Data R
+Barnett A, Baker P, Tierney N (2026). *season: Analysing Seasonal Data R
 Functions*. R package version 1.0.0.
 
     @Manual{,
       title = {season: Analysing Seasonal Data R Functions},
-      author = {Adrian G Barnett and Peter J Baker and Annette J Dobson},
+      author = {Adrian G Barnett and Peter J Baker and Nicholas Tierney},
+      year = {2026},
       note = {R package version 1.0.0},
     }
