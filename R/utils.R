@@ -203,21 +203,11 @@ shorten_month_name <- function(monthvar) {
 }
 
 relevel_months_by_ref <- function(monthvar, refmonth) {
-  months <- as.numeric(monthvar)
-  months <- as.factor(months)
-  levels(months)[months] <- month.abb[months]
+  months <- as.factor(monthvar)
+  # the data may not contain every month
+  levels(months) <- month.abb[as.numeric(levels(months))]
   # set reference month
   months <- stats::relevel(months, ref = month.abb[refmonth])
-  months
-}
-
-relevel_months_by_ref_name <- function(monthvar, refmonth) {
-  months_u <- as.factor(monthvar)
-  # Month numbers; replaced `nochars`
-  nums <- keep_month_numbers(levels(months_u))
-  levels(months_u)[nums] <- month.abb[nums]
-  # set reference month
-  months <- stats::relevel(months_u, ref = month.abb[refmonth])
   months
 }
 

@@ -11,6 +11,33 @@ test_that("monthglm returns a monthglm object whose coefficients are stable", {
   expect_snapshot(coef(m$glm))
 })
 
+test_that("monthglm labels months correctly if a month is absent", {
+  no_june <- subset(CVD, month != 6)
+  no_june$name <- month.name[no_june$month]
+  reference <- glm(cvd ~ factor(month), data = no_june, family = poisson())
+  expected <- setNames(
+    coef(reference),
+    c("(Intercept)", paste0("months", month.abb[c(2:5, 7:12)]))
+  )
+  for (monthvar in c("month", "name")) {
+    m <- monthglm(
+      cvd ~ 1,
+      data = no_june,
+      family = poisson(),
+      monthvar = monthvar
+    )
+    expect_equal(coef(m$glm), expected)
+  }
+})
+
+test_that("monthglm matches the levels of a month factor by name", {
+  expected <- monthglm(cvd ~ 1, CVD, family = poisson(), offsetmonth = TRUE)
+  # factor() sorts the levels alphabetically
+  CVD$month <- factor(month.abb[CVD$month])
+  m <- monthglm(cvd ~ 1, CVD, family = poisson(), offsetmonth = TRUE)
+  expect_equal(coef(m$glm), coef(expected$glm))
+})
+
 test_that("monthglm rejects refmonth outside 1:12", {
   expect_snapshot(
     error = TRUE,
