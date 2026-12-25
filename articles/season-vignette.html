@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">Adrian
 Barnett</h4>
             
-            <h4 data-toc-skip class="date">2026-12-23</h4>
+            <h4 data-toc-skip class="date">2026-12-25</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/agbarnett/season/blob/main/vignettes/season-vignette.Rmd" class="external-link"><code>vignettes/season-vignette.Rmd</code></a></small>
       <div class="d-none name"><code>season-vignette.Rmd</code></div>
@@ -422,20 +422,20 @@ Monte Carlo samples to estimate the model parameters.</p>
 <span><span class="co">#&gt; Number of MCMC samples = 1501</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Standard deviations</span></span>
-<span><span class="co">#&gt; Residual, mean=112.558, 95% CI [99.5543, 126.793]</span></span>
+<span><span class="co">#&gt; Residual, mean=113.106, 95% CI [100.25, 127.285]</span></span>
 <span><span class="co">#&gt; Cycle=12</span></span>
-<span><span class="co">#&gt; Season, mean=0.178266, 95% CI [0.046364, 0.381692]</span></span>
+<span><span class="co">#&gt; Season, mean=0.163112, 95% CI [0.045818, 0.340117]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Phase and amplitude</span></span>
 <span><span class="co">#&gt; Cycle=12</span></span>
-<span><span class="co">#&gt; Amplitude, mean=207.576, 95% CI [183.021, 232.673]</span></span>
-<span><span class="co">#&gt; Phase (radians), mean=0.693658, 95% CI [0.573692, 0.817381]</span></span>
+<span><span class="co">#&gt; Amplitude, mean=206.912, 95% CI [180.847, 231.561]</span></span>
+<span><span class="co">#&gt; Phase (radians), mean=0.693617, 95% CI [0.572798, 0.816633]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">ns.season</span><span class="op">)</span></span></code></pre></div>
 <p><img src="season-vignette_files/figure-html/ncosinor-1.png" class="r-plt" alt="" width="672"></p>
-<p>The estimated mean amplitude is 208, so on average there are 208
+<p>The estimated mean amplitude is 207, so on average there are 207
 extra deaths per month in the seasonal winter peak compared with the
-year-round average. The 95% confidence interval for the peak is from 183
-to 233 monthly deaths.</p>
+year-round average. The 95% confidence interval for the peak is from 181
+to 232 monthly deaths.</p>
 <p>The plot shows the long-term non-linear trend and non-stationary
 seasonal pattern. The seasonal peaks are higher in some years, including
 1989 and 2000, which matches the above plot of the data.</p>
@@ -456,7 +456,7 @@ summary statistics.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Mean phase = "</span>, <span class="va">phase_months</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="st">" months.\n"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Mean phase = 2.32 months.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Lower 95% interval = "</span>, <span class="va">phase_months</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="st">" months.\n"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Lower 95% interval = 2.1 months.</span></span>
+<span><span class="co">#&gt; Lower 95% interval = 2.09 months.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Upper 95% interval = "</span>, <span class="va">phase_months</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span>, <span class="st">" months.\n"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Upper 95% interval = 2.56 months.</span></span></code></pre></div>
 <p>The estimated peak in deaths is in early February.</p>
@@ -484,16 +484,16 @@ months.</p>
 <span><span class="co">#&gt; Largest positive difference at lags:</span></span>
 <span><span class="co">#&gt; 4 4 </span></span>
 <span><span class="co">#&gt; Size of largest largest difference:</span></span>
-<span><span class="co">#&gt; 387738.8 </span></span>
+<span><span class="co">#&gt; 397942.1 </span></span>
 <span><span class="co">#&gt; Largest negative difference at lags:</span></span>
 <span><span class="co">#&gt; 0 2 </span></span>
 <span><span class="co">#&gt; Size of largest negative difference:</span></span>
-<span><span class="co">#&gt; -676365.8 </span></span>
+<span><span class="co">#&gt; -679101.7 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Bootstrap test of non-linearity using the third-order moment</span></span>
 <span><span class="co">#&gt; Statistics for areas outside test limits:</span></span>
 <span><span class="co">#&gt; observed     obs/SD     median-null    95%-null    p-value</span></span>
-<span><span class="co">#&gt; 2825518 7.180007 283324.3 1189583 0</span></span></code></pre></div>
+<span><span class="co">#&gt; 2897523 6.904212 283287.1 1253881 0</span></span></code></pre></div>
 <p>There is evidence of remaining non-linearity in the residuals at lags
 of 2 to 4 months.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">

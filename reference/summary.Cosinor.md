@@ -59,7 +59,7 @@ print(x, ...)
 
 - phase: estimated peak phase on a time scale.
 
-- lphase: estimated low phase on a time scale (half a year after/before
+- lphase: estimated low phase on a time scale (half a cycle after/before
   `phase`).
 
 - significant: statistically significant sinusoid (TRUE/FALSE).
