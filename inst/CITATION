@@ -1,6 +1,6 @@
 citHeader("To cite package 'season' in publications use:")
      
-     year <- sub(".*(2[[:digit:]]{3})-.*", "\\1", meta$Date)
+     year <- sub(".*(2[[:digit:]]{3})-.*", "\\1", meta$Date) # not working
      vers <- paste("R package version", meta$Version)
 
      bibentry(bibtype  ="book",
@@ -12,6 +12,6 @@ citHeader("To cite package 'season' in publications use:")
 
      bibentry(bibtype  ="Manual",
 	    title = "season: Analysing Seasonal Data R Functions",
-			  author = c(person("Adrian G", "Barnett"), person("Peter J", "Baker"), person("Annette J", "Dobson")),
-         year = year,		  
+			  author = c(person("Adrian G", "Barnett"), person("Peter J", "Baker"), person("Nicholas", "Tierney")),
+         year = R.version$year,		  
          note = vers)
