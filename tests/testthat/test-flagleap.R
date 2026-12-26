@@ -9,7 +9,7 @@ test_that("flagleap works", {
   expect_identical(cvd_flag_leap$year[158], 2000)
 
   expect_snapshot(
-    flagleap(CVD, report = TRUE),
+    flagleap(CVD, report = TRUE)
   )
 })
 # that flagleap can distinguish leap months from regular months (Feb),

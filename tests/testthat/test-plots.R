@@ -164,12 +164,11 @@ test_that("plot.nonlintest - region of significance", {
     .init = 0
   )
   res <- nonlintest(data = x, n.lag = 3, n.boot = 25)
-  # `plot.nonlintest()` is deprecated — suppress the warning here so the
-  # vdiffr snapshot stays clean. New autoplot-based tests in
-  # test-autoplot.R cover the recommended path.
-  suppressWarnings(
-    vdiffr::expect_doppelganger("plot-nonlintest", plot(res))
-  )
+  # `plot.nonlintest()` is deprecated, so suppress the warning here. As for
+  # `autoplot.nonlintest()`, check the structure only: the bootstrap limits
+  # are not portable across platforms.
+  p <- suppressWarnings(plot(res))
+  expect_s3_class(p, "ggplot")
 })
 
 # plot.nsCosinor --------------------------------------------------------

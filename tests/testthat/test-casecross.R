@@ -119,7 +119,7 @@ test_that("casecross works with differetn date columns", {
   set.seed(2026 - 06 - 16)
   change_date_og <- casecross(
     cvd ~ o3mean + tmpd + Mon + Tue + Wed + Thu + Fri + Sat,
-    data = CVDdaily_1987,
+    data = CVDdaily_1987
   )
 
   expect_equal(change_date_dt$n_control_days, change_date_og$n_control_days)
