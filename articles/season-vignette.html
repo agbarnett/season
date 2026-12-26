@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">Adrian
 Barnett</h4>
             
-            <h4 data-toc-skip class="date">2026-12-25</h4>
+            <h4 data-toc-skip class="date">2026-12-26</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/agbarnett/season/blob/main/vignettes/season-vignette.Rmd" class="external-link"><code>vignettes/season-vignette.Rmd</code></a></small>
       <div class="d-none name"><code>season-vignette.Rmd</code></div>
@@ -428,8 +428,8 @@ Monte Carlo samples to estimate the model parameters.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Phase and amplitude</span></span>
 <span><span class="co">#&gt; Cycle=12</span></span>
-<span><span class="co">#&gt; Amplitude, mean=207.576, 95% CI [183.021, 232.673]</span></span>
-<span><span class="co">#&gt; Phase (radians), mean=0.693658, 95% CI [0.573692, 0.817381]</span></span>
+<span><span class="co">#&gt; Amplitude, mean=208.204, 95% CI [183.498, 233.169]</span></span>
+<span><span class="co">#&gt; Phase (radians), mean=0.167581, 95% CI [0.0487989, 0.289538]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">ns.season</span><span class="op">)</span></span></code></pre></div>
 <p><img src="season-vignette_files/figure-html/ncosinor-1.png" class="r-plt" alt="" width="672"></p>
 <p>The estimated mean amplitude is 208, so on average there are 208
@@ -454,12 +454,12 @@ summary statistics.</p>
 <span>  <span class="fl">2</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Mean phase = "</span>, <span class="va">phase_months</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="st">" months.\n"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Mean phase = 2.32 months.</span></span>
+<span><span class="co">#&gt; Mean phase = 1.32 months.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Lower 95% interval = "</span>, <span class="va">phase_months</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="st">" months.\n"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Lower 95% interval = 2.1 months.</span></span>
+<span><span class="co">#&gt; Lower 95% interval = 1.09 months.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Upper 95% interval = "</span>, <span class="va">phase_months</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span>, <span class="st">" months.\n"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Upper 95% interval = 2.56 months.</span></span></code></pre></div>
-<p>The estimated peak in deaths is in early February.</p>
+<span><span class="co">#&gt; Upper 95% interval = 1.55 months.</span></span></code></pre></div>
+<p>The estimated peak in deaths is in January.</p>
 </div>
 </div>
 <div class="section level2">
@@ -482,20 +482,19 @@ months.</p>
 <span><span class="va">ntest.residuals</span></span>
 <span><span class="co">#&gt; Largest and smallest co-ordinates of the third-order moment outside the test limits</span></span>
 <span><span class="co">#&gt; Largest positive difference at lags:</span></span>
-<span><span class="co">#&gt; 4 4 </span></span>
+<span><span class="co">#&gt; 1 1 </span></span>
 <span><span class="co">#&gt; Size of largest largest difference:</span></span>
-<span><span class="co">#&gt; 387738.8 </span></span>
+<span><span class="co">#&gt; 108244.7 </span></span>
 <span><span class="co">#&gt; Largest negative difference at lags:</span></span>
-<span><span class="co">#&gt; 0 2 </span></span>
+<span><span class="co">#&gt; 1 2 </span></span>
 <span><span class="co">#&gt; Size of largest negative difference:</span></span>
-<span><span class="co">#&gt; -676365.8 </span></span>
+<span><span class="co">#&gt; -56687.89 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Bootstrap test of non-linearity using the third-order moment</span></span>
 <span><span class="co">#&gt; Statistics for areas outside test limits:</span></span>
 <span><span class="co">#&gt; observed     obs/SD     median-null    95%-null    p-value</span></span>
-<span><span class="co">#&gt; 2825518 7.180007 283324.3 1189583 0</span></span></code></pre></div>
-<p>There is evidence of remaining non-linearity in the residuals at lags
-of 2 to 4 months.</p>
+<span><span class="co">#&gt; 171189.3 0.6877363 137765.8 610682.4 0.424</span></span></code></pre></div>
+<p>There is no evidence of remaining non-linearity in the residuals.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span></span>
 <span>  <span class="va">ntest.residuals</span>,</span>
@@ -509,7 +508,7 @@ of 2 to 4 months.</p>
 <span>  <span class="op">)</span> </span></code></pre></div>
 <p><img src="season-vignette_files/figure-html/plot-non-linear-resid-1.png" class="r-plt" alt="" width="480"></p>
 <p>The plot of the third order moment shows the lags with the strongest
-non-linear interactions at (0,2), (4,4) and (10,10).</p>
+non-linear interactions at (1,1) and (1,2).</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

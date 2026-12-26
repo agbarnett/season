@@ -387,8 +387,8 @@ summary_ns
 #> 
 #> Phase and amplitude
 #> Cycle=12
-#> Amplitude, mean=207.576, 95% CI [183.021, 232.673]
-#> Phase (radians), mean=0.693658, 95% CI [0.573692, 0.817381]
+#> Amplitude, mean=208.204, 95% CI [183.498, 233.169]
+#> Phase (radians), mean=0.167581, 95% CI [0.0487989, 0.289538]
 plot(ns.season)
 ```
 
@@ -417,14 +417,14 @@ phase_months <- round(
   2
 )
 cat("Mean phase = ", phase_months[1], " months.\n", sep = "")
-#> Mean phase = 2.32 months.
+#> Mean phase = 1.32 months.
 cat("Lower 95% interval = ", phase_months[2], " months.\n", sep = "")
-#> Lower 95% interval = 2.1 months.
+#> Lower 95% interval = 1.09 months.
 cat("Upper 95% interval = ", phase_months[3], " months.\n", sep = "")
-#> Upper 95% interval = 2.56 months.
+#> Upper 95% interval = 1.55 months.
 ```
 
-The estimated peak in deaths is in early February.
+The estimated peak in deaths is in January.
 
 ## Testing for non-linearity in time series
 
@@ -446,22 +446,21 @@ ntest.residuals <- nonlintest(
 ntest.residuals
 #> Largest and smallest co-ordinates of the third-order moment outside the test limits
 #> Largest positive difference at lags:
-#> 4 4 
+#> 1 1 
 #> Size of largest largest difference:
-#> 387738.8 
+#> 108244.7 
 #> Largest negative difference at lags:
-#> 0 2 
+#> 1 2 
 #> Size of largest negative difference:
-#> -676365.8 
+#> -56687.89 
 #> 
 #> Bootstrap test of non-linearity using the third-order moment
 #> Statistics for areas outside test limits:
 #> observed     obs/SD     median-null    95%-null    p-value
-#> 2825518 7.180007 283324.3 1189583 0
+#> 171189.3 0.6877363 137765.8 610682.4 0.424
 ```
 
-There is evidence of remaining non-linearity in the residuals at lags of
-2 to 4 months.
+There is no evidence of remaining non-linearity in the residuals.
 
 ``` r
 
@@ -480,4 +479,4 @@ plot +
 ![](season-vignette_files/figure-html/plot-non-linear-resid-1.png)
 
 The plot of the third order moment shows the lags with the strongest
-non-linear interactions at (0,2), (4,4) and (10,10).
+non-linear interactions at (1,1) and (1,2).
