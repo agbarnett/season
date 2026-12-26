@@ -24,7 +24,6 @@ Poisson/binomial families) a horizontal reference line at the rate /
 odds ratio of 1.
 }
 \examples{
-\donttest{
 mmodel <- monthglm(
   formula = cvd ~ 1,
   data = CVD,
@@ -35,7 +34,6 @@ mmodel <- monthglm(
 )
 autoplot(mmodel)
 autoplot(mmodel) + ggplot2::labs(x = "Month", y = "Rate ratio")
-}
 }
 \seealso{
 \code{\link[=monthglm]{monthglm()}}

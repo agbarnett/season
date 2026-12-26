@@ -18,10 +18,8 @@
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [autoplot.peri()]
 #' @examples
-#' \donttest{
 #' p <- peri(CVD$cvd)
 #' autoplot(p)
-#' }
 #'
 #' @export
 peri <- function(data, adjmean = TRUE, plot = lifecycle::deprecated()) {
@@ -94,11 +92,9 @@ peri <- function(data, adjmean = TRUE, plot = lifecycle::deprecated()) {
 #' @author Nicholas Tierney
 #' @seealso [peri()]
 #' @examples
-#' \donttest{
 #' p <- peri(CVD$cvd)
 #' autoplot(p)
 #' autoplot(p) + ggplot2::theme_minimal()
-#' }
 #' @export
 autoplot.peri <- function(object, ...) {
   check_if_peri(object)

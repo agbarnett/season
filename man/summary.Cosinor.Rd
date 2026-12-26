@@ -70,7 +70,6 @@ phase, statistical significance, and the regression coefficient table.
 
 }}
 \examples{
-\donttest{
 ## cardiovascular disease data (offset based on number of days in...
 ## ...the month scaled to an average month length)
 res <- cosinor(
@@ -83,8 +82,6 @@ res <- cosinor(
   )
 res
 summary(res)
-}
-\donttest{
 ## cardiovascular disease data (offset based on number of days in...
 ## ...the month scaled to an average month length)
 res <- cosinor(
@@ -97,7 +94,6 @@ res <- cosinor(
   )
 res
 summary(res)
-}
 ## hourly indoor temperature data
 res <- cosinor(
   bedroom ~ 1,

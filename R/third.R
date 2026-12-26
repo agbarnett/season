@@ -26,10 +26,8 @@
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [autoplot.third()]
 #' @examples
-#' \donttest{
 #' t <- third(CVD$cvd, n.lag = 12)
 #' autoplot(t)
-#' }
 #'
 #' @export third
 third <- function(
@@ -130,10 +128,8 @@ third <- function(
 #' @author Nicholas Tierney
 #' @seealso [third()]
 #' @examples
-#' \donttest{
 #' t <- third(CVD$cvd, n.lag = 4)
 #' autoplot(t)
-#' }
 #' @export
 autoplot.third <- function(object, ...) {
   k <- d <- NULL

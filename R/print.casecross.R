@@ -15,7 +15,6 @@
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [casecross()], [summary.casecross()], [coxph()]
 #' @examples
-#' \donttest{
 #' # subset for example
 #' CVDdaily <- subset(CVDdaily, date <= as.Date('1987-12-31'))
 #' # Effect of ozone on CVD death
@@ -25,7 +24,6 @@
 #' )
 #' model1
 #'
-#' }
 #' @export
 print.casecross <- function(x, ...) {
   check_if_casecross(x)

@@ -41,23 +41,20 @@ non-stationarity. This is because a larger standard deviation means more
 change over time.
 }
 \examples{
-\donttest{
 # model to fit an annual pattern to the monthly cardiovascular disease data
 f <- c(12)
 tau <- c(10,50)
-\dontrun{
-  res12 <- nscosinor(
-    data = CVD,
-    response = 'adj',
-    cycles = f,
-    niters = 5000,
-    burnin = 1000,
-    tau = tau
-    )
+# few iterations to keep the example fast, use several thousand in an analysis
+res12 <- nscosinor(
+  data = CVD,
+  response = 'adj',
+  cycles = f,
+  niters = 60,
+  burnin = 20,
+  tau = tau
+)
 summary(res12)
-plot(res12)
-}
-}
+autoplot(res12)
 }
 \seealso{
 \code{\link[=nscosinor]{nscosinor()}} \code{\link[=plot.nsCosinor]{plot.nsCosinor()}}

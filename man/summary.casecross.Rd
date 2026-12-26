@@ -21,7 +21,6 @@ number of control days, the average number of control days per case days, and
 the parameter estimates.
 }
 \examples{
-\donttest{
 # cardiovascular disease data
 # subset for example
 CVDdaily <- subset(CVDdaily, date <= as.Date('1987-12-31'))
@@ -42,7 +41,6 @@ model3 <- casecross(
   confrange = 1
 )
 summary(model3)
-}
 }
 \seealso{
 \code{\link[=casecross]{casecross()}}

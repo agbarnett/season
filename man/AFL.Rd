@@ -29,9 +29,7 @@ b) all 617 players' initials and birthdays (excluding non-Australian
 born players).
 }
 \examples{
-\donttest{
 barplot(AFL$players, names.arg=month.abb)
-}
 
 }
 \keyword{datasets}

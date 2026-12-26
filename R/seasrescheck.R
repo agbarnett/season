@@ -12,7 +12,6 @@
 #'   periodogram (see [cpgram()]).
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @examples
-#' \donttest{
 #' # cardiovascular disease data
 #' # (use an offset of the scaled number of days in a month)
 #' model <- cosinor(
@@ -24,7 +23,6 @@
 #'   offsetmonth = TRUE
 #'   )
 #' seasrescheck(resid(model))
-#' }
 #'
 #' @export
 seasrescheck <- function(res) {

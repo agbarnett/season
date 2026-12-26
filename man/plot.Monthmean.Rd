@@ -20,7 +20,6 @@ Connected dot plot of estimated monthly means.
 with \code{+}. The base R plot below still works.
 }
 \examples{
-\donttest{
 mmean <- monthmean(
   data = CVD,
   resp = 'cvd',
@@ -32,7 +31,6 @@ mmean
 autoplot(mmean)
 # Still works, but deprecated:
 plot(mmean)
-}
 }
 \seealso{
 \code{\link[=autoplot.Monthmean]{autoplot.Monthmean()}}, \code{\link[=monthmean]{monthmean()}}

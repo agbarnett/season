@@ -28,7 +28,6 @@ categorical variable of month.
 will still work, but we recommend using \code{\link[=autoplot.monthglm]{autoplot.monthglm()}}.
 }
 \examples{
-\donttest{
 mmodel <- monthglm(
   formula = cvd ~ 1,
   data = CVD,
@@ -41,7 +40,6 @@ mmodel <- monthglm(
 autoplot(mmodel)
 # Still works, but deprecated:
 plot(mmodel)
-}
 
 }
 \seealso{

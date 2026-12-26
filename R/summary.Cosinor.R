@@ -40,7 +40,6 @@
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [cosinor()] [plot.Cosinor()] [invyrfraction()] [glm()]
 #' @examples
-#' \donttest{
 #' ## cardiovascular disease data (offset based on number of days in...
 #' ## ...the month scaled to an average month length)
 #' res <- cosinor(
@@ -53,7 +52,6 @@
 #'   )
 #' res
 #' summary(res)
-#' }
 #' @export
 summary.Cosinor <- function(object, digits = 2, ...) {
   check_if_cosinor(object)
@@ -141,7 +139,6 @@ summary.Cosinor <- function(object, digits = 2, ...) {
 #' @describeIn summary.Cosinor Print basic results from [cosinor()] using the
 #'   `glm` print method.
 #' @examples
-#' \donttest{
 #' ## cardiovascular disease data (offset based on number of days in...
 #' ## ...the month scaled to an average month length)
 #' res <- cosinor(
@@ -154,7 +151,6 @@ summary.Cosinor <- function(object, digits = 2, ...) {
 #'   )
 #' res
 #' summary(res)
-#' }
 #' @export
 print.Cosinor <- function(x, ...) {
   check_if_cosinor(x)

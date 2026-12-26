@@ -21,7 +21,6 @@ Print the monthly mean estimates from a \code{Monthmean} object produced by
 \code{\link[=monthmean]{monthmean()}}.
 }
 \examples{
-\donttest{
 mmean <- monthmean(
   data = CVD,
   resp = 'cvd',
@@ -29,7 +28,6 @@ mmean <- monthmean(
   adjmonth = 'average'
 )
 mmean
-}
 }
 \seealso{
 \code{monthmean}
