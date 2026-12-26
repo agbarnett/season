@@ -10,6 +10,9 @@
 #' The plots are also called rose diagrams, with the segments then called
 #' "petals".
 #'
+#' `r lifecycle::badge("deprecated")` `plotCircular()` is the former name of
+#' `plot_circular()`.
+#'
 #' @param data Dataset to use for plot as a data.frame.
 #' @param time time variable in the data, typically month or day of the week.
 #' @param type type of data to plot, either "monthly" or "weekly", default:monthly.
@@ -35,19 +38,19 @@
 #' @examples
 #' ## Monthly numbers of AFL players
 #' AFL.frame = data.frame(AFL[c("month", "players", "expected")])
-#'aplot1 = plotCircular(
+#'aplot1 = plot_circular(
 #'  data = AFL.frame,
 #'  time = "month",
 #'  areas = "players",
 #'  legend = "none")
 #' ## The observed and expected number of players per month
-#' aplot = plotCircular(
+#' aplot = plot_circular(
 #' data = AFL.frame,
 #' time = "month",
 #' areas = c("players", "expected"))
 #' ## Creating weekly data as an example
 #'weekfreq <- data.frame(day = 1:7, counts = rpois(n = 7, lambda = 5))
-#'wplot = plotCircular(
+#'wplot = plot_circular(
 #'  data = weekfreq,
 #'  time = "day",
 #'  type = "weekly",
@@ -55,7 +58,7 @@
 #'  legend = "none")
 #'
 #' @export
-plotCircular <- function(
+plot_circular <- function(
   data = NULL,
   type = "monthly",
   time = NULL,
@@ -130,4 +133,39 @@ plotCircular <- function(
   }
 
   circle + ggplot2::theme(legend.position = legend)
+}
+
+#' @rdname plot_circular
+#' @export
+plotCircular <- function(
+  data = NULL,
+  type = "monthly",
+  time = NULL,
+  areas = NULL,
+  main = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  clockwise = TRUE,
+  legend = "bottom",
+  spoke.col = NULL,
+  pieces.col = NULL
+) {
+  lifecycle::deprecate_warn(
+    when = "1.1.0",
+    what = "plotCircular()",
+    with = "plot_circular()"
+  )
+  plot_circular(
+    data = data,
+    type = type,
+    time = time,
+    areas = areas,
+    main = main,
+    xlab = xlab,
+    ylab = ylab,
+    clockwise = clockwise,
+    legend = legend,
+    spoke.col = spoke.col,
+    pieces.col = pieces.col
+  )
 }
