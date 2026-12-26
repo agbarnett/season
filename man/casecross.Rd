@@ -109,7 +109,6 @@ The code assumes that the data frame contains a date variable (in
 \code{\link[=Date]{Date()}} format) called "date".
 }
 \examples{
-\donttest{
 # cardiovascular disease data
 # subset for example
 CVDdaily <- subset(CVDdaily, date <= as.Date('1987-12-31'))
@@ -130,7 +129,6 @@ model3 <- casecross(
   confrange = 1
 )
 summary(model3)
-}
 
 }
 \references{

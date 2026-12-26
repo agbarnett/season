@@ -16,13 +16,11 @@
 #' @seealso [autoplot.nonlintest()], [nonlintest()]
 #' @export
 #' @examples
-#' \donttest{
 #' test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 #' # Recommended:
 #' autoplot(test_res)
 #' # Still works, but deprecated:
 #' plot(test_res)
-#' }
 plot.nonlintest <- function(x, plot = lifecycle::deprecated(), ...) {
   lifecycle::deprecate_warn(
     when = "0.3.17",
@@ -99,12 +97,8 @@ plot.nonlintest <- function(x, plot = lifecycle::deprecated(), ...) {
 #' @author Nicholas Tierney
 #' @seealso [nonlintest()]
 #' @examples
-#' \donttest{
-#' \dontrun{
 #' test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 #' autoplot(test_res)
-#' }
-#' }
 #' @export
 autoplot.nonlintest <- function(object, ...) {
   s <- r <- NULL

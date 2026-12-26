@@ -4,7 +4,6 @@
 #' @param ... further arguments passed to [plot()], or from other methods.
 #' @returns basic summary using the `glm` method for [print()]..
 #' @examples
-#' \donttest{
 #' mmodel <- monthglm(
 #'   formula = cvd~1,
 #'   data = CVD,
@@ -13,7 +12,6 @@
 #'   offsetmonth = TRUE
 #'   )
 #' mmodel
-#' }
 #'
 #' @export
 print.monthglm <- function(x, ...) {

@@ -22,7 +22,6 @@ The default print method for a \code{\link[=casecross]{casecross()}} object prod
 Uses \code{\link[survival:print.coxph]{print.coxph()}}.
 }
 \examples{
-\donttest{
 # subset for example
 CVDdaily <- subset(CVDdaily, date <= as.Date('1987-12-31'))
 # Effect of ozone on CVD death
@@ -32,7 +31,6 @@ model1 <- casecross(
 )
 model1
 
-}
 }
 \seealso{
 \code{\link[=casecross]{casecross()}}, \code{\link[=summary.casecross]{summary.casecross()}}, \code{\link[survival:coxph]{coxph()}}

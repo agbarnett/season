@@ -23,25 +23,22 @@ recommended idiom so users can \code{+ theme_bw()} etc.
 The code produces the season(s) and trend estimates.
 }
 \examples{
-\donttest{
 # model to fit an annual pattern to the monthly cardiovascular disease data
 f <- 12
 tau <- c(10,50)
-\dontrun{
-  res12 <- nscosinor(
-    data = CVD,
-    response = 'adj',
-    cycles = f,
-    niters = 200,
-    burnin = 100,
-    tau = tau
-    )
+# few iterations to keep the example fast, use several thousand in an analysis
+res12 <- nscosinor(
+  data = CVD,
+  response = 'adj',
+  cycles = f,
+  niters = 60,
+  burnin = 20,
+  tau = tau
+)
 # Recommended:
 autoplot(res12)
 # Still works, but deprecated:
 plot(res12)
-}
-}
 }
 \seealso{
 \code{\link[=autoplot.nsCosinor]{autoplot.nsCosinor()}}, \code{\link[=nscosinor]{nscosinor()}}

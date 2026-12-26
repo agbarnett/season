@@ -31,10 +31,8 @@ Pass the result to \link[=autoplot.peri]{autoplot()} to draw the plot.
 Estimated periodogram using the fast Fourier transform (\code{fft}).
 }
 \examples{
-\donttest{
 p <- peri(CVD$cvd)
 autoplot(p)
-}
 
 }
 \seealso{

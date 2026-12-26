@@ -15,7 +15,6 @@
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [autoplot.monthglm()], [monthglm()]
 #' @examples
-#' \donttest{
 #' mmodel <- monthglm(
 #'   formula = cvd ~ 1,
 #'   data = CVD,
@@ -28,7 +27,6 @@
 #' autoplot(mmodel)
 #' # Still works, but deprecated:
 #' plot(mmodel)
-#' }
 #'
 #' @export
 plot.monthglm <- function(
@@ -125,7 +123,6 @@ plot.monthglm <- function(
 #' @author Nicholas Tierney
 #' @seealso [monthglm()]
 #' @examples
-#' \donttest{
 #' mmodel <- monthglm(
 #'   formula = cvd ~ 1,
 #'   data = CVD,
@@ -136,7 +133,6 @@ plot.monthglm <- function(
 #' )
 #' autoplot(mmodel)
 #' autoplot(mmodel) + ggplot2::labs(x = "Month", y = "Rate ratio")
-#' }
 #' @export
 autoplot.monthglm <- function(object, alpha = 0.05, ...) {
   term <- NULL

@@ -22,12 +22,8 @@ exceeds the bootstrap test limits computed by \code{\link[=nonlintest]{nonlintes
 the limits.
 }
 \examples{
-\donttest{
-\dontrun{
 test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 autoplot(test_res)
-}
-}
 }
 \seealso{
 \code{\link[=nonlintest]{nonlintest()}}

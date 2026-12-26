@@ -21,12 +21,10 @@
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [plot_circle()]
 #' @examples
-#' \donttest{
 #' # Recommended:
 #' plot_circle(months = seq(1, 12, 1), dp = 0)
 #' # Still works, but deprecated:
 #' plotCircle(months = seq(1, 12, 1), dp = 0)
-#' }
 #'
 #' @export
 plotCircle <- function(months, dp = 1, ...) {
@@ -157,11 +155,9 @@ plotCircle <- function(months, dp = 1, ...) {
 #' @seealso [plotCircle()] (deprecated base R version)
 #' @export
 #' @examples
-#' \donttest{
 #' plot_circle(months = seq(1, 12, 1), dp = 0)
 #' plot_circle(months = c(1, 3, 5, 7, 9, 11, 12, 10, 8, 6, 4, 2)) +
 #'   ggplot2::labs(title = "Example monthly pattern")
-#' }
 plot_circle <- function(months, dp = 1) {
   if (length(months) != 12) {
     cli::cli_abort(

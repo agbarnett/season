@@ -57,11 +57,7 @@ might be caused by a bi-linear series \eqn{X_t=\alpha
 X_{t-1}\varepsilon_{t-1} +\varepsilon_t}.
 }
 \examples{
-\donttest{
-\dontrun{
 test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
-}
-}
 
 }
 \references{

@@ -10,12 +10,8 @@
 #' @seealso [nonlintest()] [plot.nonlintest()]
 #' @export
 #' @examples
-#' \donttest{
-#' \dontrun{
 #' test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 #' test_res
-#' }
-#' }
 print.nonlintest <- function(x, ...) {
   check_if_nonlintest(x)
   # 1) Stats on third order moment

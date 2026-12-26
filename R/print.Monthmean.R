@@ -12,7 +12,6 @@
 #' @seealso `monthmean`
 #' @export
 #' @examples
-#' \donttest{
 #' mmean <- monthmean(
 #'   data = CVD,
 #'   resp = 'cvd',
@@ -20,7 +19,6 @@
 #'   adjmonth = 'average'
 #' )
 #' mmean
-#' }
 print.Monthmean <- function(x, digits = 1, ...) {
   check_if_monthmean(x)
   toprint <- data.frame(

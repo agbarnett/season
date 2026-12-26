@@ -29,12 +29,10 @@ year and month.
 The existing function still works.
 }
 \examples{
-\donttest{
   # Recommended:
   plot_month(data = CVD, resp = "cvd", panels = 12)
   # Still works, but deprecated:
   plotMonth(data = CVD, resp = "cvd", panels = 12)
-}
 
 }
 \references{
