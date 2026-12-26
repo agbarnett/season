@@ -16,18 +16,15 @@
 #' summary(mmodel)
 #' @export
 print.summary.monthglm <- function(x, ...) {
-  ## report results
-  cat('Number of observations =', x$n, '\n')
-  ratios <- switch(
+  heading <- switch(
     x$month.effect,
-    RR = "Rate ratios\n",
-    OR = "Odds ratios\n",
-    ""
+    RR = "Rate ratios",
+    OR = "Odds ratios",
+    "Differences"
   )
-  cat(
-    ratios,
-    "\n"
-  )
+  cat_field("Number of observations", x$n)
+  cli::cat_line()
+  cli::cat_rule(paste(heading, "by month"))
   print(x$month.ests, ...)
   invisible(x)
 }

@@ -41,7 +41,8 @@
 #'   potential flexibility in the trend and season.
 #' @param lambda distance between observations (lambda=1/12 for monthly data,
 #' default).
-#' @param div divisor at which MCMC sample progress is reported (default=50).
+#' @param div number of iterations between updates of the progress bar
+#' (default=50).
 #' @param monthly TRUE for monthly data.
 #' @param alpha Statistical significance level used by the confidence
 #' intervals.
@@ -167,14 +168,14 @@ nscosinor <- function(
   num_upper <- round((niters - burnin) * prob_upper)
   for_fitted <- all_seasons + chain_alpha$trend[seq_len(n), iters]
 
-  alpha_draws <- chain_alpha$trend[seq_len(n), burnin:niters]
+  alpha_draws <- chain_alpha$trend[seq_len(n), iters]
   trend <- draws_trend(alpha_draws, num_lower, num_upper)
   oseason <- draws_trend(all_seasons, num_lower, num_upper)
   new_fitted <- draws_trend(for_fitted, num_lower, num_upper)
 
   # get the right index out for the season, e.g., cycle = c(6, 12)
   season_nd <- lapply(chain_alpha$seasons, \(s) {
-    draws_trend(s[seq_len(n), burnin:niters], num_lower, num_upper)
+    draws_trend(s[seq_len(n), iters], num_lower, num_upper)
   })
 
   season <- do.call(cbind, season_nd)
@@ -189,7 +190,11 @@ nscosinor <- function(
   fitted <- trend$mean + oseason$mean
   res <- resp - fitted # calculate the residuals
   ## original call with defaults (see amer package)
-  call <- match_call_with_defaults(match.call(), sys.function())
+  call <- match_call_with_defaults(
+    match.call(),
+    sys.function(),
+    values = list(niters = niters, burnin = burnin, tau = tau)
+  )
 
   result <- list(
     call = call,

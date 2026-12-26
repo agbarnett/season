@@ -19,7 +19,7 @@ res_monthly <- cosinor(
 test_that("cosinor returns the documented Cosinor structure", {
   expect_s3_class(res_monthly, "Cosinor")
   expect_snapshot(names(res_monthly))
-  expect_snapshot(res_monthly$glm)
+  expect_snapshot(res_monthly)
 })
 
 test_that("Replicate results on page 77", {

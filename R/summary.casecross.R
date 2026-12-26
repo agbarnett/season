@@ -6,9 +6,21 @@
 #' the parameter estimates.
 #'
 #' @param object a [casecross()] object produced by [casecross()].
+#' @param x a `summary.casecross` object produced by [summary.casecross()].
 #' @param \dots further arguments passed to or from other methods.
-#' @returns The number of control days, the average number of control days per
-#'   case days, and the parameter estimates.
+#' @returns `summary.casecross()` returns a list with the following elements:
+#'   * `stratalength`: length of the strata in days.
+#'   * `stratamonth`: strata are calendar months (TRUE/FALSE).
+#'   * `matchdow`: matched on day of the week (TRUE/FALSE).
+#'   * `matchconf`: name of the matched confounder, or `NULL`.
+#'   * `confrange`: range of the confounder within which case and control days
+#'     are matched.
+#'   * `n_cases`: total number of cases.
+#'   * `n_case_days`: number of case days with available control days.
+#'   * `n_control_days`: average number of control days per case day.
+#'   * `ctable`: table of regression coefficients.
+#'
+#'   `print.summary.casecross()` returns `x` invisibly.
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [casecross()]
 #' @examples
@@ -37,41 +49,44 @@
 #' @export
 summary.casecross <- function(object, ...) {
   check_if_casecross(object)
-  ## output results
-  if (!object$call$stratamonth) {
-    cat(
-      'Time-stratified case-crossover with a stratum length of',
-      object$call$stratalength,
-      'days\n'
-    )
-  }
-  if (object$call$stratamonth) {
-    cat('Time-stratified case-crossover with months as strata\n')
-  } # Added Oct 2011
-  if (object$call$matchdow) {
-    cat('Matched on day of the week\n')
-  }
-  if (!is.null(object$call$matchconf)) {
-    cat(
-      'Matched on',
-      object$call$matchconf,
-      'plus/minus',
-      object$call$confrange,
-      '\n'
-    )
-  }
-  cat('Total number of cases', object$n_cases, '\n')
-  cat(
-    'Number of case days with available control days',
-    object$n_case_days,
-    '\n'
+  result <- list(
+    stratalength = object$call$stratalength,
+    stratamonth = object$call$stratamonth,
+    matchdow = object$call$matchdow,
+    matchconf = object$call$matchconf,
+    confrange = object$call$confrange,
+    n_cases = object$n_cases,
+    n_case_days = object$n_case_days,
+    n_control_days = object$n_control_days,
+    ctable = stats::coef(summary(object$cox_model))
   )
-  cat(
-    'Average number of control days per case day',
-    object$n_control_days,
-    '\n'
-  )
-  cat('\nParameter Estimates:\n')
-  s <- summary(object$cox_model)
-  print(s$coef, ...)
+  class(result) <- c("summary.casecross", class(result))
+  # uses print.summary.casecross
+  result
+}
+
+#' @rdname summary.casecross
+#' @export
+print.summary.casecross <- function(x, ...) {
+  check_if_class(x, "summary.casecross")
+  strata <- if (x$stratamonth) {
+    "calendar months"
+  } else {
+    paste(x$stratalength, "days")
+  }
+  cli::cat_rule("Time-stratified case-crossover")
+  cat_field("Stratum length", strata)
+  if (x$matchdow) {
+    cli::cat_line("Matched on day of the week")
+  }
+  if (!is.null(x$matchconf)) {
+    cli::cat_line("Matched on ", x$matchconf, " plus/minus ", x$confrange)
+  }
+  cat_field("Total number of cases", x$n_cases)
+  cat_field("Number of case days with available control days", x$n_case_days)
+  cat_field("Average number of control days per case day", x$n_control_days)
+  cli::cat_line()
+  cli::cat_rule("Parameter estimates")
+  stats::printCoefmat(x$ctable, has.Pvalue = TRUE, ...)
+  invisible(x)
 }

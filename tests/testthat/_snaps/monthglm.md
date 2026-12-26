@@ -48,8 +48,10 @@
       monthglm(cvd ~ 1, data = CVD, family = poisson(), refmonth = 1, offsetpop = expression(
         pop))
     Output
+      -- Monthly model ---------------------------------------------------------------
       
-      Call:  stats::glm(formula = form, family = family, data = data, offset = model_offset)
+      Call:  monthglm(formula = cvd ~ 1, data = CVD, family = poisson(), refmonth = 1, 
+          offsetpop = expression(pop), monthvar = "month", offsetmonth = FALSE)
       
       Coefficients:
       (Intercept)    monthsFeb    monthsMar    monthsApr    monthsMay    monthsJun  
