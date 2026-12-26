@@ -139,11 +139,7 @@ test_that("nscosinor handles two seasonal cycles", {
   # expect that we get back 2 sets of columns
   expect_identical(ncol(res$season), as.integer(length(cycle_vec) * 3))
 
-  # Don't snapshot the MCMC trajectory itself — BLAS/LAPACK varies by
-  # platform (Accelerate on mac, OpenBLAS on Linux, Rblas on Windows)
-  # and tiny per-operation differences compound through ~50 iterations
-  # of mvrnorm/qr.solve/%*% into visibly different summary quantiles.
-  # Verify structure and well-formedness instead.
+  # Verify structure and well-formedness.
   season <- res$season
   expect_identical(dim(season), c(nrow(head(CVD, 48)), 6L))
   expect_true(all(is.finite(unlist(season))))
@@ -315,4 +311,71 @@ test_that("nscosinor() aligns fitted values with the observations", {
   # the first peak is observation 12, 11 steps after observation 1
   phase <- summary(fit)$stats$phasestats[1] %% (2 * pi)
   expect_equal(phase, 2 * pi * 11 / 12, tolerance = 0.02)
+})
+
+test_that("nscosinor() gives the same chain on every platform", {
+  set.seed(2026 - 12 - 26)
+  fit <- nscosinor(
+    data = head(CVD, 60),
+    response = "adj",
+    cycles = c(6, 12),
+    tau = c(10, 50, 50),
+    niters = 80,
+    burnin = 20,
+    div = 1000
+  )
+  expect_equal(
+    colMeans(fit$chains),
+    c(
+      std.error = 90.67510469,
+      std.season1 = 0.144278388,
+      std.season2 = 0.3731504874,
+      phase1 = 2.548111016,
+      phase2 = 0.2740030762,
+      amplitude1 = 81.94749619,
+      amplitude2 = 218.4709604
+    ),
+    tolerance = 1e-6
+  )
+})
+
+test_that("nscosinor() excludes the burn-in from the trend and season", {
+  set.seed(1)
+  fit <- nscosinor(
+    data = head(CVD, 60),
+    response = "adj",
+    cycles = 12,
+    tau = c(10, 50),
+    niters = 80,
+    burnin = 20,
+    div = 1000
+  )
+  expect_equal(fit$trend$mean + fit$oseason$mean, fit$fitted.values$mean)
+  expect_equal(fit$season$mean, fit$oseason$mean)
+})
+
+test_that("nscosinor() accepts a linear trend (tau[1] = 0)", {
+  # The trend states then have no noise and a singular covariance matrix.
+  set.seed(1)
+  fit <- nscosinor(
+    data = head(CVD, 60),
+    response = "adj",
+    cycles = 12,
+    tau = c(0, 50),
+    niters = 80,
+    burnin = 20,
+    div = 1000
+  )
+  expect_true(all(is.finite(fit$chains)))
+})
+
+test_that("draw_mvnorm() draws with the requested mean and covariance", {
+  set.seed(1)
+  sigma <- matrix(c(4, 1.5, 1.5, 1), 2)
+  draws <- replicate(2e4, draw_mvnorm(c(10, -5), sigma))
+  expect_equal(rowMeans(draws), c(10, -5), tolerance = 0.01)
+  expect_equal(stats::cov(t(draws)), sigma, tolerance = 0.05)
+  # singular: both elements move together
+  draw <- draw_mvnorm(c(0, 0), matrix(1, 2, 2))
+  expect_equal(draw[[1]], draw[[2]])
 })
