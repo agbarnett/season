@@ -117,7 +117,7 @@ plot.Cosinor <- function(x, ...) {
 #' `type` of the model.
 #'
 #' @param object a `Cosinor` object produced by [cosinor()].
-#' @param ... unused, for S3 generic compatibility.
+#' @inheritParams autoplot.peri
 #' @returns a ggplot object.
 #' @author Nicholas Tierney
 #' @seealso [cosinor()], [summary.Cosinor()], [seasrescheck()]

@@ -125,7 +125,7 @@ third <- function(
 #' non-redundant region.
 #'
 #' @param object a `"third"` object produced by [third()].
-#' @param ... unused, for S3 generic compatibility.
+#' @inheritParams autoplot.peri
 #' @returns a ggplot contour plot.
 #' @author Nicholas Tierney
 #' @seealso [third()]

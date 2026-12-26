@@ -15,7 +15,7 @@
 #'
 #' @aliases summary.nsCosinor
 #' @param object a `nsCosinor` object produced by [nscosinor()].
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
 #' @returns a list with the following elements:
 #'   * cycles: vector of cycles in units of time, e.g., for a six and twelve
 #'     month pattern `cycles=c(6,12)`.

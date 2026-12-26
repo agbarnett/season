@@ -7,7 +7,7 @@
 peri(data, adjmean = TRUE, plot = lifecycle::deprecated())
 }
 \arguments{
-\item{data}{a data frame.}
+\item{data}{a vector of equally spaced numeric observations (time series).}
 
 \item{adjmean}{subtract the mean from the series before calculating the
 periodogram (default=TRUE).}

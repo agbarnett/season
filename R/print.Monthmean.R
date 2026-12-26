@@ -4,7 +4,7 @@
 #' Print the monthly mean estimates from a `Monthmean` object produced by
 #' [monthmean()].
 #'
-#' @param x a `Monthmean` object produced by [monthmean()].
+#' @inheritParams plot.Monthmean
 #' @inheritParams summary.Cosinor
 #' @param \dots additional arguments passed to [print()].
 #' @returns a table of values of Month and means

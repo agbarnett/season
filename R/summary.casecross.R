@@ -6,7 +6,7 @@
 #' the parameter estimates.
 #'
 #' @param object a [casecross()] object produced by [casecross()].
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
 #' @returns The number of control days, the average number of control days per
 #'   case days, and the parameter estimates.
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}

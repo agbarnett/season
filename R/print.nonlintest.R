@@ -4,7 +4,7 @@
 #' [nonlintest()].
 #'
 #' @param x a `nonlintest` object produced by [nonlintest()].
-#' @param \dots additional arguments to [plot()]
+#' @inheritParams print.nsCosinor
 #' @returns summary of Results of the Non-linear Test.
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [nonlintest()] [plot.nonlintest()]

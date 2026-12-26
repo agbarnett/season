@@ -13,10 +13,10 @@
 #' amplitude is given on an absolute scale. `print()` uses the `glm` method for
 #' [print()] on the underlying model.
 #'
-#' @param object a `Cosinor` object produced by [cosinor()].
 #' @param x a `Cosinor` or `summary.Cosinor` object.
 #' @param digits minimal number of significant digits, see [print.default()].
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
+#' @inheritParams autoplot.Cosinor
 #' @returns `summary.Cosinor()` returns a list with the following named elements:
 #'   * n: sample size.
 #'   * amp: estimated amplitude.

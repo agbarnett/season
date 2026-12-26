@@ -56,7 +56,7 @@ plot.Monthmean <- function(x, ...) {
 #' Returns a ggplot of the per-month means computed by [monthmean()].
 #'
 #' @param object a `Monthmean` object produced by [monthmean()].
-#' @param ... unused, for S3 generic compatibility.
+#' @inheritParams autoplot.peri
 #' @returns a ggplot object.
 #' @author Nicholas Tierney
 #' @seealso [monthmean()]
