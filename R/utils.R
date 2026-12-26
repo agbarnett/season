@@ -99,7 +99,7 @@ parse_indep <- function(formula) {
 hourly_frac <- function(resp) {
   number <- as.numeric(format(resp, '%H')) +
     (as.numeric(format(resp, '%M')) / 60) +
-    (as.numeric(format(resp, '%S')) / 60 * 60)
+    (as.numeric(format(resp, '%S')) / 3600)
   frac <- number / 24
   frac
 }
