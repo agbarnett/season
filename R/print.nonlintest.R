@@ -18,56 +18,40 @@
 #' }
 print.nonlintest <- function(x, ...) {
   check_if_nonlintest(x)
-  # 1) Stats on third order moment
-  diff_l <- x$region * 0
-  diff_u <- x$region * 0
-  index <- which(x$region > 0, arr.ind = TRUE)
-  if (length(index) > 0) {
-    diff_u[index] <- x$region[index]
-  }
-  index <- which(x$region < 0, arr.ind = TRUE)
-  if (length(index) > 0) {
-    diff_l[index] <- x$region[index]
+  region <- x$region
+  lags <- function(value) {
+    index <- which(region == value, arr.ind = TRUE) - 1
+    paste0("(", index[, 1], ", ", index[, 2], ")", collapse = " ")
   }
 
-  cat(
-    "Largest and smallest co-ordinates of the third-order moment outside",
-    "the test limits\n"
-  )
-  # Upper limit
-  if (max(diff_u) > 0) {
-    index <- which(diff_u == max(diff_u), arr.ind = TRUE)
-    cat('Largest positive difference at lags:\n')
-    cat(index - 1, '\n')
-    cat('Size of largest largest difference:\n')
-    cat(max(diff_u), '\n')
+  cli::cat_rule("Third-order moment outside the test limits")
+  if (max(region) > 0) {
+    cat_field("Largest positive difference", format(max(region), ...))
+    cat_field("  at lags", lags(max(region)))
+  } else {
+    cli::cat_line("Largest difference is zero")
   }
-  if (max(diff_u) == 0) {
-    cat('Largest difference is zero\n')
-  }
-  # Lower limit
-  if (min(diff_l) < 0) {
-    index <- which(diff_l == min(diff_l), arr.ind = TRUE)
-    cat('Largest negative difference at lags:\n')
-    cat(index - 1, '\n')
-    cat('Size of largest negative difference:\n')
-    cat(min(diff_l), '\n')
-  }
-  if (min(diff_l) == 0) {
-    cat('Smallest difference is zero\n')
+  if (min(region) < 0) {
+    cat_field("Largest negative difference", format(min(region), ...))
+    cat_field("  at lags", lags(min(region)))
+  } else {
+    cli::cat_line("Smallest difference is zero")
   }
 
-  # 2) Bootstrap stats
-  cat('\nBootstrap test of non-linearity using the third-order moment\n')
-  cat('Statistics for areas outside test limits:\n')
-  cat('observed     obs/SD     median-null    95%-null    p-value\n')
-  cat(
-    x$stats$outside,
-    x$stats$stan,
-    x$stats$median,
-    x$stats$upper,
-    x$stats$pvalue,
-    '\n'
+  cli::cat_line()
+  cli::cat_rule("Bootstrap test of non-linearity")
+  cli::cat_line("Total area outside the test limits:")
+  print(
+    data.frame(
+      observed = x$stats$outside,
+      "obs/SD" = x$stats$stan,
+      "median-null" = x$stats$median,
+      "95%-null" = x$stats$upper,
+      "p-value" = x$stats$pvalue,
+      check.names = FALSE
+    ),
+    row.names = FALSE,
+    ...
   )
   invisible(x)
 }

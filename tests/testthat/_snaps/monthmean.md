@@ -3,6 +3,7 @@
     Code
       mm
     Output
+      -- Monthly means ---------------------------------------------------------------
            Month  Mean
          January 402.6
         February 366.1
@@ -67,6 +68,7 @@
     Message
       Total number of days: 365
     Output
+      -- Monthly means ---------------------------------------------------------------
            Month Mean
          January    1
         February    2

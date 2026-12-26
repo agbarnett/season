@@ -3,8 +3,11 @@
     Code
       print(m)
     Output
+      -- Cosinor ---------------------------------------------------------------------
       
-      Call:  stats::glm(formula = form, family = family, data = data, offset = offset)
+      Call:  cosinor(formula = cvd ~ 1, date = "month", data = CVD, family = poisson(), 
+          type = "monthly", offsetmonth = TRUE, cycles = 1, alpha = 0.05, 
+          text = TRUE, rescheck = FALSE, offsetpop = NULL, link = "log")
       
       Coefficients:
       (Intercept)         cosw         sinw  
@@ -28,8 +31,10 @@
     Code
       print(m)
     Output
+      -- Monthly model ---------------------------------------------------------------
       
-      Call:  stats::glm(formula = form, family = family, data = data, offset = model_offset)
+      Call:  monthglm(formula = cvd ~ 1, data = CVD, family = poisson(), offsetmonth = TRUE, 
+          refmonth = 1, monthvar = "month", offsetpop = NULL)
       
       Coefficients:
       (Intercept)    monthsFeb    monthsMar    monthsApr    monthsMay    monthsJun  
@@ -55,6 +60,7 @@
     Code
       print(mm)
     Output
+      -- Monthly means ---------------------------------------------------------------
            Month  Mean
          January 402.6
         February 366.1
@@ -83,14 +89,14 @@
     Code
       print(res)
     Output
-      Largest and smallest co-ordinates of the third-order moment outside the test limits
+      -- Third-order moment outside the test limits ----------------------------------
       Largest difference is zero
       Smallest difference is zero
       
-      Bootstrap test of non-linearity using the third-order moment
-      Statistics for areas outside test limits:
-      observed     obs/SD     median-null    95%-null    p-value
-      0 0 0.004686457 0.2214431 0.6 
+      -- Bootstrap test of non-linearity ---------------------------------------------
+      Total area outside the test limits:
+       observed obs/SD median-null  95%-null p-value
+              0      0 0.004686457 0.2214431     0.6
 
 # print.nonlintest errors on non-nonlintest input
 
@@ -106,18 +112,16 @@
     Code
       print(m)
     Output
-      Non-stationary cosinor
-      
+      -- Non-stationary cosinor ------------------------------------------------------
       Call:
       nscosinor(data = head(CVD, 60), response = "adj", cycles = 12, 
           niters = 60, burnin = 30, tau = c(10, 50), div = 1000, lambda = 1/12, 
           monthly = TRUE, alpha = 0.05, year_col = "year", month_col = "month")
       
-      Number of MCMC samples = 31
+      Number of MCMC samples: 30
+      Length of time series: 60
       
-      Length of time series = 60
-      
-      Residual statistics
+      -- Residuals -------------------------------------------------------------------
           Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
       -189.536  -59.634   -3.255    7.044   73.342  351.158 
 
@@ -135,9 +139,13 @@
     Code
       print(m)
     Output
+      -- Case-crossover model --------------------------------------------------------
       Call:
-      survival::coxph(formula = form_final, data = finished, weights = outcome, 
-          method = "breslow")
+      casecross(formula = cvd ~ o3mean + tmpd + Mon + Tue + Wed + Thu + 
+          Fri + Sat, data = subset(CVDdaily, date <= as.Date("1987-12-31")), 
+          stratalength = 28, matchdow = FALSE, matchconf = NULL, confrange = 0, 
+          stratamonth = FALSE, exclusion = 2, usefinalwindow = TRUE, 
+          date_col = "date")
       
                   coef exp(coef)  se(coef)      z      p
       o3mean -0.002883  0.997122  0.001129 -2.553 0.0107
@@ -175,18 +183,20 @@
     Code
       print(summary(m))
     Output
-      Cosinor test:
-      Number of observations = 168 
-      Amplitude = 232.34 (absolute scale) 
-      Phase: Month = 1.3 
-      Low point: Month = 7.3 
-      Significant seasonality based on adjusted significance level of 0.025  =  TRUE 
+      -- Cosinor test ----------------------------------------------------------------
+      Number of observations: 168
+      Amplitude: 232.34 (absolute scale)
+      Phase: Month = 1.3
+      Low point: Month = 7.3
+      Significant seasonality based on adjusted significance level of 0.025: TRUE
       
-      Regression coefficients:
-                    Estimate  Std..Error     z.value     Pr...z..
-      (Intercept) 7.21933179 0.002093436 3448.557005 0.000000e+00
-      cosw        0.15552367 0.002955997   52.612939 0.000000e+00
-      sinw        0.02237303 0.002949022    7.586594 3.284251e-14
+      -- Regression coefficients -----------------------------------------------------
+                   Estimate Std. Error   z value  Pr(>|z|)    
+      (Intercept) 7.2193318  0.0020934 3448.5570 < 2.2e-16 ***
+      cosw        0.1555237  0.0029560   52.6129 < 2.2e-16 ***
+      sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***
+      ---
+      Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 # print.summary.Cosinor errors on non-summary.Cosinor input
 
@@ -202,9 +212,9 @@
     Code
       print(summary(m))
     Output
-      Number of observations = 168 
-      Rate ratios
-       
+      Number of observations: 168
+      
+      -- Rate ratios by month --------------------------------------------------------
                      mean     lower     upper     zvalue        pvalue
       monthsFeb 0.9001334 0.8835557 0.9170223 -11.093389  1.350710e-28
       monthsMar 0.8248895 0.8097153 0.8403480 -20.321628  8.278563e-92
@@ -223,9 +233,9 @@
     Code
       print(summary(m))
     Output
-      Number of observations = 168 
-      Odds ratios
-       
+      Number of observations: 168
+      
+      -- Odds ratios by month --------------------------------------------------------
                      mean     lower     upper    zvalue        pvalue
       monthsFeb 0.7956431 0.7741639 0.8177182 -16.37211  3.025234e-60
       monthsMar 0.6704909 0.6527854 0.6886767 -29.27641 2.071210e-188
@@ -242,20 +252,21 @@
 # print.summary.nsCosinor prints amplitude and phase blocks
 
     Code
-      print.summary.nsCosinor(summary(m))
+      print(summary(m))
     Output
-      Statistics for non-stationary cosinor based on MCMC chains
-      Number of MCMC samples = 31
+      -- Non-stationary cosinor ------------------------------------------------------
+      Number of MCMC samples: 30
+      Mean and 95% confidence interval from the MCMC chains
       
-      Standard deviations
-      Residual, mean=121.731, 95% CI [96.7904, 143.502]
-      Cycle=12
-      Season, mean=0.402245, 95% CI [0.176704, 0.633636]
+      -- Standard deviations ---------------------------------------------------------
+                            mean  lower  upper
+      Residual             121.7  96.79  143.5
+      Season (cycle = 12) 0.4022 0.1767 0.6336
       
-      Phase and amplitude
-      Cycle=12
-      Amplitude, mean=221.847, 95% CI [191.653, 250.216]
-      Phase (radians), mean=0.159103, 95% CI [-0.0188826, 0.331073]
+      -- Amplitude and phase ---------------------------------------------------------
+                                      mean    lower  upper
+      Amplitude (cycle = 12)         221.8    191.7  250.2
+      Phase in radians (cycle = 12) 0.1591 -0.01888 0.3311
 
 # print.summary.nsCosinor errors on non-summary.nsCosinor input
 
@@ -269,23 +280,22 @@
 # print.summary.nsCosinor handles multiple seasonal cycles
 
     Code
-      print.summary.nsCosinor(summary(m))
+      print(summary(m))
     Output
-      Statistics for non-stationary cosinor based on MCMC chains
-      Number of MCMC samples = 31
+      -- Non-stationary cosinor ------------------------------------------------------
+      Number of MCMC samples: 30
+      Mean and 95% confidence interval from the MCMC chains
       
-      Standard deviations
-      Residual, mean=101.679, 95% CI [80.7164, 128.499]
-      Cycle=6
-      Season, mean=0.215499, 95% CI [0.0962123, 0.397886]
-      Cycle=12
-      Season, mean=0.217323, 95% CI [0.154156, 0.327951]
+      -- Standard deviations ---------------------------------------------------------
+                            mean   lower  upper
+      Residual             101.7   80.72  128.5
+      Season (cycle = 6)  0.2155 0.09621 0.3979
+      Season (cycle = 12) 0.2173  0.1542  0.328
       
-      Phase and amplitude
-      Cycle=6
-      Amplitude, mean=97.4839, 95% CI [46.5422, 143.432]
-      Phase (radians), mean=0.14552, 95% CI [-0.315901, 0.533147]
-      Cycle=12
-      Amplitude, mean=230.109, 95% CI [192.426, 267.502]
-      Phase (radians), mean=0.188635, 95% CI [0.00796856, 0.378768]
+      -- Amplitude and phase ---------------------------------------------------------
+                                      mean    lower  upper
+      Amplitude (cycle = 6)          97.48    46.54  143.4
+      Amplitude (cycle = 12)         230.1    192.4  267.5
+      Phase in radians (cycle = 6)  0.1455  -0.3159 0.5331
+      Phase in radians (cycle = 12) 0.1886 0.007969 0.3788
 

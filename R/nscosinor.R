@@ -41,7 +41,8 @@
 #'   potential flexibility in the trend and season.
 #' @param lambda distance between observations (lambda=1/12 for monthly data,
 #' default).
-#' @param div divisor at which MCMC sample progress is reported (default=50).
+#' @param div number of iterations between updates of the progress bar
+#' (default=50).
 #' @param monthly TRUE for monthly data.
 #' @param alpha Statistical significance level used by the confidence
 #' intervals.
@@ -189,7 +190,11 @@ nscosinor <- function(
   fitted <- trend$mean + oseason$mean
   res <- resp - fitted # calculate the residuals
   ## original call with defaults (see amer package)
-  call <- match_call_with_defaults(match.call(), sys.function())
+  call <- match_call_with_defaults(
+    match.call(),
+    sys.function(),
+    values = list(niters = niters, burnin = burnin, tau = tau)
+  )
 
   result <- list(
     call = call,

@@ -135,7 +135,17 @@ casecross <- function(
   check_formula_has_iv(formula)
 
   ## original call with defaults (see amer package)
-  call <- match_call_with_defaults(match.call(), sys.function())
+  call <- match_call_with_defaults(
+    match.call(),
+    sys.function(),
+    values = list(
+      stratalength = stratalength,
+      matchdow = matchdow,
+      matchconf = matchconf,
+      confrange = confrange,
+      stratamonth = stratamonth
+    )
+  )
 
   form <- append_terms_to_formula(formula, paste0(date_col, " + dow"))
 
