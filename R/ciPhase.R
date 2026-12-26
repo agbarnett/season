@@ -8,6 +8,9 @@
 #' zero. The mean and confidence interval are calculated on the rotated values,
 #' then the estimates are rotated back.
 #'
+#' `r lifecycle::badge("deprecated")` `ciPhase()` is the former name of
+#' `ci_phase()`.
+#'
 #' @param theta chain of Markov chain Monte Carlo (MCMC) samples of the phase.
 #' @param alpha the confidence level (default = 0.05 for a 95\% confidence
 #' interval).
@@ -26,11 +29,11 @@
 #' # 2000 normal samples, centred on zero
 #' theta <- rnorm(n = 2000, mean = 0, sd = pi / 50)
 #' hist(theta, breaks = seq(-pi / 8, pi / 8, pi / 30))
-#' ciPhase(theta)
+#' ci_phase(theta)
 #' }
 #'
 #' @export
-ciPhase <- function(theta, alpha = 0.05) {
+ci_phase <- function(theta, alpha = 0.05) {
   # proposed centres
   theta_c <- seq(
     from = 0,
@@ -62,4 +65,15 @@ ciPhase <- function(theta, alpha = 0.05) {
   )
 
   result
+}
+
+#' @rdname ci_phase
+#' @export
+ciPhase <- function(theta, alpha = 0.05) {
+  lifecycle::deprecate_warn(
+    when = "1.1.0",
+    what = "ciPhase()",
+    with = "ci_phase()"
+  )
+  ci_phase(theta = theta, alpha = alpha)
 }

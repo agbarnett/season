@@ -1,3 +1,13 @@
+# season (development version)
+
+## New features
+
+* New names in snake_case: `ci_phase()`, `create_adj()` and `plot_circular()` (#31).
+
+## Deprecations
+
+* `ciPhase()`, `createAdj()` and `plotCircular()` are deprecated in favour of `ci_phase()`, `create_adj()` and `plot_circular()` (#31). The `suffix` argument of `createAdj()` had no effect, so `create_adj()` does not have it.
+
 # season 1.0.0
 
 * Added a `NEWS.md` file to track changes to the package.

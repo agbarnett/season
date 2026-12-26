@@ -65,7 +65,7 @@ summary.nsCosinor <- function(object, ...) {
   for (j in seq_len(k)) {
     wstats[j, ] <- mcmc_summary_stats(object$chains[, 1 + j])
     ampstats[j, ] <- mcmc_summary_stats(object$chains[, 1 + 2 * k + j])
-    pstat <- ciPhase(as.vector(object$chains[, 1 + k + j]))
+    pstat <- ci_phase(as.vector(object$chains[, 1 + k + j]))
     phasestats[j, ] <- c(pstat$mean, pstat$lower, pstat$upper)
   }
 

@@ -14,10 +14,12 @@
 #' In this case the matrix represents those time points that we wish to assume
 #' to be correlated.
 #'
+#' `r lifecycle::badge("deprecated")` `createAdj()` is the former name of
+#' `create_adj()`.
+#'
 #' @param matrix square matrix with 1's for neighbours and NA's for
 #' non-neighbours.
-#' @param suffix string to be appended to "num", "adj" and
-#' "weights" object names
+#' @param suffix not used.
 #' @returns A list of:
 #'   * num: the total number of neighbours
 #'   * adj: the index number of the adjacent neighbours
@@ -29,11 +31,11 @@
 #' x <- c(NA,1,NA,NA,NA)
 #' V <- toeplitz(x)
 #' V
-#' createAdj(V)
+#' create_adj(V)
 #' }
 #'
-#' @export createAdj
-createAdj <- function(matrix, suffix = NULL) {
+#' @export
+create_adj <- function(matrix) {
   check_if_matrix(matrix)
   check_if_square(matrix)
   check_if_symmetric(matrix)
@@ -64,4 +66,15 @@ createAdj <- function(matrix, suffix = NULL) {
   )
 
   ret
+}
+
+#' @rdname create_adj
+#' @export
+createAdj <- function(matrix, suffix = NULL) {
+  lifecycle::deprecate_warn(
+    when = "1.1.0",
+    what = "createAdj()",
+    with = "create_adj()"
+  )
+  create_adj(matrix = matrix)
 }

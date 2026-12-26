@@ -225,14 +225,14 @@ test_that("plotCircle - 12 monthly values", {
   )
 })
 
-# plotCircular ----------------------------------------------------------
+# plot_circular ---------------------------------------------------------
 afl_frame <- data.frame(AFL[c("month", "players", "expected")])
 test_that("plotCircular - single area", {
   skip_on_ci()
   skip_on_cran()
   vdiffr::expect_doppelganger(
     "plotCircular-one-area",
-    plotCircular(
+    plot_circular(
       data = afl_frame,
       time = "month",
       areas = "players",
@@ -245,7 +245,7 @@ test_that("plotCircular accepts clockwise=FALSE", {
   skip_on_ci()
   skip_on_cran()
   expect_no_error(
-    plotCircular(
+    plot_circular(
       data = afl_frame,
       time = "month",
       areas = "players",
@@ -260,7 +260,7 @@ test_that("plotCircular - two areas", {
   skip_on_cran()
   vdiffr::expect_doppelganger(
     "plotCircular-two-areas",
-    plotCircular(
+    plot_circular(
       data = afl_frame,
       time = "month",
       areas = "players",
