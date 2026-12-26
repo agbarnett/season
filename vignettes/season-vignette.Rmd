@@ -339,7 +339,7 @@ cat("Lower 95% interval = ", phase_months[2], " months.\n", sep = "")
 cat("Upper 95% interval = ", phase_months[3], " months.\n", sep = "")
 ```
 
-The estimated peak in deaths is in early February.
+The estimated peak in deaths is in January.
 
 ## Testing for non-linearity in time series
 
@@ -358,7 +358,7 @@ ntest.residuals <- nonlintest(
 ntest.residuals
 ```
 
-There is evidence of remaining non-linearity in the residuals at lags of 2 to 4 months.
+There is no evidence of remaining non-linearity in the residuals.
 
 ```{r}
 #| label: plot-non-linear-resid
@@ -377,4 +377,4 @@ plot +
   ) 
 ```
 
-The plot of the third order moment shows the lags with the strongest non-linear interactions at (0,2), (4,4) and (10,10).
+The plot of the third order moment shows the lags with the strongest non-linear interactions at (1,1) and (1,2).

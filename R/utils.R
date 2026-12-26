@@ -352,9 +352,9 @@ kalfil_iter <- function(
   chain_phase <- matrix(0, niters + 1, k)
   # chain_alpha <- array(0, c(kk, n + 1, niters))
   chain_alpha <- list(
-    trend = matrix(0, n + 1, niters),
-    seasons = replicate(k, matrix(0, n + 1, niters), simplify = FALSE),
-    season_total = matrix(0, n + 1, niters)
+    trend = matrix(0, n, niters),
+    seasons = replicate(k, matrix(0, n, niters), simplify = FALSE),
+    season_total = matrix(0, n, niters)
   )
   chain_var_theta <- matrix(0, niters + 1)
   chain_lower <- matrix(0, niters + 1, k)
@@ -374,10 +374,11 @@ kalfil_iter <- function(
     chain_var_theta[iter + 1] <- result$vartheta
     chain_lower[iter + 1, ] <- result$w
     # chain_alpha[,, iter] <- result$alpha
-    chain_alpha$trend[, iter] <- result$alpha[1, ]
-    total <- numeric(n + 1)
+    # column 1 of alpha is the state before the first observation
+    chain_alpha$trend[, iter] <- result$alpha[1, -1]
+    total <- numeric(n)
     for (j in seq_len(k)) {
-      s <- result$alpha[2 * j + 1, ]
+      s <- result$alpha[2 * j + 1, -1]
       chain_alpha$seasons[[j]][, iter] <- s
       total <- total + s
     }

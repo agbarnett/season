@@ -295,3 +295,24 @@ test_that("season-vignette computes nscosinor amplitude and phase dynamically", 
     sprintf("Upper 95%% interval = %s months\\.", expected_phase[3])
   )
 })
+
+test_that("nscosinor() aligns fitted values with the observations", {
+  set.seed(1)
+  n <- 120
+  dat <- data.frame(y = 10 * cos(2 * pi * (1:n) / 12) + rnorm(n, sd = 0.5))
+  fit <- nscosinor(
+    data = dat,
+    response = "y",
+    cycles = 12,
+    niters = 300,
+    burnin = 100,
+    tau = c(10, 50),
+    div = 1000,
+    monthly = FALSE
+  )
+  # the noise has a standard deviation of 0.5
+  expect_lt(sqrt(mean(fit$residuals^2)), 1)
+  # the first peak is observation 12, 11 steps after observation 1
+  phase <- summary(fit)$stats$phasestats[1] %% (2 * pi)
+  expect_equal(phase, 2 * pi * 11 / 12, tolerance = 0.02)
+})
