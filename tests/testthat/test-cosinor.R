@@ -182,3 +182,12 @@ test_that("cosinor() offsetmonth does not depend on the row order", {
   }
   expect_equal(coef(fit(CVD[order(CVD$month), ])), coef(fit(CVD)))
 })
+
+test_that("cosinor uses seconds as a fraction of an hour", {
+  time <- as.POSIXct("2020-01-01 00:00:30", tz = "UTC") + 3600 * 0:47
+  data <- data.frame(time = time, y = cos(2 * pi * (0:47 - 15) / 24))
+  model <- cosinor(y ~ 1, date = "time", data = data, type = "hourly")
+  hours <- as.numeric(format(time, "%H", tz = "UTC")) + 30 / 3600
+  expect_equal(model$glm$data$cosw, cos(2 * pi * hours / 24))
+  expect_equal(model$glm$data$sinw, sin(2 * pi * hours / 24))
+})
