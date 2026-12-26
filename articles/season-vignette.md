@@ -381,14 +381,14 @@ summary_ns
 #> Number of MCMC samples = 1501
 #> 
 #> Standard deviations
-#> Residual, mean=112.558, 95% CI [99.5543, 126.793]
+#> Residual, mean=113.106, 95% CI [100.25, 127.285]
 #> Cycle=12
-#> Season, mean=0.178266, 95% CI [0.046364, 0.381692]
+#> Season, mean=0.163112, 95% CI [0.045818, 0.340117]
 #> 
 #> Phase and amplitude
 #> Cycle=12
-#> Amplitude, mean=208.204, 95% CI [183.498, 233.169]
-#> Phase (radians), mean=0.167581, 95% CI [0.0487989, 0.289538]
+#> Amplitude, mean=207.55, 95% CI [181.366, 231.99]
+#> Phase (radians), mean=0.167483, 95% CI [0.0456339, 0.290167]
 plot(ns.season)
 ```
 
@@ -396,8 +396,8 @@ plot(ns.season)
 
 The estimated mean amplitude is 208, so on average there are 208 extra
 deaths per month in the seasonal winter peak compared with the
-year-round average. The 95% confidence interval for the peak is from 183
-to 233 monthly deaths.
+year-round average. The 95% confidence interval for the peak is from 181
+to 232 monthly deaths.
 
 The plot shows the long-term non-linear trend and non-stationary
 seasonal pattern. The seasonal peaks are higher in some years, including
@@ -448,16 +448,16 @@ ntest.residuals
 #> Largest positive difference at lags:
 #> 1 1 
 #> Size of largest largest difference:
-#> 108244.7 
+#> 123235.4 
 #> Largest negative difference at lags:
 #> 1 2 
 #> Size of largest negative difference:
-#> -56687.89 
+#> -48575.71 
 #> 
 #> Bootstrap test of non-linearity using the third-order moment
 #> Statistics for areas outside test limits:
 #> observed     obs/SD     median-null    95%-null    p-value
-#> 171189.3 0.6877363 137765.8 610682.4 0.424
+#> 201304.6 0.7425514 149130.4 642045.2 0.368
 ```
 
 There is no evidence of remaining non-linearity in the residuals.
