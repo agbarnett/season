@@ -150,3 +150,11 @@
       Likelihood ratio test=16.94  on 7 df, p=0.0178
       n= 9723, number of events= 365 
 
+# casecross() rejects a negative exclusion period
+
+    Code
+      casecross(cvd ~ o3mean, data = CVDdaily, exclusion = -1)
+    Condition
+      Error in `casecross()`:
+      ! `exclusion` must be "0" or greater.
+

@@ -38,6 +38,10 @@ aaft <- function(data, nsur) {
 
   # ===== AAFT algorithm
   surrogates <- matrix(data = 0, n, nsur)
+  is_even <- n %% 2 == 0
+  # number of frequencies with a free phase, without zero and (for an even
+  # length) the highest frequency
+  n_free <- (n - 1) %/% 2
 
   for (count in 1:nsur) {
     # Rank ordering white noise with respect to data
@@ -48,26 +52,20 @@ aaft <- function(data, nsur) {
     yV <- orV[rxV]
     # cor(yV,data,method='spearman') # Not run, should be one
     # Phase randomisation (Fourier Transform): yV -> yftV ----
-    if (n %% 2 == 0) {
-      n2 <- n / 2
-    } else {
-      n2 <- (n - 1) / 2
-    }
     # FFT
-    tmpV <- stats::fft(yV, 2 * n2)
+    tmpV <- stats::fft(yV)
     # magnitude
     magnV <- abs(tmpV)
     # phases
     fiV <- Arg(tmpV)
     # random phases
-    rfiV <- stats::runif(n2 - 1) * 2 * pi
-    nfiV <- c(0, rfiV, fiV[n2 + 1], -rev(rfiV))
+    rfiV <- stats::runif(n_free) * 2 * pi
+    nfiV <- c(0, rfiV, if (is_even) fiV[n / 2 + 1], -rev(rfiV))
     # New Fourier transformed data with only the phase changed
-    tmpV <- c(magnV[1:(n2 + 1)], rev(magnV[2:n2]))
     # complex exponential
     c.exp <- cos(nfiV) + 1i * sin(nfiV)
     # Transform back to time domain;
-    tmpV <- tmpV * c.exp
+    tmpV <- magnV * c.exp
     # 3-step AAFT;
     yftV <- Re(stats::fft(tmpV, inverse = TRUE))
     # Rank ordering data with respect to yftV

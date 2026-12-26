@@ -76,6 +76,7 @@ plotCircular <- function(
     legend,
     values = c("top", "right", "bottom", "left", "inside", "none")
   )
+  type <- rlang::arg_match(type, values = c("monthly", "weekly"))
   # rename time variable
   index <- names(data) == time
   names(data)[index] <- "id"
@@ -85,11 +86,10 @@ plotCircular <- function(
     data,
     cols = tidyr::all_of(areas),
     names_to = "group"
-  ) |>
-    dplyr::mutate(
-      id = id - 1, # make January zero
-      group = factor(group)
-    ) #
+  )
+  long$id <- long$id - 1 # make January zero
+  # keep the order of `areas`, so the first colour belongs to the first variable
+  long$group <- factor(long$group, levels = areas)
 
   # circular plot
   circle <- ggplot2::ggplot(
@@ -111,23 +111,22 @@ plotCircular <- function(
     ggplot2::theme_bw() +
     ggplot2::theme(panel.grid.minor = ggplot2::element_blank())
 
-  if (type == "monthly") {
-    circle <- circle +
-      ggplot2::scale_x_continuous(breaks = 0:11, labels = month.abb) +
-      ggplot2::coord_polar(theta = "x", start = -2 * pi / 24) # offset
-  }
+  labels <- switch(
+    type,
+    monthly = month.abb,
+    weekly = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+  )
+  n_pieces <- length(labels)
 
-  if (type == "weekly") {
-    days <- c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-    circle <- circle +
-      ggplot2::scale_x_continuous(breaks = 0:6, labels = days) +
-      ggplot2::coord_polar(theta = "x", start = -2 * pi / 14) # offset
-  }
-
-  # reverse direction option
-  if (!clockwise) {
-    circle <- circle + ggplot2::coord_polar(theta = "x", direction = -1)
-  }
-
-  circle + ggplot2::theme(legend.position = legend)
+  circle +
+    ggplot2::scale_x_continuous(
+      breaks = seq_len(n_pieces) - 1,
+      labels = labels
+    ) +
+    ggplot2::coord_polar(
+      theta = "x",
+      start = -pi / n_pieces, # offset
+      direction = if (clockwise) 1 else -1
+    ) +
+    ggplot2::theme(legend.position = legend)
 }

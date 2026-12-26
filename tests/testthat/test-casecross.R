@@ -244,3 +244,20 @@ test_that("casecross() does not depend on row order or gaps in the dates", {
   )
   expect_equal(unname(fit(gappy)), expected$par, tolerance = 1e-3)
 })
+
+test_that("casecross(usefinalwindow = FALSE) drops the short final window", {
+  # 100 days are three windows of 28 days and one of 16 days
+  dat <- head(CVDdaily, 100)
+  fit <- function(d, ...) casecross(cvd ~ o3mean, data = d, ...)
+  dropped <- fit(dat, usefinalwindow = FALSE)
+  expect_identical(dropped$n_case_days, 84L)
+  expect_identical(fit(dat)$n_case_days, 100L)
+  expect_equal(coef(dropped$cox_model), coef(fit(dat[1:84, ])$cox_model))
+})
+
+test_that("casecross() rejects a negative exclusion period", {
+  expect_snapshot(
+    error = TRUE,
+    casecross(cvd ~ o3mean, data = CVDdaily, exclusion = -1)
+  )
+})
