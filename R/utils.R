@@ -517,9 +517,8 @@ create_strata <- function(
 build_control_rows <- function(cases, windowrange) {
   per_window <- lapply(windowrange, function(k) {
     in_window <- cases$window_num == k
-    small <- min(cases$time[in_window])
-    large <- max(cases$time[in_window])
-    these <- rep(small:large, large - small + 1)
+    idx <- which(in_window)
+    these <- rep(idx, length(idx))
     list(rows = these, case_num = sort(these))
   })
   list(
