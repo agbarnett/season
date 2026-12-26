@@ -120,7 +120,6 @@ test_that("print.nonlintest reports zero differences when region is all zero", {
 })
 
 test_that("print.nsCosinor prints model overview and residual stats", {
-  skip_on_ci()
   set.seed(2026 - 04 - 29)
   m <- nscosinor(
     data = head(CVD, 60),
@@ -227,7 +226,6 @@ test_that("print.summary.monthglm uses 'Odds ratios' for binomial", {
 })
 
 test_that("print.summary.nsCosinor prints amplitude and phase blocks", {
-  skip_on_ci()
   set.seed(2026 - 04 - 29)
   m <- nscosinor(
     data = head(CVD, 60),
@@ -253,7 +251,6 @@ test_that("print.summary.nsCosinor handles multiple seasonal cycles", {
   # iterates over each cycle. Same dispatch caveat as the single-cycle
   # case: must be called directly because the @method registration
   # uses lowercase 'nscosinor' rather than 'nsCosinor'.
-  skip_on_ci()
   set.seed(2026 - 04 - 29)
   m <- nscosinor(
     data = head(CVD, 48),

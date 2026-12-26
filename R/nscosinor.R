@@ -167,14 +167,14 @@ nscosinor <- function(
   num_upper <- round((niters - burnin) * prob_upper)
   for_fitted <- all_seasons + chain_alpha$trend[seq_len(n), iters]
 
-  alpha_draws <- chain_alpha$trend[seq_len(n), burnin:niters]
+  alpha_draws <- chain_alpha$trend[seq_len(n), iters]
   trend <- draws_trend(alpha_draws, num_lower, num_upper)
   oseason <- draws_trend(all_seasons, num_lower, num_upper)
   new_fitted <- draws_trend(for_fitted, num_lower, num_upper)
 
   # get the right index out for the season, e.g., cycle = c(6, 12)
   season_nd <- lapply(chain_alpha$seasons, \(s) {
-    draws_trend(s[seq_len(n), burnin:niters], num_lower, num_upper)
+    draws_trend(s[seq_len(n), iters], num_lower, num_upper)
   })
 
   season <- do.call(cbind, season_nd)

@@ -92,8 +92,9 @@ kalfil_forward <- function(setup) {
   data <- setup$data
   Fvec <- setup$Fvec
   G <- setup$G
+  t_G <- t(G)
   V <- setup$V
-  vartheta <- setup$vartheta
+  var_obs <- setup$vartheta^2
 
   C_j <- setup$C_j_init
   a_j <- matrix(0, kk, n + 1)
@@ -103,18 +104,18 @@ kalfil_forward <- function(setup) {
   p_j[1, 1] <- mean(data[2:(n + 1)])
 
   for (t in 1:n) {
-    a_j[, t + 1] <- G %*% p_j[, t]
-    R_j[,, t + 1] <- (G %*% C_j[,, t] %*% t(G)) + V
-    e_j[, t + 1] <- data[t + 1] - (t(Fvec) %*% a_j[, t + 1])
-    Q_j <- t(Fvec) %*% R_j[,, t + 1] %*% Fvec + (vartheta^2)
-    p_j[, t + 1] <- a_j[, t + 1] +
-      (R_j[,, t + 1] %*% Fvec %*% qr.solve(Q_j) %*% e_j[, t + 1])
-    C_j[,, t + 1] <- R_j[,, t + 1] -
-      (R_j[,, t + 1] %*%
-        Fvec %*%
-        qr.solve(Q_j) %*%
-        t(Fvec) %*%
-        t(R_j[,, t + 1]))
+    a_t <- G %*% p_j[, t]
+    R_t <- (G %*% C_j[,, t] %*% t_G) + V
+    R_F <- R_t %*% Fvec
+    e_t <- data[t + 1] - sum(Fvec * a_t)
+    # one observation per timestep, so the forecast variance is a scalar
+    Q_t <- sum(Fvec * R_F) + var_obs
+
+    a_j[, t + 1] <- a_t
+    R_j[,, t + 1] <- R_t
+    e_j[, t + 1] <- e_t
+    p_j[, t + 1] <- a_t + R_F * (e_t / Q_t)
+    C_j[,, t + 1] <- R_t - tcrossprod(R_F) / Q_t
   }
 
   list(
@@ -127,11 +128,12 @@ kalfil_forward <- function(setup) {
 }
 
 # Backward sweep: sample alpha_j from the joint smoothing distribution,
-# working from t = n+1 backwards to t = 1. Consumes (n + 1) draws from
-# MASS::mvrnorm — preserving that count is required for bit-identical
-# RNG state across the refactor.
+# working from t = n+1 backwards to t = 1. The second state of a season at
+# time t+1 is its first state at time t (see G and V in kalfil_setup), so that
+# state is copied and only the other states are drawn.
 kalfil_backward <- function(fwd, setup) {
   n <- setup$n
+  k <- setup$k
   kk <- setup$kk
   G <- setup$G
   p_j <- fwd$p_j
@@ -139,25 +141,39 @@ kalfil_backward <- function(fwd, setup) {
   a_j <- fwd$a_j
   R_j <- fwd$R_j
 
+  copied <- 2 * seq_len(k) + 1
+  drawn <- setdiff(seq_len(kk), copied)
+
   alpha_j <- matrix(0, kk, n + 1)
-  alpha_j[, n + 1] <- MASS::mvrnorm(
-    n = 1,
-    mu = p_j[, n + 1],
-    Sigma = C_j[,, n + 1]
-  )
+  alpha_j[, n + 1] <- draw_mvnorm(p_j[, n + 1], C_j[,, n + 1])
   for (t in n:1) {
-    B_j <- C_j[,, t] %*% t(G) %*% qr.solve(R_j[,, t + 1])
-    HH_j <- C_j[,, t] - (B_j %*% R_j[,, t + 1] %*% t(B_j))
-    h_j <- p_j[, t] + (B_j %*% (alpha_j[, t + 1] - a_j[, t + 1]))
-    alpha_j[, t] <- MASS::mvrnorm(n = 1, mu = h_j, Sigma = t(HH_j))
+    C_t <- C_j[,, t]
+    G_C <- tcrossprod(G, C_t)[, drawn]
+    # transposed smoothing gain: B_t = C_t G' R^-1
+    t_B <- solve(R_j[,, t + 1], G_C)
+    HH_t <- C_t[drawn, drawn] - crossprod(t_B, G_C)
+    h_t <- p_j[drawn, t] + crossprod(t_B, alpha_j[, t + 1] - a_j[, t + 1])
+    alpha_j[drawn, t] <- draw_mvnorm(h_t, HH_t)
+    alpha_j[copied, t] <- alpha_j[copied + 1, t + 1]
   }
 
   alpha_j
 }
 
+# One draw from a multivariate normal distribution. The Cholesky factor is
+# unique, so a seed gives the same draw on every platform. This does not hold
+# for the eigenvectors in MASS::mvrnorm, whose signs depend on the LAPACK
+# build. mvrnorm is kept for singular matrices, e.g. when tau[1] = 0.
+draw_mvnorm <- function(mu, Sigma) {
+  root <- tryCatch(chol(Sigma), error = function(cnd) NULL)
+  if (is.null(root)) {
+    return(MASS::mvrnorm(n = 1, mu = mu, Sigma = Sigma))
+  }
+  drop(mu) + drop(stats::rnorm(length(mu)) %*% root)
+}
+
 # Posterior updates and per-cycle summaries. Consumes 1 + k draws from
-# rinvgamma (one for vartheta, one per cycle for w) — preserve count
-# and order to keep RNG state bit-identical.
+# rinvgamma (one for vartheta, one per cycle for w).
 kalfil_update_params <- function(alpha_j, fwd, setup) {
   n <- setup$n
   k <- setup$k
