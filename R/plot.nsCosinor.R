@@ -6,8 +6,7 @@
 #'
 #' The code produces the season(s) and trend estimates.
 #'
-#' @param x a `nsCosinor` object produced by [nscosinor()].
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
 #' @returns a plot of class `ggplot`.
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [autoplot.nsCosinor()], [nscosinor()]
@@ -51,7 +50,7 @@ plot.nsCosinor <- function(x, ...) {
 #' confidence interval.
 #'
 #' @param object an `nsCosinor` object produced by [nscosinor()].
-#' @param ... unused, for S3 generic compatibility.
+#' @inheritParams autoplot.peri
 #' @returns a ggplot object faceted by trend / season(s).
 #' @author Nicholas Tierney
 #' @seealso [nscosinor()]

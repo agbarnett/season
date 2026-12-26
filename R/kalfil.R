@@ -4,7 +4,7 @@
 #' used by [nscosinor()]. For internal use only.
 #'
 #' @name kalfil
-#' @param data a data frame.
+#' @inheritParams third
 #' @param f vector of cycles in units of time.
 #' @param vartheta variance for noise.
 #' @param w variance of seasonal component.

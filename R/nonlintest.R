@@ -15,7 +15,7 @@
 #' might be caused by a bi-linear series \eqn{X_t=\alpha
 #' X_{t-1}\varepsilon_{t-1} +\varepsilon_t}.
 #'
-#' @param data a vector of equally spaced numeric observations (time series).
+#' @inheritParams third
 #' @param n.lag the number of lags tested using the third-order moment, maximum
 #' = length of time series.
 #' @param n.boot the number of bootstrap replications (suggested minimum of

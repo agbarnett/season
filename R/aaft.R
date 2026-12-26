@@ -10,7 +10,7 @@
 #' is useful for testing for non-linearity in a time series, and is used by
 #' `nonlintest`.
 #'
-#' @param data a vector of equally spaced numeric observations (time series).
+#' @inheritParams third
 #' @param nsur the number of surrogates to generate (1 or more).
 #' @returns a matrix of the `nsur` surrogates.
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}

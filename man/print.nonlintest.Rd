@@ -9,7 +9,7 @@
 \arguments{
 \item{x}{a \code{nonlintest} object produced by \code{\link[=nonlintest]{nonlintest()}}.}
 
-\item{\dots}{additional arguments to \code{\link[=plot]{plot()}}}
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 summary of Results of the Non-linear Test.

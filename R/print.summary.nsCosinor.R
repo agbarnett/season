@@ -1,6 +1,6 @@
 #' Print a summary of an [nscosinor()] object
 #'
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
 #' @param x a `summary.nsCosinor` object produced by [summary.nsCosinor()].
 #' @returns summary - Statistics for non-stationary cosinor based on MCMC
 #'   chains.

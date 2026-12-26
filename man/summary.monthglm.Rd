@@ -7,9 +7,9 @@
 \method{summary}{monthglm}(object, ...)
 }
 \arguments{
-\item{object}{a \code{monthglm} object produced by \code{\link[=nscosinor]{nscosinor()}}.}
+\item{object}{a \code{monthglm} object produced by \code{\link[=monthglm]{monthglm()}}.}
 
-\item{\dots}{further arguments passed to or from other methods.}
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 a list with the following elements:
