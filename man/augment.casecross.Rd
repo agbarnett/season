@@ -16,10 +16,5 @@ observations.}
 A tibble with the model object
 }
 \description{
-These objects are imported from other packages. Follow the links
-below to see their documentation.
-
-\describe{
-  \item{generics}{\code{\link[generics]{augment}}, \code{\link[generics]{glance}}, \code{\link[generics]{tidy}}}
-}
+Add the fitted values and residuals to the data of a \code{casecross} object.
 }
