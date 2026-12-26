@@ -32,12 +32,9 @@ flagleap <- function(data, report = TRUE, matchin = FALSE) {
   if (report) {
     cli::cli_inform("Total number of days: {n_days}")
   }
-  seconds_in_day <- 60 * 60 * 24
-  z <- (date_start:date_stop) * seconds_in_day
-
-  date_converted <- as.POSIXct(z, origin = "1970-01-01")
   # number of days per month (per year)
-  days <- n_days_in_year_month(date = date_converted)
+  dates <- as.Date(date_start:date_stop, origin = "1970-01-01")
+  days <- n_days_in_year_month(date = dates)
 
   # Match start and end times
   if (matchin) {

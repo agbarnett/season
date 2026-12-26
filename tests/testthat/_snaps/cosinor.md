@@ -112,3 +112,11 @@
       Error in `cosinor()`:
       ! Cannot use `offsetmonth = TRUE` with `type = "hourly"`.
 
+# cosinor() requires a date for daily data
+
+    Code
+      cosinor(cvd ~ 1, date = "date", data = dat)
+    Condition
+      Error in `cosinor()`:
+      ! `data[[date]]` must be of class <Date> when `type = "daily"`.
+

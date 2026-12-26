@@ -71,3 +71,8 @@ test_that("monthmean works", {
     )
   )
 })
+
+test_that("monthmean() requires a year with four digits", {
+  dat <- data.frame(year = 87, month = 1:12, cvd = 1:12)
+  expect_snapshot(error = TRUE, monthmean(dat, resp = "cvd"))
+})

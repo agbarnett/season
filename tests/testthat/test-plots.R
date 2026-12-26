@@ -304,3 +304,38 @@ test_that("plotMonth errors when panels is not 1 or 12", {
 # peri() and third() built-in plot = TRUE branches are deprecated.
 # Their visual output is covered by autoplot-peri / autoplot-third
 # snapshots in test-autoplot.R.
+
+# deprecated plots without a reference image ----------------------------
+
+test_that("plot.Cosinor() draws every type of data and link", {
+  withr::local_options(lifecycle_verbosity = "quiet")
+  withr::local_pdf(NULL)
+  births <- head(stillbirth, 2000)
+  indoor$warm <- as.numeric(indoor$bedroom > stats::median(indoor$bedroom))
+  expect_no_error({
+    plot(cosinor(cvd ~ 1, date = "date", data = CVDdaily))
+    plot(cosinor(
+      bedroom ~ 1,
+      date = "datetime",
+      type = "hourly",
+      data = indoor
+    ))
+    plot(cosinor(stillborn ~ 1, "dob", births, family = binomial("cloglog")))
+    plot(cosinor(
+      warm ~ 1,
+      date = "datetime",
+      type = "hourly",
+      data = indoor,
+      family = binomial()
+    ))
+  })
+})
+
+test_that("plotMonth() draws one panel and twelve panels", {
+  withr::local_options(lifecycle_verbosity = "quiet")
+  withr::local_pdf(NULL)
+  plotMonth(CVD, resp = "cvd", panels = 1)
+  expect_s3_class(ggplot2::last_plot()$facet, "FacetNull")
+  plotMonth(CVD, resp = "cvd", panels = 12)
+  expect_s3_class(ggplot2::last_plot()$facet, "FacetWrap")
+})

@@ -81,3 +81,12 @@
         November   11
         December   12
 
+# monthmean() requires a year with four digits
+
+    Code
+      monthmean(dat, resp = "cvd")
+    Condition
+      Error in `monthmean()`:
+      ! The `year` variable in `data` must have 4 digits.
+      i See `table(nchar(data[[year]]))`.
+
