@@ -23,7 +23,6 @@ order, iii) the autocovariance, iv) the cumulative periodogram (see
 \code{\link[=cpgram]{cpgram()}})
 }
 \examples{
-\donttest{
 # cardiovascular disease data
 # (use an offset of the scaled number of days in a month)
 model <- cosinor(
@@ -35,7 +34,6 @@ model <- cosinor(
   offsetmonth = TRUE
   )
 seasrescheck(resid(model))
-}
 
 }
 \author{

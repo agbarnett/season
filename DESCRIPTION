@@ -27,6 +27,7 @@ Imports:
     rlang,
     stats,
     survival (>= 3.8.6),
+    tibble,
     tidyr
 Suggests:
     dlnm,
@@ -40,7 +41,6 @@ Suggests:
     spelling,
     stringr,
     testthat (>= 3.0.0),
-    tibble,
     vdiffr,
     withr
 VignetteBuilder: 

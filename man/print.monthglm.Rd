@@ -12,13 +12,12 @@
 \item{...}{further arguments passed to \code{\link[=plot]{plot()}}, or from other methods.}
 }
 \value{
-basic summary using the \code{glm} method for \code{\link[=print]{print()}}..
+basic summary using the \code{glm} method for \code{\link[=print]{print()}}.
 }
 \description{
 Prints basic results from \code{\link[=monthglm]{monthglm()}}
 }
 \examples{
-\donttest{
 mmodel <- monthglm(
   formula = cvd~1,
   data = CVD,
@@ -27,6 +26,5 @@ mmodel <- monthglm(
   offsetmonth = TRUE
   )
 mmodel
-}
 
 }

@@ -11,7 +11,6 @@
 #' @seealso [autoplot.Monthmean()], [monthmean()]
 #' @export
 #' @examples
-#' \donttest{
 #' mmean <- monthmean(
 #'   data = CVD,
 #'   resp = 'cvd',
@@ -23,7 +22,6 @@
 #' autoplot(mmean)
 #' # Still works, but deprecated:
 #' plot(mmean)
-#' }
 plot.Monthmean <- function(x, ...) {
   lifecycle::deprecate_warn(
     when = "0.3.17",
@@ -56,12 +54,11 @@ plot.Monthmean <- function(x, ...) {
 #' Returns a ggplot of the per-month means computed by [monthmean()].
 #'
 #' @param object a `Monthmean` object produced by [monthmean()].
-#' @param ... unused, for S3 generic compatibility.
+#' @inheritParams autoplot.peri
 #' @returns a ggplot object.
 #' @author Nicholas Tierney
 #' @seealso [monthmean()]
 #' @examples
-#' \donttest{
 #' mmean <- monthmean(
 #'   data = CVD,
 #'   resp = "cvd",
@@ -70,7 +67,6 @@ plot.Monthmean <- function(x, ...) {
 #' )
 #' autoplot(mmean)
 #' autoplot(mmean) + ggplot2::theme_minimal()
-#' }
 #' @export
 autoplot.Monthmean <- function(object, ...) {
   check_if_monthmean(object)

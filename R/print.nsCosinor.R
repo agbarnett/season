@@ -16,38 +16,31 @@
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [nscosinor()] [summary.nsCosinor()]
 #' @examples
-#' \donttest{
 #' # model to fit an annual pattern to the monthly cardiovascular disease data
 #' f <- 12
 #' tau <- c(10,50)
-#' \dontrun{
-#'   res12 <- nscosinor(
-#'     data = CVD,
-#'     response = 'adj',
-#'     cycles = f,
-#'     niters = 250,
-#'     burnin = 100,
-#'     tau = tau
-#'     )
+#' # few iterations to keep the example fast, use several thousand in an analysis
+#' res12 <- nscosinor(
+#'   data = CVD,
+#'   response = 'adj',
+#'   cycles = f,
+#'   niters = 60,
+#'   burnin = 20,
+#'   tau = tau
+#' )
 #' res12
 #' summary(res12)
-#' }
-#' }
 #' @export
 print.nsCosinor <- function(x, ...) {
   check_if_nscosinor(x)
-  ## Statistics ###
-  cat("Non-stationary cosinor\n\n")
-  cat("Call:\n")
+  cli::cat_rule("Non-stationary cosinor")
+  cli::cat_line("Call:")
   print(x$call)
-  cat(
-    "\nNumber of MCMC samples = ",
-    x$call$niters - x$call$burnin + 1,
-    "\n\n",
-    sep = ""
-  )
-  cat("Length of time series = ", x$n, "\n", sep = "")
-  cat("\nResidual statistics\n", sep = "")
+  cli::cat_line()
+  cat_field("Number of MCMC samples", nrow(x$chains))
+  cat_field("Length of time series", x$n)
+  cli::cat_line()
+  cli::cat_rule("Residuals")
   print(summary(x$residuals), ...)
   invisible(x)
 }

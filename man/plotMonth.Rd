@@ -14,7 +14,7 @@ plotMonth(data, resp, panels = 12, ...)
 \item{panels}{number of panels to use in plot (1 or 12). 12 gives one panel
 per month, 1 plots all the months in the same panel.}
 
-\item{\dots}{further arguments passed to or from other methods.}
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 Facetted lineplot of response over time, one facet per month.
@@ -29,12 +29,10 @@ year and month.
 The existing function still works.
 }
 \examples{
-\donttest{
   # Recommended:
   plot_month(data = CVD, resp = "cvd", panels = 12)
   # Still works, but deprecated:
   plotMonth(data = CVD, resp = "cvd", panels = 12)
-}
 
 }
 \references{

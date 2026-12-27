@@ -19,10 +19,8 @@ Produce a ggplot contour of the third-order moment over its
 non-redundant region.
 }
 \examples{
-\donttest{
 t <- third(CVD$cvd, n.lag = 4)
 autoplot(t)
-}
 }
 \seealso{
 \code{\link[=third]{third()}}

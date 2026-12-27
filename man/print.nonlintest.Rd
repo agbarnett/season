@@ -9,7 +9,7 @@
 \arguments{
 \item{x}{a \code{nonlintest} object produced by \code{\link[=nonlintest]{nonlintest()}}.}
 
-\item{\dots}{additional arguments to \code{\link[=plot]{plot()}}}
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 summary of Results of the Non-linear Test.
@@ -19,12 +19,8 @@ The default print method for a \code{nonlintest} object produced by
 \code{\link[=nonlintest]{nonlintest()}}.
 }
 \examples{
-\donttest{
-\dontrun{
 test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 test_res
-}
-}
 }
 \seealso{
 \code{\link[=nonlintest]{nonlintest()}} \code{\link[=plot.nonlintest]{plot.nonlintest()}}

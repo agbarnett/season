@@ -24,13 +24,11 @@
 #'   * weights: weights
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @examples
-#' \donttest{
 #' # Nearest neighbour matrix for 5 time points
 #' x <- c(NA,1,NA,NA,NA)
 #' V <- toeplitz(x)
 #' V
 #' createAdj(V)
-#' }
 #'
 #' @export createAdj
 createAdj <- function(matrix, suffix = NULL) {

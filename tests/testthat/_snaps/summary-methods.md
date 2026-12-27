@@ -3,18 +3,20 @@
     Code
       s
     Output
-      Cosinor test:
-      Number of observations = 168 
-      Amplitude = 232.34 (absolute scale) 
-      Phase: Month = 1.3 
-      Low point: Month = 7.3 
-      Significant seasonality based on adjusted significance level of 0.025  =  TRUE 
+      -- Cosinor test ----------------------------------------------------------------
+      Number of observations: 168
+      Amplitude: 232.34 (absolute scale)
+      Phase: Month = 1.3
+      Low point: Month = 7.3
+      Significant seasonality based on adjusted significance level of 0.025: TRUE
       
-      Regression coefficients:
-                    Estimate  Std..Error     z.value     Pr...z..
-      (Intercept) 7.21933179 0.002093436 3448.557005 0.000000e+00
-      cosw        0.15552367 0.002955997   52.612939 0.000000e+00
-      sinw        0.02237303 0.002949022    7.586594 3.284251e-14
+      -- Regression coefficients -----------------------------------------------------
+                   Estimate Std. Error   z value  Pr(>|z|)    
+      (Intercept) 7.2193318  0.0020934 3448.5570 < 2.2e-16 ***
+      cosw        0.1555237  0.0029560   52.6129 < 2.2e-16 ***
+      sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***
+      ---
+      Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 # summary.Cosinor errors on non-Cosinor input
 
@@ -66,21 +68,24 @@
     Code
       summary(m)
     Output
-      Time-stratified case-crossover with a stratum length of 28 days
-      Total number of cases 17502 
-      Number of case days with available control days 364 
-      Average number of control days per case day 23.2 
+      -- Time-stratified case-crossover ----------------------------------------------
+      Stratum length: 28 days
+      Total number of cases: 17502
+      Number of case days with available control days: 364
+      Average number of control days per case day: 23.2
       
-      Parameter Estimates:
-                     coef exp(coef)    se(coef)           z   Pr(>|z|)
-      o3mean -0.002882613 0.9971215 0.001128975 -2.55330077 0.01067073
-      tmpd    0.001461400 1.0014625 0.001981047  0.73769030 0.46070267
-      Mon     0.042733425 1.0436596 0.028942815  1.47647783 0.13981566
-      Tue     0.057910712 1.0596204 0.028772745  2.01269332 0.04414690
-      Wed    -0.010008025 0.9900419 0.029171937 -0.34307029 0.73154558
-      Thu    -0.016790296 0.9833499 0.029455877 -0.57001513 0.56866744
-      Fri     0.027247952 1.0276226 0.029173235  0.93400517 0.35030123
-      Sat     0.001855841 1.0018576 0.028900116  0.06421568 0.94879849
+      -- Parameter estimates ---------------------------------------------------------
+                   coef  exp(coef)   se(coef)       z Pr(>|z|)  
+      o3mean -0.0028826  0.9971215  0.0011290 -2.5533  0.01067 *
+      tmpd    0.0014614  1.0014625  0.0019810  0.7377  0.46070  
+      Mon     0.0427334  1.0436596  0.0289428  1.4765  0.13982  
+      Tue     0.0579107  1.0596204  0.0287727  2.0127  0.04415 *
+      Wed    -0.0100080  0.9900419  0.0291719 -0.3431  0.73155  
+      Thu    -0.0167903  0.9833499  0.0294559 -0.5700  0.56867  
+      Fri     0.0272480  1.0276226  0.0291732  0.9340  0.35030  
+      Sat     0.0018558  1.0018576  0.0289001  0.0642  0.94880  
+      ---
+      Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 # summary.casecross errors on non-casecross input
 

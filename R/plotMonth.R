@@ -16,19 +16,17 @@
 #' @param resp response variable to plot.
 #' @param panels number of panels to use in plot (1 or 12). 12 gives one panel
 #' per month, 1 plots all the months in the same panel.
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
 #' @returns Facetted lineplot of response over time, one facet per month.
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [plot_month()]
 #' @references Barnett, A.G., Dobson, A.J. (2010) *Analysing Seasonal
 #' Health Data*. Springer. \doi{doi:10.1007/978-3-642-10748-1}
 #' @examples
-#' \donttest{
 #'   # Recommended:
 #'   plot_month(data = CVD, resp = "cvd", panels = 12)
 #'   # Still works, but deprecated:
 #'   plotMonth(data = CVD, resp = "cvd", panels = 12)
-#' }
 #'
 #' @export
 plotMonth <- function(data, resp, panels = 12, ...) {
@@ -97,11 +95,9 @@ plotMonth <- function(data, resp, panels = 12, ...) {
 #' @seealso [plotMonth()] (deprecated wrapper)
 #' @export
 #' @examples
-#' \donttest{
 #' plot_month(data = CVD, resp = "cvd", panels = 12)
 #' plot_month(data = CVD, resp = "cvd", panels = 1) +
 #'   ggplot2::theme_minimal()
-#' }
 plot_month <- function(data, resp, panels = 12) {
   month <- NULL
   if (!panels %in% c(1, 12)) {

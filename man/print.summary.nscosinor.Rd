@@ -4,12 +4,14 @@
 \alias{print.summary.nsCosinor}
 \title{Print a summary of an \code{\link[=nscosinor]{nscosinor()}} object}
 \usage{
-\method{print}{summary.nsCosinor}(x, ...)
+\method{print}{summary.nsCosinor}(x, digits = 4, ...)
 }
 \arguments{
 \item{x}{a \code{summary.nsCosinor} object produced by \code{\link[=summary.nsCosinor]{summary.nsCosinor()}}.}
 
-\item{\dots}{further arguments passed to or from other methods.}
+\item{digits}{number of significant digits.}
+
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 summary - Statistics for non-stationary cosinor based on MCMC
@@ -19,20 +21,17 @@ chains.
 Print a summary of an \code{\link[=nscosinor]{nscosinor()}} object
 }
 \examples{
-\donttest{
 # model to fit an annual pattern to the monthly cardiovascular disease data
 f <- c(12)
 tau <- c(10,50)
-\dontrun{
-  res12 <- nscosinor(
-    data = CVD,
-    response = 'adj',
-    cycles = f,
-    niters = 200,
-    burnin = 100,
-    tau = tau
-    )
+# few iterations to keep the example fast, use several thousand in an analysis
+res12 <- nscosinor(
+  data = CVD,
+  response = 'adj',
+  cycles = f,
+  niters = 60,
+  burnin = 20,
+  tau = tau
+)
 summary(res12)
-}
-}
 }

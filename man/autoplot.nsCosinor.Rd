@@ -20,16 +20,13 @@ Returns a ggplot of the trend and seasonal components estimated by
 confidence interval.
 }
 \examples{
-\donttest{
-\dontrun{
+# few iterations to keep the example fast, use several thousand in an analysis
 res <- nscosinor(
   data = CVD, response = "adj", cycles = 12,
-  niters = 200, burnin = 100, tau = c(10, 50)
+  niters = 60, burnin = 20, tau = c(10, 50)
 )
 autoplot(res)
 autoplot(res) + ggplot2::theme_minimal()
-}
-}
 }
 \seealso{
 \code{\link[=nscosinor]{nscosinor()}}

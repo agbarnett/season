@@ -22,12 +22,10 @@
 #' Barnett, A.G., Dobson, A.J. (2010) *Analysing Seasonal Health Data*.
 #'   Springer. \doi{doi:10.1007/978-3-642-10748-1}
 #' @examples
-#' \donttest{
 #' # 2000 normal samples, centred on zero
 #' theta <- rnorm(n = 2000, mean = 0, sd = pi / 50)
 #' hist(theta, breaks = seq(-pi / 8, pi / 8, pi / 30))
 #' ciPhase(theta)
-#' }
 #'
 #' @export
 ciPhase <- function(theta, alpha = 0.05) {

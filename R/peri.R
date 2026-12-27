@@ -2,7 +2,7 @@
 #'
 #' Estimated periodogram using the fast Fourier transform (`fft`).
 #'
-#' @param data a data frame.
+#' @inheritParams third
 #' @param adjmean subtract the mean from the series before calculating the
 #' periodogram (default=TRUE).
 #' @param plot `r lifecycle::badge("deprecated")` Use [autoplot.peri()] on the
@@ -18,10 +18,8 @@
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [autoplot.peri()]
 #' @examples
-#' \donttest{
 #' p <- peri(CVD$cvd)
 #' autoplot(p)
-#' }
 #'
 #' @export
 peri <- function(data, adjmean = TRUE, plot = lifecycle::deprecated()) {
@@ -45,11 +43,11 @@ peri <- function(data, adjmean = TRUE, plot = lifecycle::deprecated()) {
   } else {
     adjust <- 0
   }
-  n <- length(data)
-  n_fft <- (n / 2) + 1
-  if (n %% 2 != 0) {
+  if (length(data) %% 2 != 0) {
     data <- c(data, mean(data))
   } # taper odd length series with mean of data
+  n <- length(data)
+  n_fft <- (n / 2) + 1
   first <- stats::fft(data - adjust) / (n / 2) # Fast Fourier Transform
   real_part <- Re(first[1:n_fft])
   imaginary_part <- -Im(first[1:n_fft])
@@ -94,11 +92,9 @@ peri <- function(data, adjmean = TRUE, plot = lifecycle::deprecated()) {
 #' @author Nicholas Tierney
 #' @seealso [peri()]
 #' @examples
-#' \donttest{
 #' p <- peri(CVD$cvd)
 #' autoplot(p)
 #' autoplot(p) + ggplot2::theme_minimal()
-#' }
 #' @export
 autoplot.peri <- function(object, ...) {
   check_if_peri(object)

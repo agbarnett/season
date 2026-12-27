@@ -26,7 +26,8 @@ cosinor(
 and 53 if type="weekly", or an integer between 1 and 12 if
 type="monthly", or a \link{POSIXct} date if type="hourly".}
 
-\item{data}{data set as a data frame.}
+\item{data}{a data frame that contains the variables in \code{formula} and the
+\code{date} variable.}
 
 \item{family}{a description of the error distribution and link function to be
 used in the model. Available link functions: \code{\link[stats:gaussian]{stats::gaussian()}} (default),

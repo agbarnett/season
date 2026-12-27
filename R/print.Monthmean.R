@@ -4,7 +4,7 @@
 #' Print the monthly mean estimates from a `Monthmean` object produced by
 #' [monthmean()].
 #'
-#' @param x a `Monthmean` object produced by [monthmean()].
+#' @inheritParams plot.Monthmean
 #' @inheritParams summary.Cosinor
 #' @param \dots additional arguments passed to [print()].
 #' @returns a table of values of Month and means
@@ -12,7 +12,6 @@
 #' @seealso `monthmean`
 #' @export
 #' @examples
-#' \donttest{
 #' mmean <- monthmean(
 #'   data = CVD,
 #'   resp = 'cvd',
@@ -20,13 +19,13 @@
 #'   adjmonth = 'average'
 #' )
 #' mmean
-#' }
 print.Monthmean <- function(x, digits = 1, ...) {
   check_if_monthmean(x)
   toprint <- data.frame(
     Month = month.name,
     Mean = round(x$mean, digits)
   )
+  cli::cat_rule("Monthly means")
   print(toprint, row.names = FALSE, ...)
   invisible(x)
 }
