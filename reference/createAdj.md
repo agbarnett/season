@@ -49,7 +49,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 # Nearest neighbour matrix for 5 time points
 x <- c(NA,1,NA,NA,NA)
 V <- toeplitz(x)
@@ -70,5 +69,4 @@ createAdj(V)
 #> $weight
 #> [1] 1 1 1 1 1 1 1 1
 #> 
-# }
 ```

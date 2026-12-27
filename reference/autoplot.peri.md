@@ -36,11 +36,8 @@ Nicholas Tierney
 ## Examples
 
 ``` r
-# \donttest{
 p <- peri(CVD$cvd)
 autoplot(p)
 
 autoplot(p) + ggplot2::theme_minimal()
-
-# }
 ```

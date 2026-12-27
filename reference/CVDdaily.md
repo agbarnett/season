@@ -61,13 +61,10 @@ Cambridge MA.
 ## Examples
 
 ``` r
-# \donttest{
 plot(
   CVDdaily$date,
   CVDdaily$cvd,
   type = 'p',
   xlab = 'Date',
   ylab = 'Number of CVD deaths')
-
-# }
 ```

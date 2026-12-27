@@ -156,7 +156,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 # cardiovascular disease data
 # subset for example
 CVDdaily <- subset(CVDdaily, date <= as.Date('1987-12-31'))
@@ -226,5 +225,4 @@ summary(model3)
 #> Sat     0.0236601  1.0239422  0.0352515  0.6712  0.502107    
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-# }
 ```

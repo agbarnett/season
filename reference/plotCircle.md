@@ -48,7 +48,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 # Recommended:
 plot_circle(months = seq(1, 12, 1), dp = 0)
 
@@ -57,5 +56,4 @@ plotCircle(months = seq(1, 12, 1), dp = 0)
 #> Warning: `plotCircle()` was deprecated in season 0.3.17.
 #> ℹ Please use `plot_circle()` instead.
 
-# }
 ```

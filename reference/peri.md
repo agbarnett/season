@@ -51,9 +51,7 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 p <- peri(CVD$cvd)
 autoplot(p)
 
-# }
 ```

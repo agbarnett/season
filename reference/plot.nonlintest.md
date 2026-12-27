@@ -43,7 +43,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 # Recommended:
 autoplot(test_res)
@@ -53,6 +52,4 @@ plot(test_res)
 #> Warning: `plot.nonlintest()` was deprecated in season 0.3.17.
 #> Use `autoplot()` for a ggplot object you can extend:
 #> ℹ  autoplot(x) + ggplot2::theme_bw()
-
-# }
 ```

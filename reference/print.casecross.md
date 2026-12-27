@@ -44,7 +44,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 # subset for example
 CVDdaily <- subset(CVDdaily, date <= as.Date('1987-12-31'))
 # Effect of ozone on CVD death
@@ -72,6 +71,4 @@ model1
 #> 
 #> Likelihood ratio test=20.37  on 8 df, p=0.009011
 #> n= 8815, number of events= 365 
-
-# }
 ```

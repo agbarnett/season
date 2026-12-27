@@ -44,7 +44,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 
 ``` r
 
-# \donttest{
 aaft(CVD$cvd, nsur = 1)
 #>        [,1]
 #>   [1,] 1263
@@ -219,5 +218,4 @@ surr <- aaft(CVD$cvd, nsur = 1)
 plot(CVD$cvd, type = "l")
 lines(surr[ ,1], col = "red")
 
-# }
 ```

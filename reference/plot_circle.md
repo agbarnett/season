@@ -39,11 +39,8 @@ Nicholas Tierney
 ## Examples
 
 ``` r
-# \donttest{
 plot_circle(months = seq(1, 12, 1), dp = 0)
 
 plot_circle(months = c(1, 3, 5, 7, 9, 11, 12, 10, 8, 6, 4, 2)) +
   ggplot2::labs(title = "Example monthly pattern")
-
-# }
 ```

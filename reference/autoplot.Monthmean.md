@@ -35,7 +35,6 @@ Nicholas Tierney
 ## Examples
 
 ``` r
-# \donttest{
 mmean <- monthmean(
   data = CVD,
   resp = "cvd",
@@ -46,6 +45,4 @@ mmean <- monthmean(
 autoplot(mmean)
 
 autoplot(mmean) + ggplot2::theme_minimal()
-
-# }
 ```

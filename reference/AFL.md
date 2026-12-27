@@ -33,8 +33,6 @@ Dates of birth from Wikipedia.
 ## Examples
 
 ``` r
-# \donttest{
 barplot(AFL$players, names.arg=month.abb)
 
-# }
 ```

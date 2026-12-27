@@ -55,7 +55,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 mmodel <- monthglm(
   formula = cvd ~ 1,
   data = CVD,
@@ -73,5 +72,4 @@ plot(mmodel)
 #> Use `autoplot()` for a ggplot object you can extend:
 #> ℹ  autoplot(x) + ggplot2::labs(x = ..., y = ...)
 
-# }
 ```

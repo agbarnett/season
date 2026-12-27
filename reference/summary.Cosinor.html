@@ -141,7 +141,45 @@ phase, statistical significance, and the regression coefficient table.</p></li>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co">## cardiovascular disease data (offset based on number of days in...</span></span></span>
+<span class="r-in"><span><span class="co">## ...the month scaled to an average month length)</span></span></span>
+<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="cosinor.html">cosinor</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">cvd</span> <span class="op">~</span> <span class="fl">1</span>,</span></span>
+<span class="r-in"><span>  date <span class="op">=</span> <span class="st">'month'</span>,</span></span>
+<span class="r-in"><span>  data <span class="op">=</span> <span class="va">CVD</span>,</span></span>
+<span class="r-in"><span>  type <span class="op">=</span> <span class="st">'monthly'</span>,</span></span>
+<span class="r-in"><span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">poisson</a></span><span class="op">(</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  offsetmonth <span class="op">=</span> <span class="cn">TRUE</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">res</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Cosinor ─────────────────────────────────────────────────────────────────────</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Call:  cosinor(formula = cvd ~ 1, date = "month", data = CVD, family = poisson(), </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     type = "monthly", offsetmonth = TRUE, cycles = 1, alpha = 0.05, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     text = TRUE, rescheck = FALSE, offsetpop = NULL, link = "log")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)         cosw         sinw  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     7.21933      0.15552      0.02237  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Degrees of Freedom: 167 Total (i.e. Null);  165 Residual</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Null Deviance:	    4330 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Residual Deviance: 1496 	AIC: 3023</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Cosinor test ────────────────────────────────────────────────────────────────</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Number of observations: 168</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Amplitude: 232.34 (absolute scale)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Phase: Month = 1.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Low point: Month = 7.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Significant seasonality based on adjusted significance level of 0.025: TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Regression coefficients ─────────────────────────────────────────────────────</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              Estimate Std. Error   z value  Pr(&gt;|z|)    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 7.2193318  0.0020934 3448.5570 &lt; 2.2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cosw        0.1555237  0.0029560   52.6129 &lt; 2.2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
 <span class="r-in"><span><span class="co">## cardiovascular disease data (offset based on number of days in...</span></span></span>
 <span class="r-in"><span><span class="co">## ...the month scaled to an average month length)</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="cosinor.html">cosinor</a></span><span class="op">(</span></span></span>
@@ -181,48 +219,6 @@ phase, statistical significance, and the regression coefficient table.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
-<span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="co">## cardiovascular disease data (offset based on number of days in...</span></span></span>
-<span class="r-in"><span><span class="co">## ...the month scaled to an average month length)</span></span></span>
-<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="cosinor.html">cosinor</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">cvd</span> <span class="op">~</span> <span class="fl">1</span>,</span></span>
-<span class="r-in"><span>  date <span class="op">=</span> <span class="st">'month'</span>,</span></span>
-<span class="r-in"><span>  data <span class="op">=</span> <span class="va">CVD</span>,</span></span>
-<span class="r-in"><span>  type <span class="op">=</span> <span class="st">'monthly'</span>,</span></span>
-<span class="r-in"><span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">poisson</a></span><span class="op">(</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  offsetmonth <span class="op">=</span> <span class="cn">TRUE</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">res</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ── Cosinor ─────────────────────────────────────────────────────────────────────</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Call:  cosinor(formula = cvd ~ 1, date = "month", data = CVD, family = poisson(), </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     type = "monthly", offsetmonth = TRUE, cycles = 1, alpha = 0.05, </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     text = TRUE, rescheck = FALSE, offsetpop = NULL, link = "log")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)         cosw         sinw  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     7.21933      0.15552      0.02237  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Degrees of Freedom: 167 Total (i.e. Null);  165 Residual</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Null Deviance:	    4330 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Residual Deviance: 1496 	AIC: 3023</span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ── Cosinor test ────────────────────────────────────────────────────────────────</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Number of observations: 168</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Amplitude: 232.34 (absolute scale)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Phase: Month = 1.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Low point: Month = 7.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Significant seasonality based on adjusted significance level of 0.025: TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ── Regression coefficients ─────────────────────────────────────────────────────</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>              Estimate Std. Error   z value  Pr(&gt;|z|)    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 7.2193318  0.0020934 3448.5570 &lt; 2.2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cosw        0.1555237  0.0029560   52.6129 &lt; 2.2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="co">## hourly indoor temperature data</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="cosinor.html">cosinor</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">bedroom</span> <span class="op">~</span> <span class="fl">1</span>,</span></span>

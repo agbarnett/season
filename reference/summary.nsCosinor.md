@@ -61,21 +61,31 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 # model to fit an annual pattern to the monthly cardiovascular disease data
 f <- c(12)
 tau <- c(10,50)
-if (FALSE) { # \dontrun{
-  res12 <- nscosinor(
-    data = CVD,
-    response = 'adj',
-    cycles = f,
-    niters = 5000,
-    burnin = 1000,
-    tau = tau
-    )
+# few iterations to keep the example fast, use several thousand in an analysis
+res12 <- nscosinor(
+  data = CVD,
+  response = 'adj',
+  cycles = f,
+  niters = 60,
+  burnin = 20,
+  tau = tau
+)
 summary(res12)
-plot(res12)
-} # }
-# }
+#> ── Non-stationary cosinor ──────────────────────────────────────────────────────
+#> Number of MCMC samples: 40
+#> Mean and 95% confidence interval from the MCMC chains
+#> 
+#> ── Standard deviations ─────────────────────────────────────────────────────────
+#>                      mean   lower  upper
+#> Residual            114.8   102.3  128.9
+#> Season (cycle = 12) 0.102 0.07498 0.1302
+#> 
+#> ── Amplitude and phase ─────────────────────────────────────────────────────────
+#>                                 mean   lower  upper
+#> Amplitude (cycle = 12)         205.7   184.7    224
+#> Phase in radians (cycle = 12) 0.1748 0.07315 0.2514
+autoplot(res12)
 ```

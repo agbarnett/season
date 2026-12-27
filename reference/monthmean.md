@@ -63,7 +63,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 # cardiovascular disease data
 mmean <- monthmean(
   data=CVD,
@@ -100,5 +99,4 @@ mmean <- monthmean(
   adjmonth = 'thirty'
   )
 #> Total number of days: 5114
-# }
 ```

@@ -29,7 +29,6 @@ basic summary using the `glm` method for
 ## Examples
 
 ``` r
-# \donttest{
 mmodel <- monthglm(
   formula = cvd~1,
   data = CVD,
@@ -52,5 +51,4 @@ mmodel
 #> Degrees of Freedom: 167 Total (i.e. Null);  156 Residual
 #> Null Deviance:       4330 
 #> Residual Deviance: 1066  AIC: 2611
-# }
 ```

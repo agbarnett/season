@@ -55,7 +55,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
   # Recommended:
   plot_month(data = CVD, resp = "cvd", panels = 12)
 
@@ -64,5 +63,4 @@ Adrian Barnett <a.barnett@qut.edu.au>
 #> Warning: `plotMonth()` was deprecated in season 0.3.17.
 #> ℹ Please use `plot_month()` instead.
 
-# }
 ```

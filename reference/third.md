@@ -71,7 +71,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 t <- third(CVD$cvd, n.lag = 12)
 #> Maximum at (including symmetries):
 #>   0 0
@@ -79,5 +78,4 @@ t <- third(CVD$cvd, n.lag = 12)
 #>   -8 8 0 -8 0 8
 autoplot(t)
 
-# }
 ```

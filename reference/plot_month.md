@@ -35,11 +35,8 @@ a ggplot object.
 ## Examples
 
 ``` r
-# \donttest{
 plot_month(data = CVD, resp = "cvd", panels = 12)
 
 plot_month(data = CVD, resp = "cvd", panels = 1) +
   ggplot2::theme_minimal()
-
-# }
 ```

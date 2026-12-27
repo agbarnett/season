@@ -41,7 +41,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 mmean <- monthmean(
   data = CVD,
   resp = 'cvd',
@@ -64,5 +63,4 @@ mmean
 #>    October 296.5
 #>   November 317.8
 #>   December 373.8
-# }
 ```

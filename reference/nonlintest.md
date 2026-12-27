@@ -89,9 +89,5 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
-if (FALSE) { # \dontrun{
 test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
-} # }
-# }
 ```

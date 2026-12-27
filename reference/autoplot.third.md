@@ -35,13 +35,10 @@ Nicholas Tierney
 ## Examples
 
 ``` r
-# \donttest{
 t <- third(CVD$cvd, n.lag = 4)
 #> Maximum at (including symmetries):
 #>   0 0
 #> Minimum at (including symmetries):
 #>   0 -4 4 -4 0 4
 autoplot(t)
-
-# }
 ```

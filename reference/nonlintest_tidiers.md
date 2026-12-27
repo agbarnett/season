@@ -51,5 +51,5 @@ tidy(test_res)
 #> # A tibble: 1 × 5
 #>   statistic std.statistic null.median null.upper p.value
 #>       <dbl>         <dbl>       <dbl>      <dbl>   <dbl>
-#> 1   330843.          1.12           0    727853.    0.24
+#> 1   542560.         0.607     333662.   2653831.    0.32
 ```

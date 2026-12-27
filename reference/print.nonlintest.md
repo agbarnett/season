@@ -36,10 +36,15 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
-if (FALSE) { # \dontrun{
 test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 test_res
-} # }
-# }
+#> ── Third-order moment outside the test limits ──────────────────────────────────
+#> Largest difference is zero
+#> Largest negative difference: -378219.6
+#>   at lags: (2, 2)
+#> 
+#> ── Bootstrap test of non-linearity ─────────────────────────────────────────────
+#> Total area outside the test limits:
+#>  observed   obs/SD median-null 95%-null p-value
+#>  803916.6 1.496973           0  1113900   0.081
 ```

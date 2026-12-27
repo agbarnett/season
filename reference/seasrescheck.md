@@ -33,7 +33,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 # cardiovascular disease data
 # (use an offset of the scaled number of days in a month)
 model <- cosinor(
@@ -46,5 +45,4 @@ model <- cosinor(
   )
 seasrescheck(resid(model))
 
-# }
 ```

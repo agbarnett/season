@@ -52,15 +52,13 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 # 2000 normal samples, centred on zero
 theta <- rnorm(n = 2000, mean = 0, sd = pi / 50)
 hist(theta, breaks = seq(-pi / 8, pi / 8, pi / 30))
 
 ciPhase(theta)
 #> # A tibble: 1 × 3
-#>       mean  lower upper
-#>      <dbl>  <dbl> <dbl>
-#> 1 -0.00146 -0.121 0.114
-# }
+#>      mean  lower upper
+#>     <dbl>  <dbl> <dbl>
+#> 1 0.00152 -0.117 0.122
 ```

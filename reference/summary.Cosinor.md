@@ -103,7 +103,6 @@ Adrian Barnett <a.barnett@qut.edu.au>
 ## Examples
 
 ``` r
-# \donttest{
 ## cardiovascular disease data (offset based on number of days in...
 ## ...the month scaled to an average month length)
 res <- cosinor(
@@ -143,8 +142,6 @@ summary(res)
 #> sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-# }
-# \donttest{
 ## cardiovascular disease data (offset based on number of days in...
 ## ...the month scaled to an average month length)
 res <- cosinor(
@@ -184,7 +181,6 @@ summary(res)
 #> sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-# }
 ## hourly indoor temperature data
 res <- cosinor(
   bedroom ~ 1,

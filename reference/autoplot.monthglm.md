@@ -42,7 +42,6 @@ Nicholas Tierney
 ## Examples
 
 ``` r
-# \donttest{
 mmodel <- monthglm(
   formula = cvd ~ 1,
   data = CVD,
@@ -54,6 +53,4 @@ mmodel <- monthglm(
 autoplot(mmodel)
 
 autoplot(mmodel) + ggplot2::labs(x = "Month", y = "Rate ratio")
-
-# }
 ```

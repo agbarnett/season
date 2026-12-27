@@ -38,10 +38,6 @@ Nicholas Tierney
 ## Examples
 
 ``` r
-# \donttest{
-if (FALSE) { # \dontrun{
 test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 autoplot(test_res)
-} # }
-# }
 ```
