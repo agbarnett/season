@@ -9,10 +9,9 @@
 \arguments{
 \item{x}{a \code{summary.nsCosinor} object produced by \code{\link[=summary.nsCosinor]{summary.nsCosinor()}}.}
 
-\item{...}{further arguments passed to or from other methods.}
 \item{digits}{number of significant digits.}
 
-\item{\dots}{further arguments passed to or from other methods.}
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 summary - Statistics for non-stationary cosinor based on MCMC
