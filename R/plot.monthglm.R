@@ -55,7 +55,7 @@ plot.monthglm <- function(
   refer <- NA # reference level - only used for binomial or poisson
   z <- stats::qnorm(1 - (alpha / 2))
   s <- summary(x$glm)
-  type <- as.character(x$call$family)[1]
+  type <- x$glm$family$family
   out <- as.data.frame(matrix(data = NA, nrow = nrow(s$coef), ncol = 3))
   names(out) <- c('mean', 'lower', 'upper')
   row.names(out) <- row.names(s$coef)
@@ -118,7 +118,7 @@ plot.monthglm <- function(
 #' @param object a `monthglm` object produced by [monthglm()].
 #' @param alpha statistical significance level for the confidence
 #'   intervals (default 0.05).
-#' @param ... unused, for S3 generic compatibility.
+#' @inheritParams autoplot.peri
 #' @returns a ggplot object.
 #' @author Nicholas Tierney
 #' @seealso [monthglm()]
@@ -145,7 +145,7 @@ autoplot.monthglm <- function(object, alpha = 0.05, ...) {
   z_stat <- stats::qnorm(1 - alpha / 2)
   z_stat_std_err <- z_stat * estimate_std_err
 
-  type <- as.character(object$call$family)[1]
+  type <- object$glm$family$family
 
   out <- data.frame(
     term = rownames(coefs),

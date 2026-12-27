@@ -2,7 +2,7 @@
 #'
 #' @param x Object of class `monthglm`
 #' @param ... further arguments passed to [plot()], or from other methods.
-#' @returns basic summary using the `glm` method for [print()]..
+#' @returns basic summary using the `glm` method for [print()].
 #' @examples
 #' mmodel <- monthglm(
 #'   formula = cvd~1,
@@ -16,6 +16,7 @@
 #' @export
 print.monthglm <- function(x, ...) {
   check_if_monthglm(x)
-  print(x$glm, ...)
+  cli::cat_rule("Monthly model")
+  print_model(x$glm, x$call, ...)
   invisible(x)
 }

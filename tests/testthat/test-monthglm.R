@@ -158,3 +158,10 @@ test_that("monthglm() offsetmonth does not depend on the row order", {
   )
   expect_equal(unname(coef(fit$glm)), unname(coef(expected)))
 })
+
+test_that("monthglm() accepts factors without month names", {
+  dat <- CVD
+  dat$month <- factor(dat$month, labels = letters[1:12])
+  fit <- function(d) coef(monthglm(cvd ~ 1, data = d, family = poisson())$glm)
+  expect_equal(fit(dat), fit(CVD))
+})

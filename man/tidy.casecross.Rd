@@ -4,7 +4,7 @@
 \alias{tidy.casecross}
 \title{Tidy a casecross object}
 \usage{
-\method{tidy}{casecross}(x, exponentiate, conf.int, conf.level, ...)
+\method{tidy}{casecross}(x, exponentiate = FALSE, conf.int = FALSE, conf.level = 0.95, ...)
 }
 \arguments{
 \item{x}{A \code{casecross} object returned from \code{\link[survival:coxph]{survival::coxph()}}.}
@@ -49,5 +49,5 @@ tidy(model1, exponentiate = TRUE)
 # include confidence intervals in output
 tidy(model1, conf.int = TRUE)
 # change confidence interval amount
-tidy(model1, conf.int = TRUE)
+tidy(model1, conf.int = TRUE, conf.level = 0.9)
 }

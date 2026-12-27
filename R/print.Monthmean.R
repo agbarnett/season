@@ -4,7 +4,7 @@
 #' Print the monthly mean estimates from a `Monthmean` object produced by
 #' [monthmean()].
 #'
-#' @param x a `Monthmean` object produced by [monthmean()].
+#' @inheritParams plot.Monthmean
 #' @inheritParams summary.Cosinor
 #' @param \dots additional arguments passed to [print()].
 #' @returns a table of values of Month and means
@@ -25,6 +25,7 @@ print.Monthmean <- function(x, digits = 1, ...) {
     Month = month.name,
     Mean = round(x$mean, digits)
   )
+  cli::cat_rule("Monthly means")
   print(toprint, row.names = FALSE, ...)
   invisible(x)
 }

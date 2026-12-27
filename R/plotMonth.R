@@ -16,7 +16,7 @@
 #' @param resp response variable to plot.
 #' @param panels number of panels to use in plot (1 or 12). 12 gives one panel
 #' per month, 1 plots all the months in the same panel.
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
 #' @returns Facetted lineplot of response over time, one facet per month.
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [plot_month()]

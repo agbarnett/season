@@ -41,7 +41,8 @@ potential flexibility in the trend and season.}
 \item{lambda}{distance between observations (lambda=1/12 for monthly data,
 default).}
 
-\item{div}{divisor at which MCMC sample progress is reported (default=50).}
+\item{div}{number of iterations between updates of the progress bar
+(default=50).}
 
 \item{monthly}{TRUE for monthly data.}
 

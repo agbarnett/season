@@ -17,7 +17,7 @@
 
 \item{digits}{minimal number of significant digits, see \code{\link[=print.default]{print.default()}}.}
 
-\item{\dots}{further arguments passed to or from other methods.}
+\item{...}{further arguments passed to or from other methods.}
 
 \item{x}{a \code{Cosinor} or \code{summary.Cosinor} object.}
 }

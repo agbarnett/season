@@ -9,7 +9,7 @@
 \arguments{
 \item{object}{a \code{nsCosinor} object produced by \code{\link[=nscosinor]{nscosinor()}}.}
 
-\item{\dots}{further arguments passed to or from other methods.}
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 a list with the following elements:

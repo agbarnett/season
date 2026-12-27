@@ -8,8 +8,8 @@
 #' was used then the estimates are shown as odds ratios.
 #'
 #' @aliases summary.monthglm
-#' @param object a `monthglm` object produced by [nscosinor()].
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
+#' @inheritParams autoplot.monthglm
 #' @returns a list with the following elements:
 #'   * n: sample size.
 #'   * month.ests: parameter estimates for the intercept and months.
@@ -32,7 +32,7 @@ summary.monthglm <- function(object, ...) {
   ## Tabulate the monthly data ##
   z <- stats::qnorm(0.975)
   s <- summary(object$glm)
-  type <- as.character(object$call$family)[1]
+  type <- object$glm$family$family
   out <- as.data.frame(matrix(data = NA, nrow = nrow(s$coef), ncol = 5))
   names(out) <- c('mean', 'lower', 'upper', 'zvalue', 'pvalue')
   row.names(out) <- row.names(s$coef)
