@@ -272,6 +272,14 @@ Thanks to Beth Barnett for the artwork used in the hex badge.
 - [`glance(`*`<casecross>`*`)`](glance.casecross.md) : Construct a
   single row summary "glance" of a model, fit, or other object
 
+- [`tidy(`*`<Cosinor>`*`)`](glm_tidiers.md)
+  [`glance(`*`<Cosinor>`*`)`](glm_tidiers.md)
+  [`augment(`*`<Cosinor>`*`)`](glm_tidiers.md)
+  [`tidy(`*`<monthglm>`*`)`](glm_tidiers.md)
+  [`glance(`*`<monthglm>`*`)`](glm_tidiers.md)
+  [`augment(`*`<monthglm>`*`)`](glm_tidiers.md) : Tidy a cosinor or
+  monthly model
+
 - [`indoor`](indoor.md) : Indoor Temperature Data
 
 - [`invyrfraction()`](invyrfraction.md)
@@ -287,7 +295,16 @@ Thanks to Beth Barnett for the artwork used in the hex badge.
 - [`nonlintest()`](nonlintest.md) : Test of Non-linearity of a Time
   Series
 
+- [`tidy(`*`<nonlintest>`*`)`](nonlintest_tidiers.md)
+  [`glance(`*`<nonlintest>`*`)`](nonlintest_tidiers.md) : Tidy a test of
+  non-linearity
+
 - [`nscosinor()`](nscosinor.md) : Non-stationary Cosinor
+
+- [`tidy(`*`<nsCosinor>`*`)`](nscosinor_tidiers.md)
+  [`glance(`*`<nsCosinor>`*`)`](nscosinor_tidiers.md)
+  [`augment(`*`<nsCosinor>`*`)`](nscosinor_tidiers.md) : Tidy a
+  non-stationary cosinor
 
 - [`peri()`](peri.md) : Periodogram
 

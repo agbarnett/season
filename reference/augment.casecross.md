@@ -1,13 +1,6 @@
 # Augment
 
-These objects are imported from other packages. Follow the links below
-to see their documentation.
-
-- generics:
-
-  [`augment`](https://generics.r-lib.org/reference/augment.html),
-  [`glance`](https://generics.r-lib.org/reference/glance.html),
-  [`tidy`](https://generics.r-lib.org/reference/tidy.html)
+Add the fitted values and residuals to the data of a `casecross` object.
 
 ## Usage
 

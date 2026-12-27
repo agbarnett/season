@@ -7,7 +7,7 @@ This implements the tidy method for
 
 ``` r
 # S3 method for class 'casecross'
-tidy(x, exponentiate, conf.int, conf.level, ...)
+tidy(x, exponentiate = FALSE, conf.int = FALSE, conf.level = 0.95, ...)
 ```
 
 ## Arguments
@@ -93,38 +93,38 @@ tidy(model1, exponentiate = TRUE)
 #> # A tibble: 8 × 5
 #>   term   estimate std.error statistic p.value
 #>   <chr>     <dbl>     <dbl>     <dbl>   <dbl>
-#> 1 o3mean -0.00288   0.00113   -2.55    0.0107
-#> 2 tmpd    0.00146   0.00198    0.738   0.461 
-#> 3 Mon     0.0427    0.0289     1.48    0.140 
-#> 4 Tue     0.0579    0.0288     2.01    0.0441
-#> 5 Wed    -0.0100    0.0292    -0.343   0.732 
-#> 6 Thu    -0.0168    0.0295    -0.570   0.569 
-#> 7 Fri     0.0272    0.0292     0.934   0.350 
-#> 8 Sat     0.00186   0.0289     0.0642  0.949 
+#> 1 o3mean    0.997   0.00113   -2.55    0.0107
+#> 2 tmpd      1.00    0.00198    0.738   0.461 
+#> 3 Mon       1.04    0.0289     1.48    0.140 
+#> 4 Tue       1.06    0.0288     2.01    0.0441
+#> 5 Wed       0.990   0.0292    -0.343   0.732 
+#> 6 Thu       0.983   0.0295    -0.570   0.569 
+#> 7 Fri       1.03    0.0292     0.934   0.350 
+#> 8 Sat       1.00    0.0289     0.0642  0.949 
 # include confidence intervals in output
 tidy(model1, conf.int = TRUE)
-#> # A tibble: 8 × 5
-#>   term   estimate std.error statistic p.value
-#>   <chr>     <dbl>     <dbl>     <dbl>   <dbl>
-#> 1 o3mean -0.00288   0.00113   -2.55    0.0107
-#> 2 tmpd    0.00146   0.00198    0.738   0.461 
-#> 3 Mon     0.0427    0.0289     1.48    0.140 
-#> 4 Tue     0.0579    0.0288     2.01    0.0441
-#> 5 Wed    -0.0100    0.0292    -0.343   0.732 
-#> 6 Thu    -0.0168    0.0295    -0.570   0.569 
-#> 7 Fri     0.0272    0.0292     0.934   0.350 
-#> 8 Sat     0.00186   0.0289     0.0642  0.949 
+#> # A tibble: 8 × 7
+#>   term   estimate std.error statistic p.value conf.low conf.high
+#>   <chr>     <dbl>     <dbl>     <dbl>   <dbl>    <dbl>     <dbl>
+#> 1 o3mean -0.00288   0.00113   -2.55    0.0107 -0.00510 -0.000670
+#> 2 tmpd    0.00146   0.00198    0.738   0.461  -0.00242  0.00534 
+#> 3 Mon     0.0427    0.0289     1.48    0.140  -0.0140   0.0995  
+#> 4 Tue     0.0579    0.0288     2.01    0.0441  0.00152  0.114   
+#> 5 Wed    -0.0100    0.0292    -0.343   0.732  -0.0672   0.0472  
+#> 6 Thu    -0.0168    0.0295    -0.570   0.569  -0.0745   0.0409  
+#> 7 Fri     0.0272    0.0292     0.934   0.350  -0.0299   0.0844  
+#> 8 Sat     0.00186   0.0289     0.0642  0.949  -0.0548   0.0585  
 # change confidence interval amount
-tidy(model1, conf.int = TRUE)
-#> # A tibble: 8 × 5
-#>   term   estimate std.error statistic p.value
-#>   <chr>     <dbl>     <dbl>     <dbl>   <dbl>
-#> 1 o3mean -0.00288   0.00113   -2.55    0.0107
-#> 2 tmpd    0.00146   0.00198    0.738   0.461 
-#> 3 Mon     0.0427    0.0289     1.48    0.140 
-#> 4 Tue     0.0579    0.0288     2.01    0.0441
-#> 5 Wed    -0.0100    0.0292    -0.343   0.732 
-#> 6 Thu    -0.0168    0.0295    -0.570   0.569 
-#> 7 Fri     0.0272    0.0292     0.934   0.350 
-#> 8 Sat     0.00186   0.0289     0.0642  0.949 
+tidy(model1, conf.int = TRUE, conf.level = 0.9)
+#> # A tibble: 8 × 7
+#>   term   estimate std.error statistic p.value conf.low conf.high
+#>   <chr>     <dbl>     <dbl>     <dbl>   <dbl>    <dbl>     <dbl>
+#> 1 o3mean -0.00288   0.00113   -2.55    0.0107 -0.00474  -0.00103
+#> 2 tmpd    0.00146   0.00198    0.738   0.461  -0.00180   0.00472
+#> 3 Mon     0.0427    0.0289     1.48    0.140  -0.00487   0.0903 
+#> 4 Tue     0.0579    0.0288     2.01    0.0441  0.0106    0.105  
+#> 5 Wed    -0.0100    0.0292    -0.343   0.732  -0.0580    0.0380 
+#> 6 Thu    -0.0168    0.0295    -0.570   0.569  -0.0652    0.0317 
+#> 7 Fri     0.0272    0.0292     0.934   0.350  -0.0207    0.0752 
+#> 8 Sat     0.00186   0.0289     0.0642  0.949  -0.0457    0.0494 
 ```
