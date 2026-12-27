@@ -63,3 +63,12 @@
     Output
       [1]  1  7 13
 
+# invyrfraction() rejects fractions outside 0 to 1
+
+    Code
+      invyrfraction(c(0.5, 1.2))
+    Condition
+      Error in `invyrfraction()`:
+      ! `frac` must be between "0" and "1".
+      i We see a range of 0.5 to 1.2.
+

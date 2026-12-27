@@ -38,3 +38,17 @@ test_that("aaft returns same second order characteristics", {
     expected = sd(cvd_test)
   )
 })
+
+test_that("aaft() accepts series with an odd length", {
+  set.seed(2026 - 12 - 26)
+  # autoregressive series with a lag-one autocorrelation near 0.8
+  x <- as.numeric(stats::arima.sim(list(ar = 0.8), n = 501))
+  surr <- aaft(x, nsur = 20)
+  expect_identical(dim(surr), c(501L, 20L))
+  expect_equal(apply(surr, 2, sort), matrix(sort(x), 501, 20))
+
+  lag_one <- function(x) stats::cor(x[-1], x[-length(x)])
+  expect_equal(mean(apply(surr, 2, lag_one)), lag_one(x), tolerance = 0.05)
+  # and so does the test that uses the surrogates
+  expect_s3_class(nonlintest(x[1:101], n.lag = 2, n.boot = 10), "nonlintest")
+})

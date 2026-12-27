@@ -191,3 +191,8 @@ test_that("cosinor uses seconds as a fraction of an hour", {
   expect_equal(model$glm$data$cosw, cos(2 * pi * hours / 24))
   expect_equal(model$glm$data$sinw, sin(2 * pi * hours / 24))
 })
+
+test_that("cosinor() requires a date for daily data", {
+  dat <- data.frame(date = 1:3, cvd = 1:3)
+  expect_snapshot(error = TRUE, cosinor(cvd ~ 1, date = "date", data = dat))
+})
