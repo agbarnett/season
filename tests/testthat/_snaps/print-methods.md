@@ -119,7 +119,7 @@
       
       Residual statistics
           Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-      -280.932  -90.902   -5.760    7.445   81.599  444.362 
+      -189.536  -59.634   -3.255    7.044   73.342  351.158 
 
 # print.nsCosinor errors on non-nsCosinor input
 
@@ -248,14 +248,14 @@
       Number of MCMC samples = 31
       
       Standard deviations
-      Residual, mean=123.891, 95% CI [107.325, 144.321]
+      Residual, mean=121.731, 95% CI [96.7904, 143.502]
       Cycle=12
-      Season, mean=0.2156, 95% CI [0.167211, 0.289078]
+      Season, mean=0.402245, 95% CI [0.176704, 0.633636]
       
       Phase and amplitude
       Cycle=12
-      Amplitude, mean=216.248, 95% CI [182.574, 250.596]
-      Phase (radians), mean=0.744718, 95% CI [0.491373, 0.925344]
+      Amplitude, mean=221.847, 95% CI [191.653, 250.216]
+      Phase (radians), mean=0.159103, 95% CI [-0.0188826, 0.331073]
 
 # print.summary.nsCosinor errors on non-summary.nsCosinor input
 
@@ -275,17 +275,17 @@
       Number of MCMC samples = 31
       
       Standard deviations
-      Residual, mean=102.979, 95% CI [77.0586, 121.832]
+      Residual, mean=101.679, 95% CI [80.7164, 128.499]
       Cycle=6
-      Season, mean=0.1572, 95% CI [0.108967, 0.213393]
+      Season, mean=0.215499, 95% CI [0.0962123, 0.397886]
       Cycle=12
-      Season, mean=0.140382, 95% CI [0.0782214, 0.227704]
+      Season, mean=0.217323, 95% CI [0.154156, 0.327951]
       
       Phase and amplitude
       Cycle=6
-      Amplitude, mean=100.611, 95% CI [73.0871, 136.666]
-      Phase (radians), mean=1.15358, 95% CI [0.695921, 1.49059]
+      Amplitude, mean=97.4839, 95% CI [46.5422, 143.432]
+      Phase (radians), mean=0.14552, 95% CI [-0.315901, 0.533147]
       Cycle=12
-      Amplitude, mean=220.349, 95% CI [187.249, 257.519]
-      Phase (radians), mean=0.740684, 95% CI [0.590869, 0.898311]
+      Amplitude, mean=230.109, 95% CI [192.426, 267.502]
+      Phase (radians), mean=0.188635, 95% CI [0.00796856, 0.378768]
 

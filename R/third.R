@@ -68,27 +68,28 @@ third <- function(
   } else {
     centred <- data
   }
-  for (d in 0:n.lag) {
-    for (k in d:n.lag) {
-      large <- max(c(d, k, 0))
-      XXX[d + n.lag + 1, k + n.lag + 1] <- sum(
-        centred[1:(n_sample - large)] *
-          centred[(1 + d):(n_sample - large + d)] *
-          centred[(1 + k):(n_sample - large + k)]
-      ) /
-        n_sample
-      # Symmetry
-      XXX[n.lag + 1 + k, n.lag + 1 + d] <- XXX[d + n.lag + 1, k + n.lag + 1]
-      # Symmetry
-      XXX[n.lag + 1 - d, n.lag + 1 + k - d] <- XXX[d + n.lag + 1, k + n.lag + 1]
-      # Symmetry
-      XXX[n.lag + 1 + k - d, n.lag + 1 - d] <- XXX[d + n.lag + 1, k + n.lag + 1]
-      # Symmetry
-      XXX[n.lag + 1 + d - k, n.lag + 1 - k] <- XXX[d + n.lag + 1, k + n.lag + 1]
-      # Symmetry
-      XXX[n.lag + 1 - k, n.lag + 1 + d - k] <- XXX[d + n.lag + 1, k + n.lag + 1]
-    }
-  }
+  # row t of `lagged` holds X_t, X_{t+1}, ..., X_{t+n.lag}, with zeros after the
+  # end of the series, so one matrix product gives the moments for all lags
+  lagged <- vapply(
+    0:n.lag,
+    function(lag) c(centred, numeric(lag))[lag + seq_len(n_sample)],
+    FUN.VALUE = numeric(n_sample)
+  )
+  moments <- crossprod(lagged, centred * lagged) / n_sample
+
+  lags <- expand.grid(d = 0:n.lag, k = 0:n.lag)
+  lags <- lags[lags$k >= lags$d, ]
+  d <- lags$d
+  k <- lags$k
+  value <- moments[cbind(d, k) + 1]
+  zero_lag <- n.lag + 1
+  XXX[cbind(zero_lag + d, zero_lag + k)] <- value
+  # Symmetries
+  XXX[cbind(zero_lag + k, zero_lag + d)] <- value
+  XXX[cbind(zero_lag - d, zero_lag + k - d)] <- value
+  XXX[cbind(zero_lag + k - d, zero_lag - d)] <- value
+  XXX[cbind(zero_lag + d - k, zero_lag - k)] <- value
+  XXX[cbind(zero_lag - k, zero_lag + d - k)] <- value
 
   waxis <- -n.lag:n.lag
 

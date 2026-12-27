@@ -66,7 +66,9 @@ daym_from_hourly <- function(frac, text) {
   daym
 }
 
-quantile_dbl <- function(x, probs) as.numeric(stats::quantile(x, probs = probs))
+quantile_dbl <- function(x, probs) {
+  stats::quantile(x, probs = probs, names = FALSE)
+}
 
 
 inform_irregularly_spaced <- function(x) {
@@ -264,8 +266,9 @@ aaft_centile <- function(
   for (r in 0:n.lag) {
     for (s in r:n.lag) {
       pts <- aaft_third[r + 1, s + 1, third_idx]
-      centile_l[r + 1, s + 1] <- quantile_dbl(pts, probs = lower)
-      centile_u[r + 1, s + 1] <- quantile_dbl(pts, probs = upper)
+      limits <- quantile_dbl(pts, probs = c(lower, upper))
+      centile_l[r + 1, s + 1] <- limits[1]
+      centile_u[r + 1, s + 1] <- limits[2]
     }
   }
   list(
@@ -577,16 +580,11 @@ filter_by_confounder <- function(controls, cases, matchconf, confrange) {
 # corresponds to the t-th original observation. Both callers prepare
 # `data_vec` accordingly before calling.
 compute_squared_errors <- function(data_vec, alpha_j, f_vec, g_mat, k, n) {
-  se <- numeric(n)
-  alpha_se <- matrix(0, n - 1, k)
-  for (t in 2:(n + 1)) {
-    se[t - 1] <- (data_vec[t] - (t(f_vec) %*% alpha_j[, t]))^2
-    if (t > 2) {
-      past <- g_mat %*% alpha_j[, t - 1]
-      for (j in seq_len(k)) {
-        alpha_se[t - 2, j] <- (alpha_j[2 * j + 1, t] - past[2 * j + 1])^2
-      }
-    }
-  }
-  list(se = se, alpha_se = alpha_se)
+  fitted <- drop(f_vec %*% alpha_j[, 2:(n + 1)])
+  se <- (data_vec[2:(n + 1)] - fitted)^2
+  seasons <- 2 * seq_len(k) + 1
+  past <- g_mat %*% alpha_j[, 2:n]
+  alpha_se <- (alpha_j[seasons, 3:(n + 1), drop = FALSE] -
+    past[seasons, , drop = FALSE])^2
+  list(se = se, alpha_se = t(alpha_se))
 }
