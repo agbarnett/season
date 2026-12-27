@@ -13,7 +13,6 @@
 \item{object}{a \code{\link[=casecross]{casecross()}} object produced by \code{\link[=casecross]{casecross()}}.}
 
 \item{...}{further arguments passed to or from other methods.}
-\item{\dots}{further arguments passed to or from other methods.}
 
 \item{x}{a \code{summary.casecross} object produced by \code{\link[=summary.casecross]{summary.casecross()}}.}
 }
