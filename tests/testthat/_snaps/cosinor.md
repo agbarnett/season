@@ -9,10 +9,13 @@
 ---
 
     Code
-      res_monthly$glm
+      res_monthly
     Output
+      -- Cosinor ---------------------------------------------------------------------
       
-      Call:  stats::glm(formula = form, family = family, data = data, offset = offset)
+      Call:  cosinor(formula = cvd ~ 1, date = "month", data = CVD, family = poisson(), 
+          type = "monthly", offsetmonth = TRUE, cycles = 1, alpha = 0.05, 
+          text = TRUE, rescheck = FALSE, offsetpop = NULL, link = "log")
       
       Coefficients:
       (Intercept)         cosw         sinw  
@@ -35,18 +38,20 @@
     Code
       summary(m_daily)
     Output
-      Cosinor test:
-      Number of observations = 5114 
-      Amplitude = 7.14  
-      Phase: Month = January , day = 23 
-      Low point: Month = July , day = 25 
-      Significant seasonality based on adjusted significance level of 0.025  =  TRUE 
+      -- Cosinor test ----------------------------------------------------------------
+      Number of observations: 5114
+      Amplitude: 7.14
+      Phase: Month = January , day = 23
+      Low point: Month = July , day = 25
+      Significant seasonality based on adjusted significance level of 0.025: TRUE
       
-      Regression coefficients:
-                   Estimate Std..Error   t.value      Pr...t..
-      (Intercept) 45.110481  0.1144621 394.10845  0.000000e+00
-      cosw         6.617196  0.1618739  40.87872 2.466596e-316
-      sinw         2.684572  0.1618739  16.58435  3.305908e-60
+      -- Regression coefficients -----------------------------------------------------
+                  Estimate Std. Error t value  Pr(>|t|)    
+      (Intercept) 45.11048    0.11446 394.108 < 2.2e-16 ***
+      cosw         6.61720    0.16187  40.879 < 2.2e-16 ***
+      sinw         2.68457    0.16187  16.584 < 2.2e-16 ***
+      ---
+      Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 # cosinor errors when offsetmonth is not logical
 

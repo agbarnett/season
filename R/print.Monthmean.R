@@ -27,6 +27,7 @@ print.Monthmean <- function(x, digits = 1, ...) {
     Month = month.name,
     Mean = round(x$mean, digits)
   )
+  cli::cat_rule("Monthly means")
   print(toprint, row.names = FALSE, ...)
   invisible(x)
 }

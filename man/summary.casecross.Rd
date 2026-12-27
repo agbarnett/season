@@ -2,18 +2,36 @@
 % Please edit documentation in R/summary.casecross.R
 \name{summary.casecross}
 \alias{summary.casecross}
+\alias{print.summary.casecross}
 \title{Summary of the Results of a Case-crossover Model}
 \usage{
 \method{summary}{casecross}(object, ...)
+
+\method{print}{summary.casecross}(x, ...)
 }
 \arguments{
 \item{object}{a \code{\link[=casecross]{casecross()}} object produced by \code{\link[=casecross]{casecross()}}.}
 
 \item{\dots}{further arguments passed to or from other methods.}
+
+\item{x}{a \code{summary.casecross} object produced by \code{\link[=summary.casecross]{summary.casecross()}}.}
 }
 \value{
-The number of control days, the average number of control days per
-case days, and the parameter estimates.
+\code{summary.casecross()} returns a list with the following elements:
+\itemize{
+\item \code{stratalength}: length of the strata in days.
+\item \code{stratamonth}: strata are calendar months (TRUE/FALSE).
+\item \code{matchdow}: matched on day of the week (TRUE/FALSE).
+\item \code{matchconf}: name of the matched confounder, or \code{NULL}.
+\item \code{confrange}: range of the confounder within which case and control days
+are matched.
+\item \code{n_cases}: total number of cases.
+\item \code{n_case_days}: number of case days with available control days.
+\item \code{n_control_days}: average number of control days per case day.
+\item \code{ctable}: table of regression coefficients.
+}
+
+\code{print.summary.casecross()} returns \code{x} invisibly.
 }
 \description{
 The default summary method for an object produced by \code{\link[=casecross]{casecross()}}. Shows the

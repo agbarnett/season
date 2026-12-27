@@ -3,9 +3,12 @@
     Code
       model1
     Output
+      -- Case-crossover model --------------------------------------------------------
       Call:
-      survival::coxph(formula = form_final, data = finished, weights = outcome, 
-          method = "breslow")
+      casecross(formula = cvd ~ o3mean + tmpd + Mon + Tue + Wed + Thu + 
+          Fri + Sat, data = CVDdaily_1987, stratalength = 28, matchdow = FALSE, 
+          matchconf = NULL, confrange = 0, stratamonth = FALSE, exclusion = 2, 
+          usefinalwindow = TRUE, date_col = "date")
       
                   coef exp(coef)  se(coef)      z      p
       o3mean -0.002883  0.997122  0.001129 -2.553 0.0107
@@ -55,9 +58,12 @@
     Code
       model3
     Output
+      -- Case-crossover model --------------------------------------------------------
       Call:
-      survival::coxph(formula = form_final, data = finished, weights = outcome, 
-          method = "breslow")
+      casecross(formula = cvd ~ o3mean + Mon + Tue + Wed + Thu + Fri + 
+          Sat, data = CVDdaily_1987, matchconf = "tmpd", confrange = 1, 
+          stratalength = 28, matchdow = FALSE, stratamonth = FALSE, 
+          exclusion = 2, usefinalwindow = TRUE, date_col = "date")
       
                   coef exp(coef)  se(coef)      z        p
       o3mean -0.003239  0.996767  0.001318 -2.456  0.01403
@@ -105,9 +111,12 @@
     Code
       model4
     Output
+      -- Case-crossover model --------------------------------------------------------
       Call:
-      survival::coxph(formula = form_final, data = finished, weights = outcome, 
-          method = "breslow")
+      casecross(formula = cvd ~ o3mean + Mon + Tue + Wed + Thu + Fri + 
+          Sat, data = CVDdaily_1987, stratamonth = TRUE, stratalength = 28, 
+          matchdow = FALSE, matchconf = NULL, confrange = 0, exclusion = 2, 
+          usefinalwindow = TRUE, date_col = "date")
       
                   coef exp(coef)  se(coef)      z      p
       o3mean -0.002091  0.997911  0.001094 -1.911 0.0560

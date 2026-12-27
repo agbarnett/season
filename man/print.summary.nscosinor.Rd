@@ -4,10 +4,12 @@
 \alias{print.summary.nsCosinor}
 \title{Print a summary of an \code{\link[=nscosinor]{nscosinor()}} object}
 \usage{
-\method{print}{summary.nsCosinor}(x, ...)
+\method{print}{summary.nsCosinor}(x, digits = 4, ...)
 }
 \arguments{
 \item{x}{a \code{summary.nsCosinor} object produced by \code{\link[=summary.nsCosinor]{summary.nsCosinor()}}.}
+
+\item{digits}{number of significant digits.}
 
 \item{\dots}{further arguments passed to or from other methods.}
 }

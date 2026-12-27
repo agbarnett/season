@@ -364,6 +364,7 @@ kalfil_iter <- function(
   chain_lower[1, ] <- w
   chain_var_theta[1] <- var_theta
   chain_mean <- rep(10, kk) # starting value for C_j
+  cli::cli_progress_bar("Sampling", total = niters)
   for (iter in 1:niters) {
     result <- kalfil(
       resp,
@@ -391,7 +392,7 @@ kalfil_iter <- function(
     chain_mean <- result$cmean
     ## Output iteration progress
     if (iter %% div == 0) {
-      cat("Iteration number", iter, "of", niters, "\r", sep = " ")
+      cli::cli_progress_update(set = iter)
     }
   }
   list(
@@ -424,9 +425,13 @@ draws_trend <- function(
 
 # Reconstruct user's call to calling function, filling arguments left at their
 # default. `call` and `fn` must be supplied by the
-# caller because match.call() / sys.function() are frame-sensitive.
-match_call_with_defaults <- function(call, fn) {
+# caller because match.call() / sys.function() are frame-sensitive. `values`
+# holds the arguments that the print, summary and plot methods read from the
+# call. They are stored by value, as the methods cannot evaluate the variables
+# that the user passed.
+match_call_with_defaults <- function(call, fn, values = list()) {
   ans <- as.list(call)
+  ans[names(values)] <- values
   frmls <- formals(fn)
   add <- which(!(names(frmls) %in% names(ans)))
   as.call(c(ans, frmls[add]))
