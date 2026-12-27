@@ -29,7 +29,7 @@ of the observations.}
 the noise (\code{std.error}), and the standard error, phase in radians and
 amplitude of each seasonal cycle. The columns are \code{term}, \code{mean}, \code{lower}
 and \code{upper}. The mean and interval of the phase are calculated with
-\code{\link[=ciPhase]{ciPhase()}}, as the phase is circular.
+\code{\link[=ci_phase]{ci_phase()}}, as the phase is circular.
 
 \code{glance()} returns a tibble with one row and the columns:
 \itemize{

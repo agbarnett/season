@@ -91,26 +91,26 @@
 # adjacency matrix errors as expected
 
     Code
-      createAdj(matrix = as.data.frame(V))
+      create_adj(matrix = as.data.frame(V))
     Condition
-      Error in `createAdj()`:
+      Error in `create_adj()`:
       ! `matrix` must be a <matrix>.
       i We see class <data.frame>.
 
 ---
 
     Code
-      createAdj(matrix = rbind(V, c(rep(0, 5))))
+      create_adj(matrix = rbind(V, c(rep(0, 5))))
     Condition
-      Error in `createAdj()`:
+      Error in `create_adj()`:
       ! `matrix` must be a square matrix.
       i We see dimensions 6 x 5.
 
 ---
 
     Code
-      createAdj(matrix = V)
+      create_adj(matrix = V)
     Condition
-      Error in `createAdj()`:
+      Error in `create_adj()`:
       ! `matrix` must be a symmetric matrix.
 

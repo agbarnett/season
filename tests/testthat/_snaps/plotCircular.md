@@ -1,8 +1,8 @@
-# plotCircular() rejects other types of data
+# plot_circular() rejects other types of data
 
     Code
-      plotCircular(players, type = "daily", time = "month", areas = "players")
+      plot_circular(players, type = "daily", time = "month", areas = "players")
     Condition
-      Error in `plotCircular()`:
+      Error in `plot_circular()`:
       ! `type` must be one of "monthly" or "weekly", not "daily".
 

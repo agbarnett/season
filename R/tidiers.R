@@ -186,7 +186,7 @@ augment.monthglm <- function(x, ...) {
 #'   the noise (`std.error`), and the standard error, phase in radians and
 #'   amplitude of each seasonal cycle. The columns are `term`, `mean`, `lower`
 #'   and `upper`. The mean and interval of the phase are calculated with
-#'   [ciPhase()], as the phase is circular.
+#'   [ci_phase()], as the phase is circular.
 #'
 #'   `glance()` returns a tibble with one row and the columns:
 #'   * `nobs`: number of observations.
@@ -228,7 +228,7 @@ tidy.nsCosinor <- function(x, conf.level = 0.95, ...) {
   estimates <- lapply(terms, function(term) {
     samples <- as.vector(x$chains[, term])
     if (startsWith(term, "phase")) {
-      return(ciPhase(samples, alpha = alpha))
+      return(ci_phase(samples, alpha = alpha))
     }
     tibble::tibble(
       mean = mean(samples),

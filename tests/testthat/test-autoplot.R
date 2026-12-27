@@ -256,6 +256,36 @@ test_that("plotMonth emits a deprecation warning", {
   )
 })
 
+test_that("the camelCase names are deprecated and give the same result", {
+  adjacency <- toeplitz(c(NA, 1, NA, NA, NA))
+  lifecycle::expect_deprecated(adj <- createAdj(adjacency, suffix = "a"))
+  expect_identical(adj, create_adj(adjacency))
+
+  theta <- c(0.1, 0.2, 6.2)
+  lifecycle::expect_deprecated(phase <- ciPhase(theta, alpha = 0.1))
+  expect_identical(phase, ci_phase(theta, alpha = 0.1))
+
+  players <- data.frame(AFL[c("month", "players", "expected")])
+  lifecycle::expect_deprecated(
+    old <- plotCircular(
+      data = players,
+      time = "month",
+      areas = "players",
+      main = "Players",
+      legend = "none"
+    )
+  )
+  new <- plot_circular(
+    data = players,
+    time = "month",
+    areas = "players",
+    main = "Players",
+    legend = "none"
+  )
+  expect_identical(ggplot2::layer_data(old), ggplot2::layer_data(new))
+  expect_identical(old$labels$title, "Players")
+})
+
 # Internal callers MUST NOT trigger their own deprecation warnings ----
 
 test_that("internal peri()/third() calls do not emit deprecation warnings", {
@@ -263,7 +293,7 @@ test_that("internal peri()/third() calls do not emit deprecation warnings", {
   # a deprecation warning. It shouldn't — internal callers were updated.
   set.seed(1)
   expect_no_warning(
-    nscosinor(
+    fit <- nscosinor(
       data = head(CVD, 48),
       response = "adj",
       cycles = 12,
@@ -273,6 +303,8 @@ test_that("internal peri()/third() calls do not emit deprecation warnings", {
       div = 1000
     )
   )
+  # Same for summary(), which calculates the interval of the phase.
+  expect_no_warning(summary(fit))
   # Same for nonlintest() — its third() call should not warn.
   expect_no_warning(
     nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 50)
