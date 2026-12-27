@@ -12,7 +12,7 @@ peri(data, adjmean = TRUE, plot = lifecycle::deprecated())
 
 - data:
 
-  a data frame.
+  a vector of equally spaced numeric observations (time series).
 
 - adjmean:
 

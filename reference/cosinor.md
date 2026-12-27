@@ -35,7 +35,8 @@ cosinor(
 
 - data:
 
-  data set as a data frame.
+  a data frame that contains the variables in `formula` and the `date`
+  variable.
 
 - family:
 

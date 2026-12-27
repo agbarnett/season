@@ -16,6 +16,10 @@ print(x, digits = 4, ...)
   a `summary.nsCosinor` object produced by
   [`summary.nsCosinor()`](summary.nsCosinor.md).
 
+- ...:
+
+  further arguments passed to or from other methods.
+
 - digits:
 
   number of significant digits.

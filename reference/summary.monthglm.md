@@ -14,7 +14,7 @@ summary(object, ...)
 
 - object:
 
-  a `monthglm` object produced by [`nscosinor()`](nscosinor.md).
+  a `monthglm` object produced by [`monthglm()`](monthglm.md).
 
 - ...:
 

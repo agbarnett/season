@@ -18,8 +18,7 @@ print(x, ...)
 
 - ...:
 
-  additional arguments to
-  [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
+  further arguments passed to or from other methods.
 
 ## Value
 
