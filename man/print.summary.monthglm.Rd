@@ -9,7 +9,7 @@
 \arguments{
 \item{x}{a \code{summary.monthglm} object produced by \code{\link[=summary.monthglm]{summary.monthglm()}}.}
 
-\item{\dots}{further arguments passed to or from other methods.}
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 summary of monthglm results. This includes, number of observations,

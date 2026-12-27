@@ -12,7 +12,7 @@
 \item{plot}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} display plot (TRUE) or
 return plot (FALSE).}
 
-\item{\dots}{additional arguments to \code{\link[=plot]{plot()}}}
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 ggplot tile plot of the region of the third-order moment outside

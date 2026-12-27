@@ -120,7 +120,7 @@ plot.monthglm <- function(
 #' @param object a `monthglm` object produced by [monthglm()].
 #' @param alpha statistical significance level for the confidence
 #'   intervals (default 0.05).
-#' @param ... unused, for S3 generic compatibility.
+#' @inheritParams autoplot.peri
 #' @returns a ggplot object.
 #' @author Nicholas Tierney
 #' @seealso [monthglm()]

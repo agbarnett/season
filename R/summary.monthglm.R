@@ -8,8 +8,8 @@
 #' was used then the estimates are shown as odds ratios.
 #'
 #' @aliases summary.monthglm
-#' @param object a `monthglm` object produced by [nscosinor()].
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
+#' @inheritParams autoplot.monthglm
 #' @returns a list with the following elements:
 #'   * n: sample size.
 #'   * month.ests: parameter estimates for the intercept and months.

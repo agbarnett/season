@@ -18,7 +18,8 @@
 #' @param date a date variable if type="daily", or an integer between 1
 #' and 53 if type="weekly", or an integer between 1 and 12 if
 #' type="monthly", or a [POSIXct] date if type="hourly".
-#' @param data data set as a data frame.
+#' @param data a data frame that contains the variables in `formula` and the
+#'   `date` variable.
 #' @param family a description of the error distribution and link function to be
 #'   used in the model. Available link functions: [stats::gaussian()] (default),
 #'   [identity()], [log()], `logit()`, `cloglog()`. Note, it must have the

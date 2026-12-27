@@ -1,7 +1,7 @@
 #' Printing a summary of a month.glm
 #'
 #' @param x a `summary.monthglm` object produced by [summary.monthglm()].
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
 #' @returns summary of monthglm results. This includes, number of observations,
 #'  and a table of the mean, lower, upper, z value, and p value for each of the
 #'  months.
