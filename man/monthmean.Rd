@@ -39,7 +39,6 @@ This function assumes that the data set (\code{data}) contains variables for
 the year and month called year and month, respectively.
 }
 \examples{
-\donttest{
 # cardiovascular disease data
 mmean <- monthmean(
   data=CVD,
@@ -56,7 +55,6 @@ mmean <- monthmean(
   offsetpop = expression(pop/100000),
   adjmonth = 'thirty'
   )
-}
 
 }
 \references{

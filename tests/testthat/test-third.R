@@ -18,6 +18,21 @@ test_that("Moment estimation matrix is correct", {
   expect_identical(d$third[6:10, 6:10], c)
 })
 
+test_that("third() sums the products over the observed series only", {
+  x <- c(3, -1, 4, 1, -5, 9, 2, -6, 5, 3, -5, 8)
+  n <- length(x)
+  n_lag <- 4
+  res <- third(x, n.lag = n_lag, centre = FALSE, outmax = FALSE)$third
+  for (j in 0:n_lag) {
+    for (k in j:n_lag) {
+      t <- seq_len(n - k)
+      expected <- sum(x[t] * x[t + j] * x[t + k]) / n
+      expect_equal(res[n_lag + 1 + j, n_lag + 1 + k], expected)
+      expect_equal(res[n_lag + 1 - k, n_lag + 1 + j - k], expected)
+    }
+  }
+})
+
 test_that("structure is correct", {
   # suppress warning added to check calculuation - we specifically
   # capture the moment estimation warning above

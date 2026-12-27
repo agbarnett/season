@@ -48,10 +48,8 @@ is useful for testing for non-linearity in a time series, and is used by
 \code{\link[=nonlintest]{nonlintest()}}.
 }
 \examples{
-\donttest{
 t <- third(CVD$cvd, n.lag = 12)
 autoplot(t)
-}
 
 }
 \seealso{

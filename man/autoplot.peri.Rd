@@ -19,11 +19,9 @@ Produce a ggplot of the periodogram in both radians and cycles. The
 returned ggplot can be extended with \code{+} (e.g. \code{+ ggplot2::theme_minimal()}).
 }
 \examples{
-\donttest{
 p <- peri(CVD$cvd)
 autoplot(p)
 autoplot(p) + ggplot2::theme_minimal()
-}
 }
 \seealso{
 \code{\link[=peri]{peri()}}

@@ -43,13 +43,11 @@ to be correlated.
 \code{create_adj()}.
 }
 \examples{
-\donttest{
 # Nearest neighbour matrix for 5 time points
 x <- c(NA,1,NA,NA,NA)
 V <- toeplitz(x)
 V
 create_adj(V)
-}
 
 }
 \author{

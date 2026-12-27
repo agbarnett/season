@@ -85,7 +85,6 @@
 #' Barnett, A.G., Dobson, A.J. (2010) *Analysing Seasonal Health Data*.
 #' Springer. \doi{doi:10.1007/978-3-642-10748-1}
 #' @examples
-#' \donttest{
 #' # cardiovascular disease data
 #' # subset for example
 #' CVDdaily <- subset(CVDdaily, date <= as.Date('1987-12-31'))
@@ -106,7 +105,6 @@
 #'   confrange = 1
 #' )
 #' summary(model3)
-#' }
 #'
 #' @export
 casecross <- function(
@@ -135,7 +133,17 @@ casecross <- function(
   check_formula_has_iv(formula)
 
   ## original call with defaults (see amer package)
-  call <- match_call_with_defaults(match.call(), sys.function())
+  call <- match_call_with_defaults(
+    match.call(),
+    sys.function(),
+    values = list(
+      stratalength = stratalength,
+      matchdow = matchdow,
+      matchconf = matchconf,
+      confrange = confrange,
+      stratamonth = stratamonth
+    )
+  )
 
   form <- append_terms_to_formula(formula, paste0(date_col, " + dow"))
 

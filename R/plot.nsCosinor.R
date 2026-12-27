@@ -6,32 +6,28 @@
 #'
 #' The code produces the season(s) and trend estimates.
 #'
-#' @param x a `nsCosinor` object produced by [nscosinor()].
-#' @param \dots further arguments passed to or from other methods.
+#' @inheritParams print.nsCosinor
 #' @returns a plot of class `ggplot`.
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [autoplot.nsCosinor()], [nscosinor()]
 #' @export
 #' @examples
-#' \donttest{
 #' # model to fit an annual pattern to the monthly cardiovascular disease data
 #' f <- 12
 #' tau <- c(10,50)
-#' \dontrun{
-#'   res12 <- nscosinor(
-#'     data = CVD,
-#'     response = 'adj',
-#'     cycles = f,
-#'     niters = 200,
-#'     burnin = 100,
-#'     tau = tau
-#'     )
+#' # few iterations to keep the example fast, use several thousand in an analysis
+#' res12 <- nscosinor(
+#'   data = CVD,
+#'   response = 'adj',
+#'   cycles = f,
+#'   niters = 60,
+#'   burnin = 20,
+#'   tau = tau
+#' )
 #' # Recommended:
 #' autoplot(res12)
 #' # Still works, but deprecated:
 #' plot(res12)
-#' }
-#' }
 plot.nsCosinor <- function(x, ...) {
   lifecycle::deprecate_warn(
     when = "0.3.17",
@@ -51,21 +47,18 @@ plot.nsCosinor <- function(x, ...) {
 #' confidence interval.
 #'
 #' @param object an `nsCosinor` object produced by [nscosinor()].
-#' @param ... unused, for S3 generic compatibility.
+#' @inheritParams autoplot.peri
 #' @returns a ggplot object faceted by trend / season(s).
 #' @author Nicholas Tierney
 #' @seealso [nscosinor()]
 #' @examples
-#' \donttest{
-#' \dontrun{
+#' # few iterations to keep the example fast, use several thousand in an analysis
 #' res <- nscosinor(
 #'   data = CVD, response = "adj", cycles = 12,
-#'   niters = 200, burnin = 100, tau = c(10, 50)
+#'   niters = 60, burnin = 20, tau = c(10, 50)
 #' )
 #' autoplot(res)
 #' autoplot(res) + ggplot2::theme_minimal()
-#' }
-#' }
 #' @export
 autoplot.nsCosinor <- function(object, ...) {
   check_if_nscosinor(object)

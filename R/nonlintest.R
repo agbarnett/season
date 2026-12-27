@@ -15,7 +15,7 @@
 #' might be caused by a bi-linear series \eqn{X_t=\alpha
 #' X_{t-1}\varepsilon_{t-1} +\varepsilon_t}.
 #'
-#' @param data a vector of equally spaced numeric observations (time series).
+#' @inheritParams third
 #' @param n.lag the number of lags tested using the third-order moment, maximum
 #' = length of time series.
 #' @param n.boot the number of bootstrap replications (suggested minimum of
@@ -43,11 +43,7 @@
 #' of Nonlinearity, *IEEE Transactions on Signal Processing*, vol 53,
 #' pages 26--33 \doi{doi: 10.1109/TSP.2004.838942}.
 #' @examples
-#' \donttest{
-#' \dontrun{
 #' test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
-#' }
-#' }
 #'
 #' @export
 nonlintest <- function(data, n.lag, n.boot, alpha = 0.05) {

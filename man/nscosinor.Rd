@@ -41,7 +41,8 @@ potential flexibility in the trend and season.}
 \item{lambda}{distance between observations (lambda=1/12 for monthly data,
 default).}
 
-\item{div}{divisor at which MCMC sample progress is reported (default=50).}
+\item{div}{number of iterations between updates of the progress bar
+(default=50).}
 
 \item{monthly}{TRUE for monthly data.}
 
@@ -102,24 +103,21 @@ estimates a reasonably long sample should be used (\code{niters}), and the
 possibly poor initial estimates should be discarded (\code{burnin}).
 }
 \examples{
-\donttest{
 # model to fit an annual pattern to the monthly cardiovascular disease data
 f <- c(12)
 tau <- c(10,50)
-\dontrun{
-  res12 <- nscosinor(
-    data = CVD,
-    response = 'adj',
-    cycles = f,
-    niters = 200,
-    burnin = 50,
-    tau = tau
-    )
+# few iterations to keep the example fast, use several thousand in an analysis
+res12 <- nscosinor(
+  data = CVD,
+  response = 'adj',
+  cycles = f,
+  niters = 60,
+  burnin = 20,
+  tau = tau
+)
 summary(res12)
 # autoplot replaces plot method - plot(res12)
 autoplot(res12)
-}
-}
 
 }
 \references{
