@@ -68,7 +68,11 @@ monthglm <- function(
   check_if_logical(offsetmonth)
 
   ## original call with defaults (see amer package)
-  call <- match_call_with_defaults(match.call(), sys.function())
+  call <- match_call_with_defaults(
+    match.call(),
+    sys.function(),
+    values = list(refmonth = refmonth)
+  )
 
   monthvar <- data[[monthvar]]
   ## If month is a character, create the numbers

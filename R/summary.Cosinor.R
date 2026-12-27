@@ -113,7 +113,7 @@ summary.Cosinor <- function(object, digits = 2, ...) {
   )
   # statistical signficance
   toreport <- rbind(cosw_terms, sinw_terms)
-  adjusted <- eval(object$call$alpha) / 2
+  adjusted <- object$call$alpha / 2
   names(toreport) <- c("estimate", "std_error", "t_value", "p_value", "terms")
   significant <- any(toreport$p_value < adjusted)
   # returns
@@ -158,8 +158,8 @@ summary.Cosinor <- function(object, digits = 2, ...) {
 #' @export
 print.Cosinor <- function(x, ...) {
   check_if_cosinor(x)
-  ## Use GLM function ###
-  print(x$glm, ...)
+  cli::cat_rule("Cosinor")
+  print_model(x$glm, x$call, ...)
   invisible(x)
 }
 
@@ -187,34 +187,25 @@ print.summary.Cosinor <- function(x, ...) {
     x$lphase <- round(x$lphase, x$digits)
   }
 
-  cat('Cosinor test:\n')
-  cat('Number of observations =', x$n, '\n')
-  cat('Amplitude =', round(x$amp, x$digits), x$amp.scale, '\n')
-  cat('Phase:', x$phase, '\n')
-  cat('Low point:', x$lphase, '\n')
-  if (x$type == 'hourly') {
-    cat(
-      'Significant circadian pattern based on adjusted significance level of',
-      eval(x$alpha) / 2,
-      ' = ',
-      x$significant,
-      '\n',
-      ...
-    )
-  }
-  if (x$type != 'hourly') {
-    cat(
-      'Significant seasonality based on adjusted significance level of',
-      eval(x$alpha) / 2,
-      ' = ',
-      x$significant,
-      '\n',
-      ...
-    )
-  }
+  pattern <- if (x$type == "hourly") "circadian pattern" else "seasonality"
+  cli::cat_rule("Cosinor test")
+  cat_field("Number of observations", x$n)
+  cat_field("Amplitude", trimws(paste(round(x$amp, x$digits), x$amp.scale)))
+  cat_field("Phase", x$phase)
+  cat_field("Low point", x$lphase)
+  cat_field(
+    paste(
+      "Significant",
+      pattern,
+      "based on adjusted significance level of",
+      x$alpha / 2
+    ),
+    x$significant
+  )
 
   # Added March 2020
-  cat('\nRegression coefficients:\n')
-  print(data.frame(x$ctable))
+  cli::cat_line()
+  cli::cat_rule("Regression coefficients")
+  stats::printCoefmat(x$ctable, ...)
   invisible(x)
 }

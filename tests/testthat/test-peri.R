@@ -108,14 +108,14 @@ test_that("peri's amplitude output is numerically stable for a known input", {
 })
 
 test_that("peri accepts odd-length input", {
-  # The function pads odd-length data with the mean before the FFT,
-  # but `n_fft` is still derived from the original (odd) n. For odd
-  # n the output length is floor(n / 2) + 1 because R's `:` operator
-  # truncates the non-integer `n_fft = n/2 + 1`. Untested before;
-  # adding it so a future rewrite can't silently break the odd path.
+  # The function pads odd-length data with the mean before the FFT, so the
+  # frequencies are those of a series with one more observation.
   set.seed(2026 - 04 - 30)
   x <- stats::rnorm(63)
-  expect_no_error(peri(x))
-  out <- peri(x)
-  expect_length(out$peri, floor(length(x) / 2) + 1)
+  expect_equal(peri(x), peri(c(x, mean(x))))
+
+  # twelve-month cycle, 14 years without the last month
+  months <- 0:166
+  out <- peri(cos(2 * pi * months / 12))
+  expect_equal(out$freq_cycles[which.max(out$peri)], 12)
 })

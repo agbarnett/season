@@ -77,21 +77,24 @@ casecross_cvd <- casecross(
   data = CVDdaily
 )
 summary(casecross_cvd)
-#> Time-stratified case-crossover with a stratum length of 28 days
-#> Total number of cases 17502 
-#> Number of case days with available control days 364 
-#> Average number of control days per case day 23.2 
+#> ── Time-stratified case-crossover ──────────────────────────────────────────────
+#> Stratum length: 28 days
+#> Total number of cases: 17502
+#> Number of case days with available control days: 364
+#> Average number of control days per case day: 23.2
 #> 
-#> Parameter Estimates:
-#>                coef exp(coef)    se(coef)           z   Pr(>|z|)
-#> o3mean -0.002882613 0.9971215 0.001128975 -2.55330077 0.01067073
-#> tmpd    0.001461400 1.0014625 0.001981047  0.73769030 0.46070267
-#> Mon     0.042733425 1.0436596 0.028942815  1.47647783 0.13981566
-#> Tue     0.057910712 1.0596204 0.028772745  2.01269332 0.04414690
-#> Wed    -0.010008025 0.9900419 0.029171937 -0.34307029 0.73154558
-#> Thu    -0.016790296 0.9833499 0.029455877 -0.57001513 0.56866744
-#> Fri     0.027247952 1.0276226 0.029173235  0.93400517 0.35030123
-#> Sat     0.001855841 1.0018576 0.028900116  0.06421568 0.94879849
+#> ── Parameter estimates ─────────────────────────────────────────────────────────
+#>              coef  exp(coef)   se(coef)       z Pr(>|z|)  
+#> o3mean -0.0028826  0.9971215  0.0011290 -2.5533  0.01067 *
+#> tmpd    0.0014614  1.0014625  0.0019810  0.7377  0.46070  
+#> Mon     0.0427334  1.0436596  0.0289428  1.4765  0.13982  
+#> Tue     0.0579107  1.0596204  0.0287727  2.0127  0.04415 *
+#> Wed    -0.0100080  0.9900419  0.0291719 -0.3431  0.73155  
+#> Thu    -0.0167903  0.9833499  0.0294559 -0.5700  0.56867  
+#> Fri     0.0272480  1.0276226  0.0291732  0.9340  0.35030  
+#> Sat     0.0018558  1.0018576  0.0289001  0.0642  0.94880  
+#> ---
+#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 # broom tidiers
 # tidy - one row per term, similar to `summary()`
@@ -116,20 +119,20 @@ res12 <- nscosinor(
   burnin = 50,
   tau = tau
 )
-#> Iteration number 50 of 200 Iteration number 100 of 200 Iteration number 150 of 200 Iteration number 200 of 200 
 summary(res12)
-#> Statistics for non-stationary cosinor based on MCMC chains
-#> Number of MCMC samples = 151
+#> ── Non-stationary cosinor ──────────────────────────────────────────────────────
+#> Number of MCMC samples: 150
+#> Mean and 95% confidence interval from the MCMC chains
 #> 
-#> Standard deviations
-#> Residual, mean=111.54, 95% CI [97.5208, 125.563]
-#> Cycle=12
-#> Season, mean=0.21562, 95% CI [0.108052, 0.353149]
+#> ── Standard deviations ─────────────────────────────────────────────────────────
+#>                       mean  lower  upper
+#> Residual               113    102  125.2
+#> Season (cycle = 12) 0.1725 0.1009 0.2714
 #> 
-#> Phase and amplitude
-#> Cycle=12
-#> Amplitude, mean=209.342, 95% CI [180.885, 235.617]
-#> Phase (radians), mean=0.690472, 95% CI [0.549247, 0.800608]
+#> ── Amplitude and phase ─────────────────────────────────────────────────────────
+#>                                 mean   lower  upper
+#> Amplitude (cycle = 12)         208.4   183.7    229
+#> Phase in radians (cycle = 12) 0.1627 0.03537 0.2999
 
 # broom tidiers
 #tidy(res12)
@@ -142,17 +145,15 @@ summary(res12)
 ``` r
 test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 test_res
-#> Largest and smallest co-ordinates of the third-order moment outside the test limits
+#> ── Third-order moment outside the test limits ──────────────────────────────────
 #> Largest difference is zero
-#> Largest negative difference at lags:
-#> 2 2 
-#> Size of largest negative difference:
-#> -388483.2 
+#> Largest negative difference: -361051.9
+#>   at lags: (2, 2)
 #> 
-#> Bootstrap test of non-linearity using the third-order moment
-#> Statistics for areas outside test limits:
-#> observed     obs/SD     median-null    95%-null    p-value
-#> 708114.2 1.556849 0 1061735 0.106
+#> ── Bootstrap test of non-linearity ─────────────────────────────────────────────
+#> Total area outside the test limits:
+#>  observed   obs/SD median-null 95%-null p-value
+#>  719352.2 1.526379           0  1151248   0.101
 #autoplot(test_res)
 ```
 

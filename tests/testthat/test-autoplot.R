@@ -278,3 +278,18 @@ test_that("internal peri()/third() calls do not emit deprecation warnings", {
     nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 50)
   )
 })
+
+test_that("autoplot.Cosinor() uses date and time scales", {
+  daily <- autoplot(cosinor(cvd ~ 1, date = "date", data = CVDdaily))
+  hourly <- autoplot(cosinor(
+    bedroom ~ 1,
+    date = "datetime",
+    type = "hourly",
+    data = indoor
+  ))
+  expect_s3_class(ggplot2::get_panel_scales(daily)$x, "ScaleContinuousDate")
+  expect_s3_class(
+    ggplot2::get_panel_scales(hourly)$x,
+    "ScaleContinuousDatetime"
+  )
+})

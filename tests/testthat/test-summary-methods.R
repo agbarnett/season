@@ -166,3 +166,72 @@ test_that("summary.Cosinor() gives the peak and trough for cycles > 1", {
   expect_equal(s$phase, 3)
   expect_equal(s$lphase, 6)
 })
+
+test_that("summary.casecross() prints nothing and returns its values", {
+  m <- casecross(
+    cvd ~ o3mean,
+    data = subset(CVDdaily, date <= as.Date("1987-12-31")),
+    matchdow = TRUE,
+    stratamonth = TRUE
+  )
+  expect_silent(s <- summary(m))
+  expect_s3_class(s, "summary.casecross")
+  expect_identical(s$n_cases, m$n_cases)
+  expect_identical(s$ctable, coef(summary(m$cox_model)))
+  expect_output(print(s), "Stratum length: calendar months")
+  expect_output(print(s), "Matched on day of the week")
+})
+
+test_that("summary methods work when arguments are variables", {
+  # The methods read these settings from the stored call.
+  form <- cvd ~ 1
+  sig_level <- 0.01
+  as_text <- FALSE
+  s <- summary(cosinor(
+    form,
+    date = "month",
+    data = CVD,
+    type = "monthly",
+    alpha = sig_level,
+    text = as_text
+  ))
+  expect_identical(s$alpha, 0.01)
+  expect_type(s$phase, "double")
+  expect_output(print(s), "significance level of 0.005")
+
+  n_days <- 28
+  confounder <- "tmpd"
+  s <- summary(casecross(
+    cvd ~ o3mean,
+    data = subset(CVDdaily, date <= as.Date("1987-12-31")),
+    stratalength = n_days,
+    matchconf = confounder,
+    confrange = 1
+  ))
+  expect_output(print(s), "Stratum length: 28 days")
+  expect_output(print(s), "Matched on tmpd plus/minus 1")
+
+  n_iter <- 60
+  n_burnin <- 20
+  m <- nscosinor(
+    data = head(CVD, 60),
+    response = "adj",
+    cycles = 12,
+    tau = c(10, 50),
+    niters = n_iter,
+    burnin = n_burnin
+  )
+  expect_identical(nrow(m$chains), 40L)
+  expect_output(print(m), "Number of MCMC samples: 40")
+  expect_output(print(summary(m)), "Number of MCMC samples: 40")
+})
+
+test_that("summary.monthglm() finds the family in the fitted model", {
+  expected <- summary(monthglm(cvd ~ 1, data = CVD, family = poisson()))
+  poisson_family <- poisson()
+  for (family in list(poisson_family, "poisson", stats::poisson)) {
+    s <- summary(monthglm(cvd ~ 1, data = CVD, family = family))
+    expect_identical(s$month.effect, "RR")
+    expect_equal(s$month.ests, expected$month.ests)
+  }
+})

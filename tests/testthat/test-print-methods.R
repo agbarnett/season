@@ -120,7 +120,6 @@ test_that("print.nonlintest reports zero differences when region is all zero", {
 })
 
 test_that("print.nsCosinor prints model overview and residual stats", {
-  skip_on_ci()
   set.seed(2026 - 04 - 29)
   m <- nscosinor(
     data = head(CVD, 60),
@@ -227,7 +226,6 @@ test_that("print.summary.monthglm uses 'Odds ratios' for binomial", {
 })
 
 test_that("print.summary.nsCosinor prints amplitude and phase blocks", {
-  skip_on_ci()
   set.seed(2026 - 04 - 29)
   m <- nscosinor(
     data = head(CVD, 60),
@@ -238,7 +236,7 @@ test_that("print.summary.nsCosinor prints amplitude and phase blocks", {
     burnin = 30,
     div = 1000
   )
-  expect_snapshot(print.summary.nsCosinor(summary(m)))
+  expect_snapshot(print(summary(m)))
 })
 
 test_that("print.summary.nsCosinor errors on non-summary.nsCosinor input", {
@@ -249,11 +247,8 @@ test_that("print.summary.nsCosinor errors on non-summary.nsCosinor input", {
 })
 
 test_that("print.summary.nsCosinor handles multiple seasonal cycles", {
-  # k >= 2 takes a different branch in print.summary.nsCosinor that
-  # iterates over each cycle. Same dispatch caveat as the single-cycle
-  # case: must be called directly because the @method registration
-  # uses lowercase 'nscosinor' rather than 'nsCosinor'.
-  skip_on_ci()
+  # With k >= 2, print.summary.nsCosinor
+  # prints one row per cycle.
   set.seed(2026 - 04 - 29)
   m <- nscosinor(
     data = head(CVD, 48),
@@ -264,5 +259,37 @@ test_that("print.summary.nsCosinor handles multiple seasonal cycles", {
     burnin = 20,
     div = 1000
   )
-  expect_snapshot(print.summary.nsCosinor(summary(m)))
+  expect_snapshot(print(summary(m)))
+})
+
+test_that("print methods write to stdout and return the object invisibly", {
+  set.seed(2026 - 12 - 26)
+  days <- subset(CVDdaily, date <= as.Date("1987-12-31"))
+  cosinor_fit <- cosinor(cvd ~ 1, date = "month", data = CVD, type = "monthly")
+  month_fit <- monthglm(cvd ~ 1, data = CVD, family = poisson())
+  cross_fit <- casecross(cvd ~ o3mean, data = days)
+  ns_fit <- nscosinor(
+    data = head(CVD, 60),
+    response = "adj",
+    cycles = 12,
+    tau = c(10, 50),
+    niters = 60,
+    burnin = 30
+  )
+  objects <- list(
+    cosinor_fit,
+    summary(cosinor_fit),
+    month_fit,
+    summary(month_fit),
+    cross_fit,
+    summary(cross_fit),
+    ns_fit,
+    summary(ns_fit),
+    nonlintest(stats::rnorm(80), n.lag = 3, n.boot = 10),
+    monthmean(CVD, "cvd")
+  )
+  for (object in objects) {
+    expect_no_message(expect_output(print(object)))
+    expect_output(expect_invisible(print(object)))
+  }
 })
