@@ -381,22 +381,22 @@ summary_ns
 #> Number of MCMC samples = 1501
 #> 
 #> Standard deviations
-#> Residual, mean=112.558, 95% CI [99.5543, 126.793]
+#> Residual, mean=113.583, 95% CI [99.946, 128.559]
 #> Cycle=12
-#> Season, mean=0.178266, 95% CI [0.046364, 0.381692]
+#> Season, mean=0.13907, 95% CI [0.0580566, 0.303736]
 #> 
 #> Phase and amplitude
 #> Cycle=12
-#> Amplitude, mean=208.204, 95% CI [183.498, 233.169]
-#> Phase (radians), mean=0.167581, 95% CI [0.0487989, 0.289538]
+#> Amplitude, mean=207.087, 95% CI [183.597, 232.538]
+#> Phase (radians), mean=0.17201, 95% CI [0.0568311, 0.293084]
 plot(ns.season)
 ```
 
 ![](season-vignette_files/figure-html/ncosinor-1.png)
 
-The estimated mean amplitude is 208, so on average there are 208 extra
+The estimated mean amplitude is 207, so on average there are 207 extra
 deaths per month in the seasonal winter peak compared with the
-year-round average. The 95% confidence interval for the peak is from 183
+year-round average. The 95% confidence interval for the peak is from 184
 to 233 monthly deaths.
 
 The plot shows the long-term non-linear trend and non-stationary
@@ -417,11 +417,11 @@ phase_months <- round(
   2
 )
 cat("Mean phase = ", phase_months[1], " months.\n", sep = "")
-#> Mean phase = 1.32 months.
+#> Mean phase = 1.33 months.
 cat("Lower 95% interval = ", phase_months[2], " months.\n", sep = "")
-#> Lower 95% interval = 1.09 months.
+#> Lower 95% interval = 1.11 months.
 cat("Upper 95% interval = ", phase_months[3], " months.\n", sep = "")
-#> Upper 95% interval = 1.55 months.
+#> Upper 95% interval = 1.56 months.
 ```
 
 The estimated peak in deaths is in January.
@@ -448,16 +448,16 @@ ntest.residuals
 #> Largest positive difference at lags:
 #> 1 1 
 #> Size of largest largest difference:
-#> 108244.7 
+#> 124454.8 
 #> Largest negative difference at lags:
 #> 1 2 
 #> Size of largest negative difference:
-#> -56687.89 
+#> -39073.51 
 #> 
 #> Bootstrap test of non-linearity using the third-order moment
 #> Statistics for areas outside test limits:
 #> observed     obs/SD     median-null    95%-null    p-value
-#> 171189.3 0.6877363 137765.8 610682.4 0.424
+#> 202703.2 0.6844352 150754.9 683743.1 0.382
 ```
 
 There is no evidence of remaining non-linearity in the residuals.
