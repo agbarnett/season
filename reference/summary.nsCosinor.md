@@ -1,7 +1,7 @@
 # Summary for a Non-stationary Cosinor
 
 The default summary method for a `nsCosinor` object produced by
-[`nscosinor()`](nscosinor.md).
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md).
 
 ## Usage
 
@@ -14,7 +14,8 @@ summary(object, ...)
 
 - object:
 
-  a `nsCosinor` object produced by [`nscosinor()`](nscosinor.md).
+  a `nsCosinor` object produced by
+  [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md).
 
 - ...:
 
@@ -43,8 +44,9 @@ a list with the following elements:
 The amplitude describes the average height of each seasonal cycle, and
 the phase describes the location of the peak. The results for the phase
 are given in radians (0 to 2\\\pi\\), they can be transformed to the
-time scale using the [`invyrfraction()`](invyrfraction.md) making sure
-to first divide by 2\\\pi\\.
+time scale using the
+[`invyrfraction()`](https://agbarnett.github.io/season/reference/invyrfraction.md)
+making sure to first divide by 2\\\pi\\.
 
 The larger the standard deviation for the seasonal cycles, the greater
 the non-stationarity. This is because a larger standard deviation means
@@ -52,7 +54,8 @@ more change over time.
 
 ## See also
 
-[`nscosinor()`](nscosinor.md) [`plot.nsCosinor()`](plot.nsCosinor.md)
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
+[`plot.nsCosinor()`](https://agbarnett.github.io/season/reference/plot.nsCosinor.md)
 
 ## Author
 

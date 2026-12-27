@@ -1,7 +1,7 @@
 # Print and summary methods for a Cosinor
 
 Print and summary methods for a `Cosinor` object produced by
-[`cosinor()`](cosinor.md).
+[`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md).
 [`summary()`](https://rdrr.io/r/base/summary.html) summarises the
 sinusoidal seasonal pattern and tests whether there is a statistically
 significant seasonal or circadian pattern (assuming a smooth sinusoidal
@@ -30,7 +30,8 @@ print(x, ...)
 
 - object:
 
-  a `Cosinor` object produced by [`cosinor()`](cosinor.md).
+  a `Cosinor` object produced by
+  [`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md).
 
 - digits:
 
@@ -78,7 +79,8 @@ print(x, ...)
 `print.Cosinor()` and `print.summary.Cosinor()` are called for their
 side effect of printing to the console and invisibly return `x`.
 
-summary of output from [`cosinor()`](cosinor.md).
+summary of output from
+[`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md).
 
 ## Methods (by generic)
 
@@ -87,13 +89,15 @@ summary of output from [`cosinor()`](cosinor.md).
 
 ## Functions
 
-- `print(Cosinor)`: Print basic results from [`cosinor()`](cosinor.md)
+- `print(Cosinor)`: Print basic results from
+  [`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md)
   using the `glm` print method.
 
 ## See also
 
-[`cosinor()`](cosinor.md) [`plot.Cosinor()`](plot.Cosinor.md)
-[`invyrfraction()`](invyrfraction.md)
+[`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md)
+[`plot.Cosinor()`](https://agbarnett.github.io/season/reference/plot.Cosinor.md)
+[`invyrfraction()`](https://agbarnett.github.io/season/reference/invyrfraction.md)
 [`glm()`](https://rdrr.io/r/stats/glm.html)
 
 ## Author

@@ -1,8 +1,8 @@
-# Plot the trend and seasonal estimates from [`nscosinor()`](nscosinor.md)
+# Plot the trend and seasonal estimates from [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
 
 Returns a ggplot of the trend and seasonal components estimated by
-[`nscosinor()`](nscosinor.md), faceted by component and with a ribbon
-for the confidence interval.
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md),
+faceted by component and with a ribbon for the confidence interval.
 
 ## Usage
 
@@ -15,7 +15,8 @@ autoplot(object, ...)
 
 - object:
 
-  an `nsCosinor` object produced by [`nscosinor()`](nscosinor.md).
+  an `nsCosinor` object produced by
+  [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md).
 
 - ...:
 
@@ -27,7 +28,7 @@ a ggplot object faceted by trend / season(s).
 
 ## See also
 
-[`nscosinor()`](nscosinor.md)
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
 
 ## Author
 

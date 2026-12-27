@@ -11,10 +11,12 @@ data (equally spaced in time) and survey data (unequally spaced in
 time).
 
 Sinusoidal (parametric) seasonal patterns are available
-([`cosinor()`](cosinor.md), [`nscosinor()`](nscosinor.md)), as well as
-models for monthly data ([`monthglm()`](monthglm.md)), and the
-case-crossover method to control for seasonality
-([`casecross()`](casecross.md)).
+([`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md),
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)),
+as well as models for monthly data
+([`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md)),
+and the case-crossover method to control for seasonality
+([`casecross()`](https://agbarnett.github.io/season/reference/casecross.md)).
 
 `season` aims to fill an important gap in the software by providing a
 range of tools for analysing seasonal data. The examples are based on

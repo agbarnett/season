@@ -14,7 +14,7 @@ print(x, ...)
 - x:
 
   a `summary.monthglm` object produced by
-  [`summary.monthglm()`](summary.monthglm.md).
+  [`summary.monthglm()`](https://agbarnett.github.io/season/reference/summary.monthglm.md).
 
 - ...:
 

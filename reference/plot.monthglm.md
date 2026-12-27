@@ -1,11 +1,11 @@
 # Plot of Monthly Estimates
 
 **\[deprecated\]** Soft-deprecated in favour of
-[`autoplot.monthglm()`](autoplot.monthglm.md), which returns a ggplot
-object. The base R
+[`autoplot.monthglm()`](https://agbarnett.github.io/season/reference/autoplot.monthglm.md),
+which returns a ggplot object. The base R
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) will still
 work, but we recommend using
-[`autoplot.monthglm()`](autoplot.monthglm.md).
+[`autoplot.monthglm()`](https://agbarnett.github.io/season/reference/autoplot.monthglm.md).
 
 ## Usage
 
@@ -18,7 +18,8 @@ plot(x, alpha = 0.05, ylim = NULL, xlab = "", ylab = "", ...)
 
 - x:
 
-  a `monthglm` object produced by [`monthglm()`](monthglm.md).
+  a `monthglm` object produced by
+  [`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md).
 
 - alpha:
 
@@ -45,8 +46,8 @@ variable of month.
 
 ## See also
 
-[`autoplot.monthglm()`](autoplot.monthglm.md),
-[`monthglm()`](monthglm.md)
+[`autoplot.monthglm()`](https://agbarnett.github.io/season/reference/autoplot.monthglm.md),
+[`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md)
 
 ## Author
 

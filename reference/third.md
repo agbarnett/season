@@ -35,8 +35,9 @@ third(
 
 - plot:
 
-  **\[deprecated\]** Use [`autoplot.third()`](autoplot.third.md) on the
-  returned object instead. See examples.
+  **\[deprecated\]** Use
+  [`autoplot.third()`](https://agbarnett.github.io/season/reference/autoplot.third.md)
+  on the returned object instead. See examples.
 
 ## Value
 
@@ -49,8 +50,9 @@ an object of class `"third"` (a list) with the following elements:
 
 - n.lag: the maximum lag.
 
-Pass the result to [autoplot()](autoplot.third.md) to draw the contour
-plot.
+Pass the result to
+[autoplot()](https://agbarnett.github.io/season/reference/autoplot.third.md)
+to draw the contour plot.
 
 ## Details
 
@@ -58,11 +60,12 @@ The third-order moment is the extension of the second-order moment
 (essentially the autocovariance). The equation for the third order
 moment at lags (j,k) is: \\n^{-1}\sum X_t X\_{t+j} X\_{t+k}\\. The
 third-order moment is useful for testing for non-linearity in a time
-series, and is used by [`nonlintest()`](nonlintest.md).
+series, and is used by
+[`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md).
 
 ## See also
 
-[`autoplot.third()`](autoplot.third.md)
+[`autoplot.third()`](https://agbarnett.github.io/season/reference/autoplot.third.md)
 
 ## Author
 

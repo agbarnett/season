@@ -141,8 +141,8 @@ coronary heart disease *Statistics in Medicine*. 23(22) 3505–23.
 
 ## See also
 
-[`plot.nsCosinor()`](plot.nsCosinor.md)
-[`summary.nsCosinor()`](summary.nsCosinor.md)
+[`plot.nsCosinor()`](https://agbarnett.github.io/season/reference/plot.nsCosinor.md)
+[`summary.nsCosinor()`](https://agbarnett.github.io/season/reference/summary.nsCosinor.md)
 
 ## Author
 

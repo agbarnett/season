@@ -30,7 +30,8 @@ a ggplot object.
 
 ## See also
 
-[`plotCircle()`](plotCircle.md) (deprecated base R version)
+[`plotCircle()`](https://agbarnett.github.io/season/reference/plotCircle.md)
+(deprecated base R version)
 
 ## Author
 

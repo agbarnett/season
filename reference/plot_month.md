@@ -30,7 +30,8 @@ a ggplot object.
 
 ## See also
 
-[`plotMonth()`](plotMonth.md) (deprecated wrapper)
+[`plotMonth()`](https://agbarnett.github.io/season/reference/plotMonth.md)
+(deprecated wrapper)
 
 ## Examples
 

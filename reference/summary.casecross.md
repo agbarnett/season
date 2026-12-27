@@ -1,9 +1,9 @@
 # Summary of the Results of a Case-crossover Model
 
 The default summary method for an object produced by
-[`casecross()`](casecross.md). Shows the number of control days, the
-average number of control days per case days, and the parameter
-estimates.
+[`casecross()`](https://agbarnett.github.io/season/reference/casecross.md).
+Shows the number of control days, the average number of control days per
+case days, and the parameter estimates.
 
 ## Usage
 
@@ -19,8 +19,10 @@ print(x, ...)
 
 - object:
 
-  a [`casecross()`](casecross.md) object produced by
-  [`casecross()`](casecross.md).
+  a
+  [`casecross()`](https://agbarnett.github.io/season/reference/casecross.md)
+  object produced by
+  [`casecross()`](https://agbarnett.github.io/season/reference/casecross.md).
 
 - ...:
 
@@ -57,7 +59,7 @@ print(x, ...)
 
 ## See also
 
-[`casecross()`](casecross.md)
+[`casecross()`](https://agbarnett.github.io/season/reference/casecross.md)
 
 ## Author
 

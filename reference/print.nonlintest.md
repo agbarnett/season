@@ -1,7 +1,7 @@
 # Print the Results of the Non-linear Test
 
 The default print method for a `nonlintest` object produced by
-[`nonlintest()`](nonlintest.md).
+[`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md).
 
 ## Usage
 
@@ -14,7 +14,8 @@ print(x, ...)
 
 - x:
 
-  a `nonlintest` object produced by [`nonlintest()`](nonlintest.md).
+  a `nonlintest` object produced by
+  [`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md).
 
 - ...:
 
@@ -26,8 +27,8 @@ summary of Results of the Non-linear Test.
 
 ## See also
 
-[`nonlintest()`](nonlintest.md)
-[`plot.nonlintest()`](plot.nonlintest.md)
+[`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md)
+[`plot.nonlintest()`](https://agbarnett.github.io/season/reference/plot.nonlintest.md)
 
 ## Author
 

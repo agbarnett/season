@@ -1,6 +1,8 @@
-# Print a summary of an [`nscosinor()`](nscosinor.md) object
+# Print a summary of an [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md) object
 
-Print a summary of an [`nscosinor()`](nscosinor.md) object
+Print a summary of an
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
+object
 
 ## Usage
 
@@ -14,7 +16,7 @@ print(x, digits = 4, ...)
 - x:
 
   a `summary.nsCosinor` object produced by
-  [`summary.nsCosinor()`](summary.nsCosinor.md).
+  [`summary.nsCosinor()`](https://agbarnett.github.io/season/reference/summary.nsCosinor.md).
 
 - digits:
 

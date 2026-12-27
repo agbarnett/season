@@ -35,8 +35,9 @@ Facetted lineplot of response over time, one facet per month.
 ## Details
 
 **\[deprecated\]** Soft-deprecated in favour of
-[`plot_month()`](plot_month.md), which returns a ggplot object you can
-extend with `+`. The existing function still works.
+[`plot_month()`](https://agbarnett.github.io/season/reference/plot_month.md),
+which returns a ggplot object you can extend with `+`. The existing
+function still works.
 
 ## References
 
@@ -46,7 +47,7 @@ Springer.
 
 ## See also
 
-[`plot_month()`](plot_month.md)
+[`plot_month()`](https://agbarnett.github.io/season/reference/plot_month.md)
 
 ## Author
 

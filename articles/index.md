@@ -2,5 +2,7 @@
 
 ### All vignettes
 
-- [Modelling monthly data](month-vignette.md):
-- [Season tutorial](season-vignette.md):
+- [Modelling monthly
+  data](https://agbarnett.github.io/season/articles/month-vignette.md):
+- [Season
+  tutorial](https://agbarnett.github.io/season/articles/season-vignette.md):

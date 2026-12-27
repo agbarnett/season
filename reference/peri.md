@@ -21,8 +21,9 @@ peri(data, adjmean = TRUE, plot = lifecycle::deprecated())
 
 - plot:
 
-  **\[deprecated\]** Use [`autoplot.peri()`](autoplot.peri.md) on the
-  returned object instead.
+  **\[deprecated\]** Use
+  [`autoplot.peri()`](https://agbarnett.github.io/season/reference/autoplot.peri.md)
+  on the returned object instead.
 
 ## Value
 
@@ -38,11 +39,13 @@ an object of class `"peri"` (a tibble) with the columns:
 
 - phase: phase periodogram.
 
-Pass the result to [autoplot()](autoplot.peri.md) to draw the plot.
+Pass the result to
+[autoplot()](https://agbarnett.github.io/season/reference/autoplot.peri.md)
+to draw the plot.
 
 ## See also
 
-[`autoplot.peri()`](autoplot.peri.md)
+[`autoplot.peri()`](https://agbarnett.github.io/season/reference/autoplot.peri.md)
 
 ## Author
 

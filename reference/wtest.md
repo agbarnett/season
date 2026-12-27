@@ -2,7 +2,9 @@
 
 Tests for a seasonal pattern in Binomial data. A test of whether monthly
 data has a sinusoidal seasonal pattern. The test has low power compared
-with the [`cosinor()`](cosinor.md) test.
+with the
+[`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md)
+test.
 
 ## Usage
 

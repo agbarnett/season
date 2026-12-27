@@ -34,12 +34,13 @@ a donut-type plot of a monthly variable
 ## Details
 
 **\[deprecated\]** Soft-deprecated in favour of
-[`plot_circle()`](plot_circle.md), which returns a ggplot object you can
-extend with `+`. The base R plot below still works.
+[`plot_circle()`](https://agbarnett.github.io/season/reference/plot_circle.md),
+which returns a ggplot object you can extend with `+`. The base R plot
+below still works.
 
 ## See also
 
-[`plot_circle()`](plot_circle.md)
+[`plot_circle()`](https://agbarnett.github.io/season/reference/plot_circle.md)
 
 ## Author
 

@@ -1,9 +1,9 @@
 # Plot the Results of a Non-stationary Cosinor
 
 **\[deprecated\]** Soft-deprecated in favour of
-[`autoplot.nsCosinor()`](autoplot.nsCosinor.md), which is the same
-ggplot — just nudges the recommended idiom so users can `+ theme_bw()`
-etc.
+[`autoplot.nsCosinor()`](https://agbarnett.github.io/season/reference/autoplot.nsCosinor.md),
+which is the same ggplot — just nudges the recommended idiom so users
+can `+ theme_bw()` etc.
 
 ## Usage
 
@@ -16,7 +16,8 @@ plot(x, ...)
 
 - x:
 
-  a `nsCosinor` object produced by [`nscosinor()`](nscosinor.md).
+  a `nsCosinor` object produced by
+  [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md).
 
 - ...:
 
@@ -32,8 +33,8 @@ The code produces the season(s) and trend estimates.
 
 ## See also
 
-[`autoplot.nsCosinor()`](autoplot.nsCosinor.md),
-[`nscosinor()`](nscosinor.md)
+[`autoplot.nsCosinor()`](https://agbarnett.github.io/season/reference/autoplot.nsCosinor.md),
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
 
 ## Author
 

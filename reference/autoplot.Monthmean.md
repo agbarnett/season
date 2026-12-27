@@ -1,7 +1,7 @@
-# Plot the monthly mean estimates from [`monthmean()`](monthmean.md)
+# Plot the monthly mean estimates from [`monthmean()`](https://agbarnett.github.io/season/reference/monthmean.md)
 
 Returns a ggplot of the per-month means computed by
-[`monthmean()`](monthmean.md).
+[`monthmean()`](https://agbarnett.github.io/season/reference/monthmean.md).
 
 ## Usage
 
@@ -14,7 +14,8 @@ autoplot(object, ...)
 
 - object:
 
-  a `Monthmean` object produced by [`monthmean()`](monthmean.md).
+  a `Monthmean` object produced by
+  [`monthmean()`](https://agbarnett.github.io/season/reference/monthmean.md).
 
 - ...:
 
@@ -26,7 +27,7 @@ a ggplot object.
 
 ## See also
 
-[`monthmean()`](monthmean.md)
+[`monthmean()`](https://agbarnett.github.io/season/reference/monthmean.md)
 
 ## Author
 

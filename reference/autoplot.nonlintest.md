@@ -1,7 +1,8 @@
 # Plot the region of the third-order moment outside the test limits
 
 Returns a ggplot tile plot of the third-order moment region that exceeds
-the bootstrap test limits computed by [`nonlintest()`](nonlintest.md).
+the bootstrap test limits computed by
+[`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md).
 Returns `NULL` invisibly with an informational message if no points
 exceed the limits.
 
@@ -16,7 +17,8 @@ autoplot(object, ...)
 
 - object:
 
-  a `nonlintest` object produced by [`nonlintest()`](nonlintest.md).
+  a `nonlintest` object produced by
+  [`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md).
 
 - ...:
 
@@ -29,7 +31,7 @@ limits.
 
 ## See also
 
-[`nonlintest()`](nonlintest.md)
+[`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md)
 
 ## Author
 

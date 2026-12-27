@@ -28,11 +28,12 @@ library(season)
 
 Useful functions of `season` are:
 
-- [`casecross()`](reference/casecross.md) for case-crossover analysis
-- [`nscosinor()`](reference/nscosinor.md) to estimate non-stationary
-  seasonal patterns using the Kalman filter
-- [`nonlintest()`](reference/nonlintest.md) for a time domain test of
-  non-linearity
+- [`casecross()`](https://agbarnett.github.io/season/reference/casecross.md)
+  for case-crossover analysis
+- [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
+  to estimate non-stationary seasonal patterns using the Kalman filter
+- [`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md)
+  for a time domain test of non-linearity
 
 Accompanying each of these functions are
 [broom](https://broom.tidymodels.org/) tidiers

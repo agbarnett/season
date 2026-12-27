@@ -1,9 +1,9 @@
-# Plot the monthly estimates from [`monthglm()`](monthglm.md)
+# Plot the monthly estimates from [`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md)
 
 Returns a ggplot of the per-month coefficient estimates from a
-[`monthglm()`](monthglm.md) fit, with a confidence interval per month
-and (for Poisson/binomial families) a horizontal reference line at the
-rate / odds ratio of 1.
+[`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md)
+fit, with a confidence interval per month and (for Poisson/binomial
+families) a horizontal reference line at the rate / odds ratio of 1.
 
 ## Usage
 
@@ -16,7 +16,8 @@ autoplot(object, alpha = 0.05, ...)
 
 - object:
 
-  a `monthglm` object produced by [`monthglm()`](monthglm.md).
+  a `monthglm` object produced by
+  [`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md).
 
 - alpha:
 
@@ -33,7 +34,7 @@ a ggplot object.
 
 ## See also
 
-[`monthglm()`](monthglm.md)
+[`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md)
 
 ## Author
 

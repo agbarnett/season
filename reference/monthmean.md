@@ -54,7 +54,7 @@ Springer.
 
 ## See also
 
-[`plot.Monthmean()`](plot.Monthmean.md)
+[`plot.Monthmean()`](https://agbarnett.github.io/season/reference/plot.Monthmean.md)
 
 ## Author
 

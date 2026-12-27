@@ -3,7 +3,8 @@
 [`tidy()`](https://generics.r-lib.org/reference/tidy.html),
 [`glance()`](https://generics.r-lib.org/reference/glance.html) and
 [`augment()`](https://generics.r-lib.org/reference/augment.html) methods
-for objects produced by [`nscosinor()`](nscosinor.md).
+for objects produced by
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md).
 
 ## Usage
 
@@ -22,7 +23,8 @@ augment(x, data = NULL, ...)
 
 - x:
 
-  a `nsCosinor` object produced by [`nscosinor()`](nscosinor.md).
+  a `nsCosinor` object produced by
+  [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md).
 
 - conf.level:
 
@@ -34,9 +36,10 @@ augment(x, data = NULL, ...)
 
 - data:
 
-  data frame that was given to [`nscosinor()`](nscosinor.md). The
-  estimates are added to its columns. If it is `NULL` (default), they
-  are added to the time of the observations.
+  data frame that was given to
+  [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md).
+  The estimates are added to its columns. If it is `NULL` (default),
+  they are added to the time of the observations.
 
 ## Value
 
@@ -45,7 +48,8 @@ tibble with one row per parameter: the standard error of the noise
 (`std.error`), and the standard error, phase in radians and amplitude of
 each seasonal cycle. The columns are `term`, `mean`, `lower` and
 `upper`. The mean and interval of the phase are calculated with
-[`ci_phase()`](ci_phase.md), as the phase is circular.
+[`ci_phase()`](https://agbarnett.github.io/season/reference/ci_phase.md),
+as the phase is circular.
 
 [`glance()`](https://generics.r-lib.org/reference/glance.html) returns a
 tibble with one row and the columns:
@@ -66,13 +70,14 @@ tibble with one row and the columns:
 [`augment()`](https://generics.r-lib.org/reference/augment.html) returns
 a tibble with one row per observation and the columns `.fitted`,
 `.lower` and `.upper` (fitted values with the interval at the `alpha`
-level given to [`nscosinor()`](nscosinor.md)), `.trend`, `.season` (sum
-of the seasonal cycles) and `.resid`.
+level given to
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)),
+`.trend`, `.season` (sum of the seasonal cycles) and `.resid`.
 
 ## See also
 
-[`nscosinor()`](nscosinor.md)
-[`summary.nsCosinor()`](summary.nsCosinor.md)
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
+[`summary.nsCosinor()`](https://agbarnett.github.io/season/reference/summary.nsCosinor.md)
 
 ## Examples
 

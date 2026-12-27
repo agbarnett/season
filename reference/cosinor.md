@@ -59,7 +59,7 @@ cosinor(
 - rescheck:
 
   plot the residual checks (TRUE/FALSE), see
-  [`seasrescheck()`](seasrescheck.md).
+  [`seasrescheck()`](https://agbarnett.github.io/season/reference/seasrescheck.md).
 
 - type:
 
@@ -82,7 +82,8 @@ cosinor(
 - text:
 
   add explanatory text to the returned phase value (TRUE) or return a
-  number (FALSE). Passed to the [`invyrfraction()`](invyrfraction.md)
+  number (FALSE). Passed to the
+  [`invyrfraction()`](https://agbarnett.github.io/season/reference/invyrfraction.md)
   function.
 
 ## Value
@@ -114,8 +115,8 @@ twice per year: `cycle`=2). The model is fitted using a sine and cosine
 term that together describe the sinusoid. These parameters are added to
 a generalized linear model, so the model can be fitted to a range of
 dependent data (e.g., Normal, Poisson, Binomial). Unlike the
-[`nscosinor()`](nscosinor.md) model, the cosinor model can be applied to
-unequally spaced data.
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
+model, the cosinor model can be applied to unequally spaced data.
 
 ## References
 
@@ -125,8 +126,8 @@ Springer.
 
 ## See also
 
-[`summary.Cosinor()`](summary.Cosinor.md),
-[`plot.Cosinor()`](plot.Cosinor.md)
+[`summary.Cosinor()`](https://agbarnett.github.io/season/reference/summary.Cosinor.md),
+[`plot.Cosinor()`](https://agbarnett.github.io/season/reference/plot.Cosinor.md)
 
 ## Author
 

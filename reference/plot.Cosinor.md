@@ -1,8 +1,9 @@
 # Plot the Results of a Cosinor
 
 **\[deprecated\]** Soft-deprecated in favour of
-[`autoplot.Cosinor()`](autoplot.Cosinor.md), which returns a ggplot
-object you can extend with `+`. The base R plot below still works.
+[`autoplot.Cosinor()`](https://agbarnett.github.io/season/reference/autoplot.Cosinor.md),
+which returns a ggplot object you can extend with `+`. The base R plot
+below still works.
 
 ## Usage
 
@@ -15,7 +16,8 @@ plot(x, ...)
 
 - x:
 
-  a `Cosinor` object produced by [`cosinor()`](cosinor.md)
+  a `Cosinor` object produced by
+  [`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md)
 
 - ...:
 
@@ -24,7 +26,7 @@ plot(x, ...)
 ## Value
 
 connected line plot of fitted sinusoid object produced by
-[cosinor](cosinor.md).
+[cosinor](https://agbarnett.github.io/season/reference/cosinor.md).
 
 ## Details
 
@@ -36,9 +38,10 @@ then time is shown on the x-axis.
 
 ## See also
 
-[`autoplot.Cosinor()`](autoplot.Cosinor.md), [`cosinor()`](cosinor.md),
-[`summary.Cosinor()`](summary.Cosinor.md),
-[`seasrescheck()`](seasrescheck.md)
+[`autoplot.Cosinor()`](https://agbarnett.github.io/season/reference/autoplot.Cosinor.md),
+[`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md),
+[`summary.Cosinor()`](https://agbarnett.github.io/season/reference/summary.Cosinor.md),
+[`seasrescheck()`](https://agbarnett.github.io/season/reference/seasrescheck.md)
 
 ## Author
 

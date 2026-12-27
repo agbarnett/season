@@ -1,4 +1,4 @@
-# Plot the fitted sinusoid from a [`cosinor()`](cosinor.md) model
+# Plot the fitted sinusoid from a [`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md) model
 
 Returns a ggplot of the fitted sinusoid. The y-axis is on the
 probability scale for `logit` and `cloglog` link functions; the x-axis
@@ -16,7 +16,8 @@ autoplot(object, ...)
 
 - object:
 
-  a `Cosinor` object produced by [`cosinor()`](cosinor.md).
+  a `Cosinor` object produced by
+  [`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md).
 
 - ...:
 
@@ -28,8 +29,9 @@ a ggplot object.
 
 ## See also
 
-[`cosinor()`](cosinor.md), [`summary.Cosinor()`](summary.Cosinor.md),
-[`seasrescheck()`](seasrescheck.md)
+[`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md),
+[`summary.Cosinor()`](https://agbarnett.github.io/season/reference/summary.Cosinor.md),
+[`seasrescheck()`](https://agbarnett.github.io/season/reference/seasrescheck.md)
 
 ## Author
 

@@ -3,9 +3,12 @@
 [`tidy()`](https://generics.r-lib.org/reference/tidy.html),
 [`glance()`](https://generics.r-lib.org/reference/glance.html) and
 [`augment()`](https://generics.r-lib.org/reference/augment.html) methods
-for objects produced by [`cosinor()`](cosinor.md) and
-[`monthglm()`](monthglm.md). They use the broom methods for the
-underlying [`glm()`](https://rdrr.io/r/stats/glm.html) model.
+for objects produced by
+[`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md)
+and
+[`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md).
+They use the broom methods for the underlying
+[`glm()`](https://rdrr.io/r/stats/glm.html) model.
 
 ## Usage
 
@@ -33,8 +36,10 @@ augment(x, ...)
 
 - x:
 
-  a `Cosinor` object produced by [`cosinor()`](cosinor.md), or a
-  `monthglm` object produced by [`monthglm()`](monthglm.md).
+  a `Cosinor` object produced by
+  [`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md),
+  or a `monthglm` object produced by
+  [`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md).
 
 - ...:
 
@@ -56,7 +61,8 @@ tibble with one row per observation.
 
 ## See also
 
-[`cosinor()`](cosinor.md) [`monthglm()`](monthglm.md)
+[`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md)
+[`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md)
 
 ## Examples
 

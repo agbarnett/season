@@ -1,4 +1,4 @@
-# Plot the periodogram from [`peri()`](peri.md)
+# Plot the periodogram from [`peri()`](https://agbarnett.github.io/season/reference/peri.md)
 
 Produce a ggplot of the periodogram in both radians and cycles. The
 returned ggplot can be extended with `+` (e.g.
@@ -15,7 +15,8 @@ autoplot(object, ...)
 
 - object:
 
-  a `"peri"` object produced by [`peri()`](peri.md).
+  a `"peri"` object produced by
+  [`peri()`](https://agbarnett.github.io/season/reference/peri.md).
 
 - ...:
 
@@ -27,7 +28,7 @@ a ggplot object.
 
 ## See also
 
-[`peri()`](peri.md)
+[`peri()`](https://agbarnett.github.io/season/reference/peri.md)
 
 ## Author
 

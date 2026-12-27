@@ -2,8 +2,9 @@
 
 [`tidy()`](https://generics.r-lib.org/reference/tidy.html) and
 [`glance()`](https://generics.r-lib.org/reference/glance.html) methods
-for objects produced by [`nonlintest()`](nonlintest.md). Both return the
-same tibble, as the broom methods for other tests do.
+for objects produced by
+[`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md).
+Both return the same tibble, as the broom methods for other tests do.
 
 ## Usage
 
@@ -19,7 +20,8 @@ glance(x, ...)
 
 - x:
 
-  a `nonlintest` object produced by [`nonlintest()`](nonlintest.md).
+  a `nonlintest` object produced by
+  [`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md).
 
 - ...:
 
@@ -41,7 +43,7 @@ a tibble with one row and the columns:
 
 ## See also
 
-[`nonlintest()`](nonlintest.md)
+[`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md)
 
 ## Examples
 

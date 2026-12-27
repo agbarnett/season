@@ -1,7 +1,7 @@
 # Print the Results from Monthmean
 
 Print the monthly mean estimates from a `Monthmean` object produced by
-[`monthmean()`](monthmean.md).
+[`monthmean()`](https://agbarnett.github.io/season/reference/monthmean.md).
 
 ## Usage
 
@@ -14,7 +14,8 @@ print(x, digits = 1, ...)
 
 - x:
 
-  a `Monthmean` object produced by [`monthmean()`](monthmean.md).
+  a `Monthmean` object produced by
+  [`monthmean()`](https://agbarnett.github.io/season/reference/monthmean.md).
 
 - digits:
 

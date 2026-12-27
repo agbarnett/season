@@ -1,4 +1,4 @@
-# Plot the third-order moment from [`third()`](third.md)
+# Plot the third-order moment from [`third()`](https://agbarnett.github.io/season/reference/third.md)
 
 Produce a ggplot contour of the third-order moment over its
 non-redundant region.
@@ -14,7 +14,8 @@ autoplot(object, ...)
 
 - object:
 
-  a `"third"` object produced by [`third()`](third.md).
+  a `"third"` object produced by
+  [`third()`](https://agbarnett.github.io/season/reference/third.md).
 
 - ...:
 
@@ -26,7 +27,7 @@ a ggplot contour plot.
 
 ## See also
 
-[`third()`](third.md)
+[`third()`](https://agbarnett.github.io/season/reference/third.md)
 
 ## Author
 

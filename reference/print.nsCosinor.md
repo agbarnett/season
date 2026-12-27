@@ -1,7 +1,7 @@
 # Print the Results of a Non-stationary Cosinor
 
 The default print method for a `nsCosinor` object produced by
-[`nscosinor()`](nscosinor.md).
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md).
 
 ## Usage
 
@@ -14,7 +14,8 @@ print(x, ...)
 
 - x:
 
-  a `nsCosinor` object produced by [`nscosinor()`](nscosinor.md).
+  a `nsCosinor` object produced by
+  [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md).
 
 - ...:
 
@@ -32,8 +33,8 @@ residual summary statistics.
 
 ## See also
 
-[`nscosinor()`](nscosinor.md)
-[`summary.nsCosinor()`](summary.nsCosinor.md)
+[`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
+[`summary.nsCosinor()`](https://agbarnett.github.io/season/reference/summary.nsCosinor.md)
 
 ## Author
 

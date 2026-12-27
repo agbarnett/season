@@ -1,7 +1,7 @@
 # Summary for a Monthglm
 
 The default summary method for an object produced by
-[`monthglm()`](monthglm.md).
+[`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md).
 
 ## Usage
 
@@ -14,7 +14,8 @@ summary(object, ...)
 
 - object:
 
-  a `monthglm` object produced by [`monthglm()`](monthglm.md).
+  a `monthglm` object produced by
+  [`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md).
 
 - ...:
 

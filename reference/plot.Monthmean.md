@@ -1,8 +1,9 @@
 # Plot of Monthly Mean Estimates
 
 **\[deprecated\]** Soft-deprecated in favour of
-[`autoplot.Monthmean()`](autoplot.Monthmean.md), which returns a ggplot
-object you can extend with `+`. The base R plot below still works.
+[`autoplot.Monthmean()`](https://agbarnett.github.io/season/reference/autoplot.Monthmean.md),
+which returns a ggplot object you can extend with `+`. The base R plot
+below still works.
 
 ## Usage
 
@@ -15,7 +16,8 @@ plot(x, ...)
 
 - x:
 
-  a `Monthmean` object produced by [`monthmean()`](monthmean.md).
+  a `Monthmean` object produced by
+  [`monthmean()`](https://agbarnett.github.io/season/reference/monthmean.md).
 
 - ...:
 
@@ -27,8 +29,8 @@ Connected dot plot of estimated monthly means.
 
 ## See also
 
-[`autoplot.Monthmean()`](autoplot.Monthmean.md),
-[`monthmean()`](monthmean.md)
+[`autoplot.Monthmean()`](https://agbarnett.github.io/season/reference/autoplot.Monthmean.md),
+[`monthmean()`](https://agbarnett.github.io/season/reference/monthmean.md)
 
 ## Author
 

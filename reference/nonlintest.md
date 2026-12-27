@@ -79,8 +79,8 @@ Nonlinearity, *IEEE Transactions on Signal Processing*, vol 53, pages
 
 ## See also
 
-[`print.nonlintest()`](print.nonlintest.md)
-[`plot.nonlintest()`](plot.nonlintest.md)
+[`print.nonlintest()`](https://agbarnett.github.io/season/reference/print.nonlintest.md)
+[`plot.nonlintest()`](https://agbarnett.github.io/season/reference/plot.nonlintest.md)
 
 ## Author
 

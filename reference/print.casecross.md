@@ -1,7 +1,9 @@
 # Print the Results of a Case-Crossover Model
 
-The default print method for a [`casecross()`](casecross.md) object
-produced by [`casecross()`](casecross.md).
+The default print method for a
+[`casecross()`](https://agbarnett.github.io/season/reference/casecross.md)
+object produced by
+[`casecross()`](https://agbarnett.github.io/season/reference/casecross.md).
 
 ## Usage
 
@@ -14,8 +16,10 @@ print(x, ...)
 
 - x:
 
-  a [`casecross()`](casecross.md) object produced by
-  [`casecross()`](casecross.md).
+  a
+  [`casecross()`](https://agbarnett.github.io/season/reference/casecross.md)
+  object produced by
+  [`casecross()`](https://agbarnett.github.io/season/reference/casecross.md).
 
 - ...:
 
@@ -24,7 +28,8 @@ print(x, ...)
 
 ## Value
 
-printed output of [`casecross()`](casecross.md).
+printed output of
+[`casecross()`](https://agbarnett.github.io/season/reference/casecross.md).
 
 ## Details
 
@@ -33,8 +38,8 @@ Uses
 
 ## See also
 
-[`casecross()`](casecross.md),
-[`summary.casecross()`](summary.casecross.md),
+[`casecross()`](https://agbarnett.github.io/season/reference/casecross.md),
+[`summary.casecross()`](https://agbarnett.github.io/season/reference/summary.casecross.md),
 [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html)
 
 ## Author

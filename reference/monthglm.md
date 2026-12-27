@@ -80,7 +80,8 @@ linear model. Other independent variables can be added to the right-hand
 side of `formula`.
 
 This model is useful for examining non-sinusoidal seasonal patterns. For
-sinusoidal seasonal patterns see [`cosinor()`](cosinor.md).
+sinusoidal seasonal patterns see
+[`cosinor()`](https://agbarnett.github.io/season/reference/cosinor.md).
 
 The data frame should contain the integer months and the year as a 4
 digit number. These are used to calculate the number of days in each

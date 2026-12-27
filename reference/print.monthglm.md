@@ -1,6 +1,7 @@
-# Prints basic results from [`monthglm()`](monthglm.md)
+# Prints basic results from [`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md)
 
-Prints basic results from [`monthglm()`](monthglm.md)
+Prints basic results from
+[`monthglm()`](https://agbarnett.github.io/season/reference/monthglm.md)
 
 ## Usage
 
