@@ -43,11 +43,7 @@
 #' of Nonlinearity, *IEEE Transactions on Signal Processing*, vol 53,
 #' pages 26--33 \doi{doi: 10.1109/TSP.2004.838942}.
 #' @examples
-#' \donttest{
-#' \dontrun{
 #' test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
-#' }
-#' }
 #'
 #' @export
 nonlintest <- function(data, n.lag, n.boot, alpha = 0.05) {

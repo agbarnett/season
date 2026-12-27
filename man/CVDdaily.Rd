@@ -37,14 +37,12 @@ Daily number of deaths from cardiovascular disease in people aged 75 and
 over in Los Angeles for the years 1987 to 2000.
 }
 \examples{
-\donttest{
 plot(
   CVDdaily$date,
   CVDdaily$cvd,
   type = 'p',
   xlab = 'Date',
   ylab = 'Number of CVD deaths')
-}
 }
 \references{
 Samet JM, Dominici F, Zeger SL, Schwartz J, Dockery DW (2000).

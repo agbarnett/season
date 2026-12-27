@@ -18,7 +18,6 @@ a ggplot object.
 Returns a ggplot of the per-month means computed by \code{\link[=monthmean]{monthmean()}}.
 }
 \examples{
-\donttest{
 mmean <- monthmean(
   data = CVD,
   resp = "cvd",
@@ -27,7 +26,6 @@ mmean <- monthmean(
 )
 autoplot(mmean)
 autoplot(mmean) + ggplot2::theme_minimal()
-}
 }
 \seealso{
 \code{\link[=monthmean]{monthmean()}}

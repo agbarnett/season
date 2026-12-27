@@ -29,12 +29,10 @@ larger numbers.
 The base R plot below still works.
 }
 \examples{
-\donttest{
 # Recommended:
 plot_circle(months = seq(1, 12, 1), dp = 0)
 # Still works, but deprecated:
 plotCircle(months = seq(1, 12, 1), dp = 0)
-}
 
 }
 \seealso{

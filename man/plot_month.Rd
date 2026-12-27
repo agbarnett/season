@@ -22,11 +22,9 @@ year and month. Faceted or coloured line plot of a monthly response over
 time. Assumes the data frame contains \code{year} and \code{month} columns.
 }
 \examples{
-\donttest{
 plot_month(data = CVD, resp = "cvd", panels = 12)
 plot_month(data = CVD, resp = "cvd", panels = 1) +
   ggplot2::theme_minimal()
-}
 }
 \seealso{
 \code{\link[=plotMonth]{plotMonth()}} (deprecated wrapper)

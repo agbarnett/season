@@ -21,7 +21,6 @@
 #' @references Barnett, A.G., Dobson, A.J. (2010) *Analysing Seasonal
 #' Health Data*. Springer. \doi{doi:10.1007/978-3-642-10748-1}
 #' @examples
-#' \donttest{
 #' # cardiovascular disease data
 #' mmean <- monthmean(
 #'   data=CVD,
@@ -38,7 +37,6 @@
 #'   offsetpop = expression(pop/100000),
 #'   adjmonth = 'thirty'
 #'   )
-#' }
 #'
 #' @export
 monthmean <- function(

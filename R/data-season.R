@@ -15,9 +15,7 @@
 #'     format)
 #' @source Dates of birth from Wikipedia.
 #' @examples
-#' \donttest{
 #' barplot(AFL$players, names.arg=month.abb)
-#' }
 #'
 "AFL"
 NULL
@@ -95,14 +93,12 @@ NULL
 #' @source From the NMMAPS study.
 #' @keywords datasets
 #' @examples
-#' \donttest{
 #' plot(
 #'   CVDdaily$date,
 #'   CVDdaily$cvd,
 #'   type = 'p',
 #'   xlab = 'Date',
 #'   ylab = 'Number of CVD deaths')
-#' }
 "CVDdaily"
 NULL
 

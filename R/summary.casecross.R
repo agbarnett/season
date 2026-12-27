@@ -27,7 +27,6 @@
 #' @author Adrian Barnett \email{a.barnett@qut.edu.au}
 #' @seealso [casecross()]
 #' @examples
-#' \donttest{
 #' # cardiovascular disease data
 #' # subset for example
 #' CVDdaily <- subset(CVDdaily, date <= as.Date('1987-12-31'))
@@ -48,7 +47,6 @@
 #'   confrange = 1
 #' )
 #' summary(model3)
-#' }
 #' @export
 summary.casecross <- function(object, ...) {
   check_if_casecross(object)
