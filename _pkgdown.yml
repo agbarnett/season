@@ -1,4 +1,64 @@
-url: ~
+url: https://agbarnett.github.io/season/
 template:
   bootstrap: 5
 
+reference:
+- title: Seasonal models
+  desc: Fit a seasonal pattern to a time series or to event data.
+  contents:
+  - cosinor
+  - nscosinor
+  - monthglm
+  - casecross
+  - monthmean
+
+- title: Exploring a time series
+  desc: Periodogram, third-order moment and test of non-linearity.
+  contents:
+  - peri
+  - third
+  - nonlintest
+  - aaft
+  - seasrescheck
+  - wtest
+
+- title: Plots
+- subtitle: Plots of data
+  contents:
+  - plot_month
+  - plot_circle
+  - matches("^(plot_circular|plotCircular)$")
+  - sinusoid
+- subtitle: Plots of results
+  desc: Each method returns a ggplot object.
+  contents:
+  - matches("^autoplot\\.")
+
+- title: Results
+- subtitle: Print and summary methods
+  contents:
+  - matches("^print\\.")
+  - matches("^summary\\.")
+- subtitle: Tidiers
+  desc: Methods for the generics of the broom package.
+  contents:
+  - matches("^(tidy|glance|augment)\\.|_tidiers$")
+
+- title: Helper functions
+  contents:
+  - yrfraction
+  - invyrfraction
+  - phasecalc
+  - matches("^(ci_phase|ciPhase)$")
+  - matches("^(create_adj|createAdj)$")
+
+- title: Data sets
+  contents:
+  - has_keyword("datasets")
+
+- title: Deprecated plot functions
+  desc: Use `autoplot()`, `plot_month()` and `plot_circle()` instead.
+  contents:
+  - matches("^plot\\.")
+  - plotMonth
+  - plotCircle
