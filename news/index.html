@@ -37,16 +37,28 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="season-development-version">season (development version)<a class="anchor" aria-label="anchor" href="#season-development-version"></a></h2>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>New names in snake_case: <code><a href="../reference/ci_phase.html">ci_phase()</a></code>, <code><a href="../reference/create_adj.html">create_adj()</a></code> and <code><a href="../reference/plot_circular.html">plot_circular()</a></code> (<a href="https://github.com/agbarnett/season/issues/31" class="external-link">#31</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="deprecations-development-version">Deprecations<a class="anchor" aria-label="anchor" href="#deprecations-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/ci_phase.html">ciPhase()</a></code>, <code><a href="../reference/create_adj.html">createAdj()</a></code> and <code><a href="../reference/plot_circular.html">plotCircular()</a></code> are deprecated in favour of <code><a href="../reference/ci_phase.html">ci_phase()</a></code>, <code><a href="../reference/create_adj.html">create_adj()</a></code> and <code><a href="../reference/plot_circular.html">plot_circular()</a></code> (<a href="https://github.com/agbarnett/season/issues/31" class="external-link">#31</a>). The <code>suffix</code> argument of <code><a href="../reference/create_adj.html">createAdj()</a></code> had no effect, so <code><a href="../reference/create_adj.html">create_adj()</a></code> does not have it.</li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="season-100">season 1.0.0<a class="anchor" aria-label="anchor" href="#season-100"></a></h2><p class="text-muted">CRAN release: 2026-11-29</p>
 <ul><li>Added a <code>NEWS.md</code> file to track changes to the package.</li>
 </ul><div class="section level3">
 <h3 id="new-features-1-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-0-0"></a></h3>
-<ul><li>New vignette, “Modelling monthly data”, which demonstrates how to use <code><a href="../reference/createAdj.html">createAdj()</a></code> with the <a href="https://r-nimble.org" class="external-link">nimble</a> R package.</li>
+<ul><li>New vignette, “Modelling monthly data”, which demonstrates how to use <code><a href="../reference/create_adj.html">createAdj()</a></code> with the <a href="https://r-nimble.org" class="external-link">nimble</a> R package.</li>
 <li>
 <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> (the ggplot version of base R’s <code>plot</code> method) methods added for <code>peri</code>, <code>third</code>, <code>Cosinor</code>, <code>monthglm</code>, <code>Monthmean</code>, <code>nsCosinor</code>, and <code>nonlintest</code> classes. Each returns a ggplot object that can be extended with <code>+ theme_bw()</code>, <code>+ labs()</code>, etc. (<a href="https://github.com/agbarnett/season/issues/42" class="external-link">#42</a>, <a href="https://github.com/agbarnett/season/issues/33" class="external-link">#33</a>).</li>
 <li>New <code><a href="../reference/plot_circle.html">plot_circle()</a></code> and <code><a href="../reference/plot_month.html">plot_month()</a></code> functions return ggplot objects (<a href="https://github.com/agbarnett/season/issues/42" class="external-link">#42</a>).</li>
 <li>added broom tidiers: <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code>, <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment()</a></code>, and <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> (<a href="https://github.com/agbarnett/season/issues/39" class="external-link">#39</a>)</li>
-<li>Made <code><a href="../reference/ciPhase.html">ciPhase()</a></code> return data.frame rather than list() (<a href="https://github.com/agbarnett/season/issues/43" class="external-link">#43</a>)</li>
+<li>Made <code><a href="../reference/ci_phase.html">ciPhase()</a></code> return data.frame rather than list() (<a href="https://github.com/agbarnett/season/issues/43" class="external-link">#43</a>)</li>
 <li>Made <code><a href="../reference/invyrfraction.html">invyrfraction_chr()</a></code> and <code><a href="../reference/invyrfraction.html">invyrfraction_num()</a></code> to avoid specifying <code>text = TRUE/FALSE</code>, and make function use more explicit, (<a href="https://github.com/agbarnett/season/issues/43" class="external-link">#43</a>)</li>
 <li>Made <code><a href="../reference/peri.html">peri()</a></code> return a list with columns peri, freq_radians (formerly <code>f</code>) and freq_cycles</li>
 <li>made <code><a href="../reference/sinusoid.html">sinusoid()</a></code> return a tibble(), and made an autoplot method</li>
@@ -70,7 +82,7 @@
 <ul><li>
 <code><a href="../reference/monthmean.html">monthmean()</a></code> argument, <code>adjmonth</code> must be one of “none” (default), “thirty”, or “average”, rather than: FALSE, “thirty”, or “average”.</li>
 <li>
-<code><a href="../reference/createAdj.html">createAdj()</a></code> argument, <code>filepath</code> has been removed, as it is no longer required.</li>
+<code><a href="../reference/create_adj.html">createAdj()</a></code> argument, <code>filepath</code> has been removed, as it is no longer required.</li>
 <li>
 <code><a href="../reference/casecross.html">casecross()</a></code> argument, <code>usefinalwindow</code> now defaults to TRUE, not FALSE.</li>
 </ul></div>

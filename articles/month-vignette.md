@@ -263,12 +263,12 @@ neighbours
 #> [10,]   NA   NA   NA   NA   NA   NA   NA   NA    1    NA     1    NA
 #> [11,]   NA   NA   NA   NA   NA   NA   NA   NA   NA     1    NA     1
 #> [12,]    1   NA   NA   NA   NA   NA   NA   NA   NA    NA     1    NA
-adj <- createAdj(neighbours)
+adj <- create_adj(neighbours)
 ```
 
 In the 12 by 12 matrix, each month has two neighbours; for example,
 January’s (1) neighbours are December and February (12 and 2). The
-`createAdj` function is to create the adjacency matrix needed for the
+`create_adj` function is to create the adjacency matrix needed for the
 spatial CAR function, where CAR stands for conditional autoregressive.
 In this case the autoregression will be applied to neighbouring months
 to create the smooth.

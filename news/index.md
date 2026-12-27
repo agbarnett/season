@@ -1,5 +1,26 @@
 # Changelog
 
+## season (development version)
+
+### New features
+
+- New names in snake_case: [`ci_phase()`](../reference/ci_phase.md),
+  [`create_adj()`](../reference/create_adj.md) and
+  [`plot_circular()`](../reference/plot_circular.md)
+  ([\#31](https://github.com/agbarnett/season/issues/31)).
+
+### Deprecations
+
+- [`ciPhase()`](../reference/ci_phase.md),
+  [`createAdj()`](../reference/create_adj.md) and
+  [`plotCircular()`](../reference/plot_circular.md) are deprecated in
+  favour of [`ci_phase()`](../reference/ci_phase.md),
+  [`create_adj()`](../reference/create_adj.md) and
+  [`plot_circular()`](../reference/plot_circular.md)
+  ([\#31](https://github.com/agbarnett/season/issues/31)). The `suffix`
+  argument of [`createAdj()`](../reference/create_adj.md) had no effect,
+  so [`create_adj()`](../reference/create_adj.md) does not have it.
+
 ## season 1.0.0
 
 CRAN release: 2026-11-29
@@ -9,7 +30,7 @@ CRAN release: 2026-11-29
 ### New features
 
 - New vignette, “Modelling monthly data”, which demonstrates how to use
-  [`createAdj()`](../reference/createAdj.md) with the
+  [`createAdj()`](../reference/create_adj.md) with the
   [nimble](https://r-nimble.org) R package.
 - [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
   (the ggplot version of base R’s `plot` method) methods added for
@@ -26,7 +47,7 @@ CRAN release: 2026-11-29
   [`augment()`](https://generics.r-lib.org/reference/augment.html), and
   [`glance()`](https://generics.r-lib.org/reference/glance.html)
   ([\#39](https://github.com/agbarnett/season/issues/39))
-- Made [`ciPhase()`](../reference/ciPhase.md) return data.frame rather
+- Made [`ciPhase()`](../reference/ci_phase.md) return data.frame rather
   than list() ([\#43](https://github.com/agbarnett/season/issues/43))
 - Made [`invyrfraction_chr()`](../reference/invyrfraction.md) and
   [`invyrfraction_num()`](../reference/invyrfraction.md) to avoid
@@ -83,7 +104,7 @@ replacement.
 - [`monthmean()`](../reference/monthmean.md) argument, `adjmonth` must
   be one of “none” (default), “thirty”, or “average”, rather than:
   FALSE, “thirty”, or “average”.
-- [`createAdj()`](../reference/createAdj.md) argument, `filepath` has
+- [`createAdj()`](../reference/create_adj.md) argument, `filepath` has
   been removed, as it is no longer required.
 - [`casecross()`](../reference/casecross.md) argument, `usefinalwindow`
   now defaults to TRUE, not FALSE.

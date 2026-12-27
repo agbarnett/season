@@ -377,7 +377,7 @@ ns.season <- nscosinor(
   tau = tau,
   div = 1000
 )
-#> Sampling ■■■■■■■■■■■■■■■■                  50% | ETA:  9s
+#> Sampling ■■■■■■■■■■■■■■■■                  50% | ETA:  7s
 #> Sampling ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 summary_ns <- summary(ns.season)
 summary_ns

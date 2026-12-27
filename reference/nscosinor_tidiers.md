@@ -45,7 +45,7 @@ tibble with one row per parameter: the standard error of the noise
 (`std.error`), and the standard error, phase in radians and amplitude of
 each seasonal cycle. The columns are `term`, `mean`, `lower` and
 `upper`. The mean and interval of the phase are calculated with
-[`ciPhase()`](ciPhase.md), as the phase is circular.
+[`ci_phase()`](ci_phase.md), as the phase is circular.
 
 [`glance()`](https://generics.r-lib.org/reference/glance.html) returns a
 tibble with one row and the columns:

@@ -48,13 +48,14 @@
 - [`casecross()`](casecross.md) : Case–crossover Analysis to Control for
   Seasonality
 
-- [`ciPhase()`](ciPhase.md) : Mean and Confidence Interval for Circular
-  Phase
+- [`ci_phase()`](ci_phase.md) [`ciPhase()`](ci_phase.md) : Mean and
+  Confidence Interval for Circular Phase
 
 - [`cosinor()`](cosinor.md) : Cosinor Regression Model for Detecting
   Seasonality in Yearly Data or Circadian Patterns in Hourly Data
 
-- [`createAdj()`](createAdj.md) : Creates an Adjacency Matrix
+- [`create_adj()`](create_adj.md) [`createAdj()`](create_adj.md) :
+  Creates an Adjacency Matrix
 
 - [`exercise`](exercise.md) : Exercise Data from Queensland, 2005–2007
 
@@ -116,12 +117,13 @@
 
 - [`plotCircle()`](plotCircle.md) : Circular Plot
 
-- [`plotCircular()`](plotCircular.md) : Circular Plot Using Segments
-
 - [`plotMonth()`](plotMonth.md) : Plot Results by Month
 
 - [`plot_circle()`](plot_circle.md) : Circular plot of monthly values
   (ggplot2)
+
+- [`plot_circular()`](plot_circular.md)
+  [`plotCircular()`](plot_circular.md) : Circular Plot Using Segments
 
 - [`plot_month()`](plot_month.md) : Plot a response by month (ggplot2)
 

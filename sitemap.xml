@@ -19,9 +19,9 @@
 <url><loc>/reference/autoplot.peri.html</loc></url>
 <url><loc>/reference/autoplot.third.html</loc></url>
 <url><loc>/reference/casecross.html</loc></url>
-<url><loc>/reference/ciPhase.html</loc></url>
+<url><loc>/reference/ci_phase.html</loc></url>
 <url><loc>/reference/cosinor.html</loc></url>
-<url><loc>/reference/createAdj.html</loc></url>
+<url><loc>/reference/create_adj.html</loc></url>
 <url><loc>/reference/exercise.html</loc></url>
 <url><loc>/reference/glance.casecross.html</loc></url>
 <url><loc>/reference/glm_tidiers.html</loc></url>
@@ -42,9 +42,9 @@
 <url><loc>/reference/plot.nonlintest.html</loc></url>
 <url><loc>/reference/plot.nsCosinor.html</loc></url>
 <url><loc>/reference/plotCircle.html</loc></url>
-<url><loc>/reference/plotCircular.html</loc></url>
 <url><loc>/reference/plotMonth.html</loc></url>
 <url><loc>/reference/plot_circle.html</loc></url>
+<url><loc>/reference/plot_circular.html</loc></url>
 <url><loc>/reference/plot_month.html</loc></url>
 <url><loc>/reference/print.Monthmean.html</loc></url>
 <url><loc>/reference/print.casecross.html</loc></url>
