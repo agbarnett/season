@@ -20,9 +20,6 @@
 #'   tau = tau
 #' )
 #' summary(res12)
-print.summary.nsCosinor <- function(x, ...) {
-#' }
-#' }
 print.summary.nsCosinor <- function(x, digits = 4, ...) {
   check_if_class(x, "summary.nsCosinor")
   labels <- paste0("cycle = ", format(x$cycles, trim = TRUE))
