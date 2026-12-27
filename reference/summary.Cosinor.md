@@ -115,8 +115,11 @@ res <- cosinor(
   offsetmonth = TRUE
   )
 res
+#> ── Cosinor ─────────────────────────────────────────────────────────────────────
 #> 
-#> Call:  stats::glm(formula = form, family = family, data = data, offset = offset)
+#> Call:  cosinor(formula = cvd ~ 1, date = "month", data = CVD, family = poisson(), 
+#>     type = "monthly", offsetmonth = TRUE, cycles = 1, alpha = 0.05, 
+#>     text = TRUE, rescheck = FALSE, offsetpop = NULL, link = "log")
 #> 
 #> Coefficients:
 #> (Intercept)         cosw         sinw  
@@ -126,18 +129,20 @@ res
 #> Null Deviance:       4330 
 #> Residual Deviance: 1496  AIC: 3023
 summary(res)
-#> Cosinor test:
-#> Number of observations = 168 
-#> Amplitude = 232.34 (absolute scale) 
-#> Phase: Month = 1.3 
-#> Low point: Month = 7.3 
-#> Significant seasonality based on adjusted significance level of 0.025  =  TRUE 
+#> ── Cosinor test ────────────────────────────────────────────────────────────────
+#> Number of observations: 168
+#> Amplitude: 232.34 (absolute scale)
+#> Phase: Month = 1.3
+#> Low point: Month = 7.3
+#> Significant seasonality based on adjusted significance level of 0.025: TRUE
 #> 
-#> Regression coefficients:
-#>               Estimate  Std..Error     z.value     Pr...z..
-#> (Intercept) 7.21933179 0.002093436 3448.557005 0.000000e+00
-#> cosw        0.15552367 0.002955997   52.612939 0.000000e+00
-#> sinw        0.02237303 0.002949022    7.586594 3.284251e-14
+#> ── Regression coefficients ─────────────────────────────────────────────────────
+#>              Estimate Std. Error   z value  Pr(>|z|)    
+#> (Intercept) 7.2193318  0.0020934 3448.5570 < 2.2e-16 ***
+#> cosw        0.1555237  0.0029560   52.6129 < 2.2e-16 ***
+#> sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***
+#> ---
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 # }
 # \donttest{
 ## cardiovascular disease data (offset based on number of days in...
@@ -151,8 +156,11 @@ res <- cosinor(
   offsetmonth = TRUE
   )
 res
+#> ── Cosinor ─────────────────────────────────────────────────────────────────────
 #> 
-#> Call:  stats::glm(formula = form, family = family, data = data, offset = offset)
+#> Call:  cosinor(formula = cvd ~ 1, date = "month", data = CVD, family = poisson(), 
+#>     type = "monthly", offsetmonth = TRUE, cycles = 1, alpha = 0.05, 
+#>     text = TRUE, rescheck = FALSE, offsetpop = NULL, link = "log")
 #> 
 #> Coefficients:
 #> (Intercept)         cosw         sinw  
@@ -162,18 +170,20 @@ res
 #> Null Deviance:       4330 
 #> Residual Deviance: 1496  AIC: 3023
 summary(res)
-#> Cosinor test:
-#> Number of observations = 168 
-#> Amplitude = 232.34 (absolute scale) 
-#> Phase: Month = 1.3 
-#> Low point: Month = 7.3 
-#> Significant seasonality based on adjusted significance level of 0.025  =  TRUE 
+#> ── Cosinor test ────────────────────────────────────────────────────────────────
+#> Number of observations: 168
+#> Amplitude: 232.34 (absolute scale)
+#> Phase: Month = 1.3
+#> Low point: Month = 7.3
+#> Significant seasonality based on adjusted significance level of 0.025: TRUE
 #> 
-#> Regression coefficients:
-#>               Estimate  Std..Error     z.value     Pr...z..
-#> (Intercept) 7.21933179 0.002093436 3448.557005 0.000000e+00
-#> cosw        0.15552367 0.002955997   52.612939 0.000000e+00
-#> sinw        0.02237303 0.002949022    7.586594 3.284251e-14
+#> ── Regression coefficients ─────────────────────────────────────────────────────
+#>              Estimate Std. Error   z value  Pr(>|z|)    
+#> (Intercept) 7.2193318  0.0020934 3448.5570 < 2.2e-16 ***
+#> cosw        0.1555237  0.0029560   52.6129 < 2.2e-16 ***
+#> sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***
+#> ---
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 # }
 ## hourly indoor temperature data
 res <- cosinor(
@@ -183,18 +193,20 @@ res <- cosinor(
   data = indoor
 )
 summary(res)
-#> Cosinor test:
-#> Number of observations = 2021 
-#> Amplitude = 3.19  
-#> Phase: Hour = 7.7 
-#> Low point: Hour = 19.7 
-#> Significant circadian pattern based on adjusted significance level of 0.025  =  TRUE 
+#> ── Cosinor test ────────────────────────────────────────────────────────────────
+#> Number of observations: 2021
+#> Amplitude: 3.19
+#> Phase: Hour = 7.7
+#> Low point: Hour = 19.7
+#> Significant circadian pattern based on adjusted significance level of 0.025: TRUE
 #> 
-#> Regression coefficients:
-#>              Estimate Std..Error   t.value      Pr...t..
-#> (Intercept) 19.880382 0.07194127 276.34183  0.000000e+00
-#> cosw        -1.345546 0.10179658 -13.21799  2.574413e-38
-#> sinw         2.887552 0.10168383  28.39736 1.586551e-149
+#> ── Regression coefficients ─────────────────────────────────────────────────────
+#>              Estimate Std. Error t value  Pr(>|t|)    
+#> (Intercept) 19.880382   0.071941 276.342 < 2.2e-16 ***
+#> cosw        -1.345546   0.101797 -13.218 < 2.2e-16 ***
+#> sinw         2.887552   0.101684  28.397 < 2.2e-16 ***
+#> ---
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 # to get the p-values for the sine and cosine estimates
 summary(res$glm)
 #> 

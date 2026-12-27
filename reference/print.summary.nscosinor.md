@@ -6,7 +6,7 @@ Print a summary of an [`nscosinor()`](nscosinor.md) object
 
 ``` r
 # S3 method for class 'summary.nsCosinor'
-print(x, ...)
+print(x, digits = 4, ...)
 ```
 
 ## Arguments
@@ -15,6 +15,10 @@ print(x, ...)
 
   a `summary.nsCosinor` object produced by
   [`summary.nsCosinor()`](summary.nsCosinor.md).
+
+- digits:
+
+  number of significant digits.
 
 - ...:
 

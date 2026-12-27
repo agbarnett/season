@@ -90,9 +90,12 @@ casecross()."><meta property="og:image" content="/logo.png"></head><body>
 <span class="r-in"><span>  data <span class="op">=</span> <span class="va">CVDdaily</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">model1</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Case-crossover model ────────────────────────────────────────────────────────</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Call:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> survival::coxph(formula = form_final, data = finished, weights = outcome, </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     method = "breslow")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> casecross(formula = cvd ~ o3mean + tmpd + Mon + Tue + Wed + Thu + </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     Fri + Sat, data = CVDdaily, stratalength = 28, matchdow = FALSE, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     matchconf = NULL, confrange = 0, stratamonth = FALSE, exclusion = 2, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     usefinalwindow = TRUE, date_col = "date")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             coef exp(coef)  se(coef)      z      p</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> o3mean -0.002883  0.997122  0.001129 -2.553 0.0107</span>

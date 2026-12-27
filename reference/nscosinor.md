@@ -60,7 +60,7 @@ nscosinor(
 
 - div:
 
-  divisor at which MCMC sample progress is reported (default=50).
+  number of iterations between updates of the progress bar (default=50).
 
 - monthly:
 

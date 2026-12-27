@@ -61,7 +61,7 @@
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>basic summary using the <code>glm</code> method for <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>..</p>
+    <p>basic summary using the <code>glm</code> method for <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -75,8 +75,10 @@
 <span class="r-in"><span>  offsetmonth <span class="op">=</span> <span class="cn">TRUE</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">mmodel</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Monthly model ───────────────────────────────────────────────────────────────</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Call:  stats::glm(formula = form, family = family, data = data, offset = model_offset)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Call:  monthglm(formula = cvd ~ 1, data = CVD, family = poisson(), offsetmonth = TRUE, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     offsetpop = expression(pop/1e+05), refmonth = 1, monthvar = "month")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)    monthsFeb    monthsMar    monthsApr    monthsMay    monthsJun  </span>

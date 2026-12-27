@@ -173,18 +173,20 @@ Health Data</em>. Springer. <a href="https://doi.org/10.1007/978-3-642-10748-1" 
 <span class="r-in"><span>  offsetmonth <span class="op">=</span> <span class="cn">TRUE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Cosinor test:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Number of observations = 168 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Amplitude = 232.34 (absolute scale) </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Phase: Month = 1.3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Low point: Month = 7.3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Significant seasonality based on adjusted significance level of 0.025  =  TRUE </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Cosinor test ────────────────────────────────────────────────────────────────</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Number of observations: 168</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Amplitude: 232.34 (absolute scale)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Phase: Month = 1.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Low point: Month = 7.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Significant seasonality based on adjusted significance level of 0.025: TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Regression coefficients:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>               Estimate  Std..Error     z.value     Pr...z..</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 7.21933179 0.002093436 3448.557005 0.000000e+00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cosw        0.15552367 0.002955997   52.612939 0.000000e+00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> sinw        0.02237303 0.002949022    7.586594 3.284251e-14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Regression coefficients ─────────────────────────────────────────────────────</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              Estimate Std. Error   z value  Pr(&gt;|z|)    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 7.2193318  0.0020934 3448.5570 &lt; 2.2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cosw        0.1555237  0.0029560   52.6129 &lt; 2.2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> sinw        0.0223730  0.0029490    7.5866 3.284e-14 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
 <span class="r-in"><span><span class="fu"><a href="seasrescheck.html">seasrescheck</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">residuals</span><span class="op">)</span> <span class="co"># check the residuals</span></span></span>
 <span class="r-plt img"><img src="cosinor-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co">## stillbirth data</span></span></span>
@@ -195,18 +197,20 @@ Health Data</em>. Springer. <a href="https://doi.org/10.1007/978-3-642-10748-1" 
 <span class="r-in"><span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">binomial</a></span><span class="op">(</span>link <span class="op">=</span> <span class="st">'cloglog'</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Cosinor test:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Number of observations = 60110 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Amplitude = 0 (probability scale) </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Phase: Month = January , day = 27 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Low point: Month = July , day = 29 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Significant seasonality based on adjusted significance level of 0.025  =  TRUE </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Cosinor test ────────────────────────────────────────────────────────────────</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Number of observations: 60110</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Amplitude: 0 (probability scale)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Phase: Month = January , day = 27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Low point: Month = July , day = 29</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Significant seasonality based on adjusted significance level of 0.025: TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Regression coefficients:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                Estimate Std..Error    z.value   Pr...z..</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) -5.14427565 0.05368620 -95.821187 0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cosw         0.17266841 0.07618792   2.266349 0.02343003</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> sinw         0.08533429 0.07512806   1.135851 0.25601888</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Regression coefficients ─────────────────────────────────────────────────────</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              Estimate Std. Error  z value Pr(&gt;|z|)    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) -5.144276   0.053686 -95.8212  &lt; 2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cosw         0.172668   0.076188   2.2663  0.02343 *  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> sinw         0.085334   0.075128   1.1359  0.25602    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>`plot.Cosinor()` was deprecated in season 0.3.17.</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> Use `autoplot()` for a ggplot object you can extend:</span>
@@ -221,18 +225,20 @@ Health Data</em>. Springer. <a href="https://doi.org/10.1007/978-3-642-10748-1" 
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Cosinor test:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Number of observations = 2021 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Amplitude = 3.19  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Phase: Hour = 7.7 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Low point: Hour = 19.7 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Significant circadian pattern based on adjusted significance level of 0.025  =  TRUE </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Cosinor test ────────────────────────────────────────────────────────────────</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Number of observations: 2021</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Amplitude: 3.19</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Phase: Hour = 7.7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Low point: Hour = 19.7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Significant circadian pattern based on adjusted significance level of 0.025: TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Regression coefficients:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>              Estimate Std..Error   t.value      Pr...t..</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 19.880382 0.07194127 276.34183  0.000000e+00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cosw        -1.345546 0.10179658 -13.21799  2.574413e-38</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> sinw         2.887552 0.10168383  28.39736 1.586551e-149</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ── Regression coefficients ─────────────────────────────────────────────────────</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              Estimate Std. Error t value  Pr(&gt;|t|)    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 19.880382   0.071941 276.342 &lt; 2.2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cosw        -1.345546   0.101797 -13.218 &lt; 2.2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> sinw         2.887552   0.101684  28.397 &lt; 2.2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</span>
 <span class="r-in"><span><span class="co"># to get the p-values for the sine and cosine estimates</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">glm</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

@@ -50,6 +50,7 @@ mmean <- monthmean(
 )
 #> Total number of days: 5114
 mmean
+#> ── Monthly means ───────────────────────────────────────────────────────────────
 #>      Month  Mean
 #>    January 402.6
 #>   February 366.1

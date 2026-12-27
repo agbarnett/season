@@ -112,9 +112,9 @@ model <- monthglm(
   offsetmonth = TRUE
   )
 summary(model)
-#> Number of observations = 168 
-#> Rate ratios
-#>  
+#> Number of observations: 168
+#> 
+#> ── Rate ratios by month ────────────────────────────────────────────────────────
 #>                mean     lower     upper     zvalue        pvalue
 #> monthsFeb 0.9001334 0.8835557 0.9170223 -11.093389  1.350710e-28
 #> monthsMar 0.8248895 0.8097153 0.8403480 -20.321628  8.278563e-92

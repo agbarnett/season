@@ -211,28 +211,31 @@ is evidence that deaths vary by day of the week.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/casecross.html">casecross</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/formula.html" class="external-link">as.formula</a></span><span class="op">(</span><span class="va">formula</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">CVDdaily</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Time-stratified case-crossover with a stratum length of 28 days</span></span>
-<span><span class="co">#&gt; Total number of cases 229759 </span></span>
-<span><span class="co">#&gt; Number of case days with available control days 5098 </span></span>
-<span><span class="co">#&gt; Average number of control days per case day 23.2 </span></span>
+<span><span class="co">#&gt; ── Time-stratified case-crossover ──────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Stratum length: 28 days</span></span>
+<span><span class="co">#&gt; Total number of cases: 229759</span></span>
+<span><span class="co">#&gt; Number of case days with available control days: 5098</span></span>
+<span><span class="co">#&gt; Average number of control days per case day: 23.2</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Parameter Estimates:</span></span>
-<span><span class="co">#&gt;               coef exp(coef)    se(coef)          z     Pr(&gt;|z|)</span></span>
-<span><span class="co">#&gt; v1.l1 -0.020874306 0.9793421 0.011889922 -1.7556303 7.915156e-02</span></span>
-<span><span class="co">#&gt; v1.l2 -0.066362396 0.9357917 0.008656561 -7.6661383 1.772520e-14</span></span>
-<span><span class="co">#&gt; v1.l3  0.002178049 1.0021804 0.008944090  0.2435182 8.076040e-01</span></span>
-<span><span class="co">#&gt; v2.l1 -0.191012092 0.8261226 0.038352025 -4.9804957 6.342163e-07</span></span>
-<span><span class="co">#&gt; v2.l2  0.014749261 1.0148586 0.029740115  0.4959383 6.199380e-01</span></span>
-<span><span class="co">#&gt; v2.l3 -0.014302130 0.9857997 0.029749686 -0.4807490 6.306949e-01</span></span>
-<span><span class="co">#&gt; v3.l1 -0.150126292 0.8605993 0.023333994 -6.4338019 1.244511e-10</span></span>
-<span><span class="co">#&gt; v3.l2  0.117420420 1.1245921 0.017741751  6.6183107 3.633268e-11</span></span>
-<span><span class="co">#&gt; v3.l3 -0.058042887 0.9436095 0.018876807 -3.0748254 2.106258e-03</span></span>
-<span><span class="co">#&gt; Mon    0.036431253 1.0371030 0.007820245  4.6585818 3.183953e-06</span></span>
-<span><span class="co">#&gt; Tue    0.018269159 1.0184371 0.007841133  2.3299131 1.981074e-02</span></span>
-<span><span class="co">#&gt; Wed   -0.011365776 0.9886986 0.007868064 -1.4445454 1.485856e-01</span></span>
-<span><span class="co">#&gt; Thu   -0.008998068 0.9910423 0.007856868 -1.1452488 2.521061e-01</span></span>
-<span><span class="co">#&gt; Fri    0.009599729 1.0096460 0.007855806  1.2219916 2.217108e-01</span></span>
-<span><span class="co">#&gt; Sat    0.014931771 1.0150438 0.007861585  1.8993336 5.752063e-02</span></span></code></pre></div>
+<span><span class="co">#&gt; ── Parameter estimates ─────────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt;             coef  exp(coef)   se(coef)       z  Pr(&gt;|z|)    </span></span>
+<span><span class="co">#&gt; v1.l1 -0.0208743  0.9793421  0.0118899 -1.7556  0.079152 .  </span></span>
+<span><span class="co">#&gt; v1.l2 -0.0663624  0.9357917  0.0086566 -7.6661 1.773e-14 ***</span></span>
+<span><span class="co">#&gt; v1.l3  0.0021780  1.0021804  0.0089441  0.2435  0.807604    </span></span>
+<span><span class="co">#&gt; v2.l1 -0.1910121  0.8261226  0.0383520 -4.9805 6.342e-07 ***</span></span>
+<span><span class="co">#&gt; v2.l2  0.0147493  1.0148586  0.0297401  0.4959  0.619938    </span></span>
+<span><span class="co">#&gt; v2.l3 -0.0143021  0.9857997  0.0297497 -0.4807  0.630695    </span></span>
+<span><span class="co">#&gt; v3.l1 -0.1501263  0.8605993  0.0233340 -6.4338 1.245e-10 ***</span></span>
+<span><span class="co">#&gt; v3.l2  0.1174204  1.1245921  0.0177418  6.6183 3.633e-11 ***</span></span>
+<span><span class="co">#&gt; v3.l3 -0.0580429  0.9436095  0.0188768 -3.0748  0.002106 ** </span></span>
+<span><span class="co">#&gt; Mon    0.0364313  1.0371030  0.0078202  4.6586 3.184e-06 ***</span></span>
+<span><span class="co">#&gt; Tue    0.0182692  1.0184371  0.0078411  2.3299  0.019811 *  </span></span>
+<span><span class="co">#&gt; Wed   -0.0113658  0.9886986  0.0078681 -1.4445  0.148586    </span></span>
+<span><span class="co">#&gt; Thu   -0.0089981  0.9910423  0.0078569 -1.1452  0.252106    </span></span>
+<span><span class="co">#&gt; Fri    0.0095997  1.0096460  0.0078558  1.2220  0.221711    </span></span>
+<span><span class="co">#&gt; Sat    0.0149318  1.0150438  0.0078616  1.8993  0.057521 .  </span></span>
+<span><span class="co">#&gt; ---</span></span>
+<span><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span></code></pre></div>
 <p>This is a large study with just under 230,000 deaths and over 5,000
 case days. The coefficients are the log odds ratios. Here and elsewhere
 in this vignette, the estimates are quoted to many decimal places, but
@@ -415,21 +418,23 @@ Monte Carlo samples to estimate the model parameters.</p>
 <span>  tau <span class="op">=</span> <span class="va">tau</span>,</span>
 <span>  div <span class="op">=</span> <span class="fl">1000</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Iteration number 1000 of 2000 Iteration number 2000 of 2000 </span></span>
+<span><span class="co">#&gt; Sampling <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span>  50% | ETA:  6s</span></span>
+<span><span class="co">#&gt; Sampling <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span> 100% | ETA:  0s</span></span>
 <span><span class="va">summary_ns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">ns.season</span><span class="op">)</span></span>
 <span><span class="va">summary_ns</span></span>
-<span><span class="co">#&gt; Statistics for non-stationary cosinor based on MCMC chains</span></span>
-<span><span class="co">#&gt; Number of MCMC samples = 1501</span></span>
+<span><span class="co">#&gt; ── Non-stationary cosinor ──────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Number of MCMC samples: 1500</span></span>
+<span><span class="co">#&gt; Mean and 95% confidence interval from the MCMC chains</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Standard deviations</span></span>
-<span><span class="co">#&gt; Residual, mean=113.583, 95% CI [99.946, 128.559]</span></span>
-<span><span class="co">#&gt; Cycle=12</span></span>
-<span><span class="co">#&gt; Season, mean=0.13907, 95% CI [0.0580566, 0.303736]</span></span>
+<span><span class="co">#&gt; ── Standard deviations ─────────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt;                       mean   lower  upper</span></span>
+<span><span class="co">#&gt; Residual             113.6   99.95  128.6</span></span>
+<span><span class="co">#&gt; Season (cycle = 12) 0.1391 0.05806 0.3037</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Phase and amplitude</span></span>
-<span><span class="co">#&gt; Cycle=12</span></span>
-<span><span class="co">#&gt; Amplitude, mean=207.087, 95% CI [183.597, 232.538]</span></span>
-<span><span class="co">#&gt; Phase (radians), mean=0.17201, 95% CI [0.0568311, 0.293084]</span></span>
+<span><span class="co">#&gt; ── Amplitude and phase ─────────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt;                                mean   lower  upper</span></span>
+<span><span class="co">#&gt; Amplitude (cycle = 12)        207.1   183.6  232.5</span></span>
+<span><span class="co">#&gt; Phase in radians (cycle = 12) 0.172 0.05683 0.2931</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">ns.season</span><span class="op">)</span></span></code></pre></div>
 <p><img src="season-vignette_files/figure-html/ncosinor-1.png" class="r-plt" alt="" width="672"></p>
 <p>The estimated mean amplitude is 207, so on average there are 207
@@ -480,20 +485,16 @@ months.</p>
 <span>  n.boot <span class="op">=</span> <span class="fl">500</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">ntest.residuals</span></span>
-<span><span class="co">#&gt; Largest and smallest co-ordinates of the third-order moment outside the test limits</span></span>
-<span><span class="co">#&gt; Largest positive difference at lags:</span></span>
-<span><span class="co">#&gt; 1 1 </span></span>
-<span><span class="co">#&gt; Size of largest largest difference:</span></span>
-<span><span class="co">#&gt; 124454.8 </span></span>
-<span><span class="co">#&gt; Largest negative difference at lags:</span></span>
-<span><span class="co">#&gt; 1 2 </span></span>
-<span><span class="co">#&gt; Size of largest negative difference:</span></span>
-<span><span class="co">#&gt; -39073.51 </span></span>
+<span><span class="co">#&gt; ── Third-order moment outside the test limits ──────────────────────────────────</span></span>
+<span><span class="co">#&gt; Largest positive difference: 124454.8</span></span>
+<span><span class="co">#&gt;   at lags: (1, 1)</span></span>
+<span><span class="co">#&gt; Largest negative difference: -39073.51</span></span>
+<span><span class="co">#&gt;   at lags: (1, 2)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bootstrap test of non-linearity using the third-order moment</span></span>
-<span><span class="co">#&gt; Statistics for areas outside test limits:</span></span>
-<span><span class="co">#&gt; observed     obs/SD     median-null    95%-null    p-value</span></span>
-<span><span class="co">#&gt; 202703.2 0.6844352 150754.9 683743.1 0.382</span></span></code></pre></div>
+<span><span class="co">#&gt; ── Bootstrap test of non-linearity ─────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Total area outside the test limits:</span></span>
+<span><span class="co">#&gt;  observed    obs/SD median-null 95%-null p-value</span></span>
+<span><span class="co">#&gt;  202703.2 0.6844352    150754.9 683743.1   0.382</span></span></code></pre></div>
 <p>There is no evidence of remaining non-linearity in the residuals.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span></span>

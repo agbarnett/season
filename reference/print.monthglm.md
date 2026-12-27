@@ -24,7 +24,7 @@ print(x, ...)
 ## Value
 
 basic summary using the `glm` method for
-[`print()`](https://rdrr.io/r/base/print.html)..
+[`print()`](https://rdrr.io/r/base/print.html).
 
 ## Examples
 
@@ -38,8 +38,10 @@ mmodel <- monthglm(
   offsetmonth = TRUE
   )
 mmodel
+#> ── Monthly model ───────────────────────────────────────────────────────────────
 #> 
-#> Call:  stats::glm(formula = form, family = family, data = data, offset = model_offset)
+#> Call:  monthglm(formula = cvd ~ 1, data = CVD, family = poisson(), offsetmonth = TRUE, 
+#>     offsetpop = expression(pop/1e+05), refmonth = 1, monthvar = "month")
 #> 
 #> Coefficients:
 #> (Intercept)    monthsFeb    monthsMar    monthsApr    monthsMay    monthsJun  

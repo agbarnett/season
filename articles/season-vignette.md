@@ -155,28 +155,31 @@ formula <- paste(
 )
 model <- casecross(stats::as.formula(formula), data = CVDdaily)
 summary(model)
-#> Time-stratified case-crossover with a stratum length of 28 days
-#> Total number of cases 229759 
-#> Number of case days with available control days 5098 
-#> Average number of control days per case day 23.2 
+#> ── Time-stratified case-crossover ──────────────────────────────────────────────
+#> Stratum length: 28 days
+#> Total number of cases: 229759
+#> Number of case days with available control days: 5098
+#> Average number of control days per case day: 23.2
 #> 
-#> Parameter Estimates:
-#>               coef exp(coef)    se(coef)          z     Pr(>|z|)
-#> v1.l1 -0.020874306 0.9793421 0.011889922 -1.7556303 7.915156e-02
-#> v1.l2 -0.066362396 0.9357917 0.008656561 -7.6661383 1.772520e-14
-#> v1.l3  0.002178049 1.0021804 0.008944090  0.2435182 8.076040e-01
-#> v2.l1 -0.191012092 0.8261226 0.038352025 -4.9804957 6.342163e-07
-#> v2.l2  0.014749261 1.0148586 0.029740115  0.4959383 6.199380e-01
-#> v2.l3 -0.014302130 0.9857997 0.029749686 -0.4807490 6.306949e-01
-#> v3.l1 -0.150126292 0.8605993 0.023333994 -6.4338019 1.244511e-10
-#> v3.l2  0.117420420 1.1245921 0.017741751  6.6183107 3.633268e-11
-#> v3.l3 -0.058042887 0.9436095 0.018876807 -3.0748254 2.106258e-03
-#> Mon    0.036431253 1.0371030 0.007820245  4.6585818 3.183953e-06
-#> Tue    0.018269159 1.0184371 0.007841133  2.3299131 1.981074e-02
-#> Wed   -0.011365776 0.9886986 0.007868064 -1.4445454 1.485856e-01
-#> Thu   -0.008998068 0.9910423 0.007856868 -1.1452488 2.521061e-01
-#> Fri    0.009599729 1.0096460 0.007855806  1.2219916 2.217108e-01
-#> Sat    0.014931771 1.0150438 0.007861585  1.8993336 5.752063e-02
+#> ── Parameter estimates ─────────────────────────────────────────────────────────
+#>             coef  exp(coef)   se(coef)       z  Pr(>|z|)    
+#> v1.l1 -0.0208743  0.9793421  0.0118899 -1.7556  0.079152 .  
+#> v1.l2 -0.0663624  0.9357917  0.0086566 -7.6661 1.773e-14 ***
+#> v1.l3  0.0021780  1.0021804  0.0089441  0.2435  0.807604    
+#> v2.l1 -0.1910121  0.8261226  0.0383520 -4.9805 6.342e-07 ***
+#> v2.l2  0.0147493  1.0148586  0.0297401  0.4959  0.619938    
+#> v2.l3 -0.0143021  0.9857997  0.0297497 -0.4807  0.630695    
+#> v3.l1 -0.1501263  0.8605993  0.0233340 -6.4338 1.245e-10 ***
+#> v3.l2  0.1174204  1.1245921  0.0177418  6.6183 3.633e-11 ***
+#> v3.l3 -0.0580429  0.9436095  0.0188768 -3.0748  0.002106 ** 
+#> Mon    0.0364313  1.0371030  0.0078202  4.6586 3.184e-06 ***
+#> Tue    0.0182692  1.0184371  0.0078411  2.3299  0.019811 *  
+#> Wed   -0.0113658  0.9886986  0.0078681 -1.4445  0.148586    
+#> Thu   -0.0089981  0.9910423  0.0078569 -1.1452  0.252106    
+#> Fri    0.0095997  1.0096460  0.0078558  1.2220  0.221711    
+#> Sat    0.0149318  1.0150438  0.0078616  1.8993  0.057521 .  
+#> ---
+#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 ```
 
 This is a large study with just under 230,000 deaths and over 5,000 case
@@ -374,21 +377,23 @@ ns.season <- nscosinor(
   tau = tau,
   div = 1000
 )
-#> Iteration number 1000 of 2000 Iteration number 2000 of 2000 
+#> Sampling ■■■■■■■■■■■■■■■■                  50% | ETA:  6s
+#> Sampling ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 summary_ns <- summary(ns.season)
 summary_ns
-#> Statistics for non-stationary cosinor based on MCMC chains
-#> Number of MCMC samples = 1501
+#> ── Non-stationary cosinor ──────────────────────────────────────────────────────
+#> Number of MCMC samples: 1500
+#> Mean and 95% confidence interval from the MCMC chains
 #> 
-#> Standard deviations
-#> Residual, mean=113.583, 95% CI [99.946, 128.559]
-#> Cycle=12
-#> Season, mean=0.13907, 95% CI [0.0580566, 0.303736]
+#> ── Standard deviations ─────────────────────────────────────────────────────────
+#>                       mean   lower  upper
+#> Residual             113.6   99.95  128.6
+#> Season (cycle = 12) 0.1391 0.05806 0.3037
 #> 
-#> Phase and amplitude
-#> Cycle=12
-#> Amplitude, mean=207.087, 95% CI [183.597, 232.538]
-#> Phase (radians), mean=0.17201, 95% CI [0.0568311, 0.293084]
+#> ── Amplitude and phase ─────────────────────────────────────────────────────────
+#>                                mean   lower  upper
+#> Amplitude (cycle = 12)        207.1   183.6  232.5
+#> Phase in radians (cycle = 12) 0.172 0.05683 0.2931
 plot(ns.season)
 ```
 
@@ -444,20 +449,16 @@ ntest.residuals <- nonlintest(
   n.boot = 500
 )
 ntest.residuals
-#> Largest and smallest co-ordinates of the third-order moment outside the test limits
-#> Largest positive difference at lags:
-#> 1 1 
-#> Size of largest largest difference:
-#> 124454.8 
-#> Largest negative difference at lags:
-#> 1 2 
-#> Size of largest negative difference:
-#> -39073.51 
+#> ── Third-order moment outside the test limits ──────────────────────────────────
+#> Largest positive difference: 124454.8
+#>   at lags: (1, 1)
+#> Largest negative difference: -39073.51
+#>   at lags: (1, 2)
 #> 
-#> Bootstrap test of non-linearity using the third-order moment
-#> Statistics for areas outside test limits:
-#> observed     obs/SD     median-null    95%-null    p-value
-#> 202703.2 0.6844352 150754.9 683743.1 0.382
+#> ── Bootstrap test of non-linearity ─────────────────────────────────────────────
+#> Total area outside the test limits:
+#>  observed    obs/SD median-null 95%-null p-value
+#>  202703.2 0.6844352    150754.9 683743.1   0.382
 ```
 
 There is no evidence of remaining non-linearity in the residuals.

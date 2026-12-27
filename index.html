@@ -124,21 +124,24 @@
 <span>  data <span class="op">=</span> <span class="va">CVDdaily</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">casecross_cvd</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Time-stratified case-crossover with a stratum length of 28 days</span></span>
-<span><span class="co">#&gt; Total number of cases 17502 </span></span>
-<span><span class="co">#&gt; Number of case days with available control days 364 </span></span>
-<span><span class="co">#&gt; Average number of control days per case day 23.2 </span></span>
+<span><span class="co">#&gt; ── Time-stratified case-crossover ──────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Stratum length: 28 days</span></span>
+<span><span class="co">#&gt; Total number of cases: 17502</span></span>
+<span><span class="co">#&gt; Number of case days with available control days: 364</span></span>
+<span><span class="co">#&gt; Average number of control days per case day: 23.2</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Parameter Estimates:</span></span>
-<span><span class="co">#&gt;                coef exp(coef)    se(coef)           z   Pr(&gt;|z|)</span></span>
-<span><span class="co">#&gt; o3mean -0.002882613 0.9971215 0.001128975 -2.55330077 0.01067073</span></span>
-<span><span class="co">#&gt; tmpd    0.001461400 1.0014625 0.001981047  0.73769030 0.46070267</span></span>
-<span><span class="co">#&gt; Mon     0.042733425 1.0436596 0.028942815  1.47647783 0.13981566</span></span>
-<span><span class="co">#&gt; Tue     0.057910712 1.0596204 0.028772745  2.01269332 0.04414690</span></span>
-<span><span class="co">#&gt; Wed    -0.010008025 0.9900419 0.029171937 -0.34307029 0.73154558</span></span>
-<span><span class="co">#&gt; Thu    -0.016790296 0.9833499 0.029455877 -0.57001513 0.56866744</span></span>
-<span><span class="co">#&gt; Fri     0.027247952 1.0276226 0.029173235  0.93400517 0.35030123</span></span>
-<span><span class="co">#&gt; Sat     0.001855841 1.0018576 0.028900116  0.06421568 0.94879849</span></span>
+<span><span class="co">#&gt; ── Parameter estimates ─────────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt;              coef  exp(coef)   se(coef)       z Pr(&gt;|z|)  </span></span>
+<span><span class="co">#&gt; o3mean -0.0028826  0.9971215  0.0011290 -2.5533  0.01067 *</span></span>
+<span><span class="co">#&gt; tmpd    0.0014614  1.0014625  0.0019810  0.7377  0.46070  </span></span>
+<span><span class="co">#&gt; Mon     0.0427334  1.0436596  0.0289428  1.4765  0.13982  </span></span>
+<span><span class="co">#&gt; Tue     0.0579107  1.0596204  0.0287727  2.0127  0.04415 *</span></span>
+<span><span class="co">#&gt; Wed    -0.0100080  0.9900419  0.0291719 -0.3431  0.73155  </span></span>
+<span><span class="co">#&gt; Thu    -0.0167903  0.9833499  0.0294559 -0.5700  0.56867  </span></span>
+<span><span class="co">#&gt; Fri     0.0272480  1.0276226  0.0291732  0.9340  0.35030  </span></span>
+<span><span class="co">#&gt; Sat     0.0018558  1.0018576  0.0289001  0.0642  0.94880  </span></span>
+<span><span class="co">#&gt; ---</span></span>
+<span><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
 <span></span>
 <span><span class="co"># broom tidiers</span></span>
 <span><span class="co"># tidy - one row per term, similar to `summary()`</span></span>
@@ -164,20 +167,20 @@
 <span>  burnin <span class="op">=</span> <span class="fl">50</span>,</span>
 <span>  tau <span class="op">=</span> <span class="va">tau</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Iteration number 50 of 200 Iteration number 100 of 200 Iteration number 150 of 200 Iteration number 200 of 200 </span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res12</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Statistics for non-stationary cosinor based on MCMC chains</span></span>
-<span><span class="co">#&gt; Number of MCMC samples = 151</span></span>
+<span><span class="co">#&gt; ── Non-stationary cosinor ──────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Number of MCMC samples: 150</span></span>
+<span><span class="co">#&gt; Mean and 95% confidence interval from the MCMC chains</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Standard deviations</span></span>
-<span><span class="co">#&gt; Residual, mean=111.54, 95% CI [97.5208, 125.563]</span></span>
-<span><span class="co">#&gt; Cycle=12</span></span>
-<span><span class="co">#&gt; Season, mean=0.21562, 95% CI [0.108052, 0.353149]</span></span>
+<span><span class="co">#&gt; ── Standard deviations ─────────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt;                       mean  lower  upper</span></span>
+<span><span class="co">#&gt; Residual               113    102  125.2</span></span>
+<span><span class="co">#&gt; Season (cycle = 12) 0.1725 0.1009 0.2714</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Phase and amplitude</span></span>
-<span><span class="co">#&gt; Cycle=12</span></span>
-<span><span class="co">#&gt; Amplitude, mean=209.342, 95% CI [180.885, 235.617]</span></span>
-<span><span class="co">#&gt; Phase (radians), mean=0.690472, 95% CI [0.549247, 0.800608]</span></span>
+<span><span class="co">#&gt; ── Amplitude and phase ─────────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt;                                 mean   lower  upper</span></span>
+<span><span class="co">#&gt; Amplitude (cycle = 12)         208.4   183.7    229</span></span>
+<span><span class="co">#&gt; Phase in radians (cycle = 12) 0.1627 0.03537 0.2999</span></span>
 <span></span>
 <span><span class="co"># broom tidiers</span></span>
 <span><span class="co">#tidy(res12)</span></span>
@@ -191,17 +194,15 @@
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">test_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/nonlintest.html">nonlintest</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">CVD</span><span class="op">$</span><span class="va">cvd</span>, n.lag <span class="op">=</span> <span class="fl">4</span>, n.boot <span class="op">=</span> <span class="fl">1000</span><span class="op">)</span></span>
 <span><span class="va">test_res</span></span>
-<span><span class="co">#&gt; Largest and smallest co-ordinates of the third-order moment outside the test limits</span></span>
+<span><span class="co">#&gt; ── Third-order moment outside the test limits ──────────────────────────────────</span></span>
 <span><span class="co">#&gt; Largest difference is zero</span></span>
-<span><span class="co">#&gt; Largest negative difference at lags:</span></span>
-<span><span class="co">#&gt; 2 2 </span></span>
-<span><span class="co">#&gt; Size of largest negative difference:</span></span>
-<span><span class="co">#&gt; -388483.2 </span></span>
+<span><span class="co">#&gt; Largest negative difference: -361051.9</span></span>
+<span><span class="co">#&gt;   at lags: (2, 2)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bootstrap test of non-linearity using the third-order moment</span></span>
-<span><span class="co">#&gt; Statistics for areas outside test limits:</span></span>
-<span><span class="co">#&gt; observed     obs/SD     median-null    95%-null    p-value</span></span>
-<span><span class="co">#&gt; 708114.2 1.556849 0 1061735 0.106</span></span>
+<span><span class="co">#&gt; ── Bootstrap test of non-linearity ─────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Total area outside the test limits:</span></span>
+<span><span class="co">#&gt;  observed   obs/SD median-null 95%-null p-value</span></span>
+<span><span class="co">#&gt;  719352.2 1.526379           0  1151248   0.101</span></span>
 <span><span class="co">#autoplot(test_res)</span></span></code></pre></div>
 </div>
 <div class="section level2">

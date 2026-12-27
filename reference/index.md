@@ -145,8 +145,9 @@
   [`print(`*`<summary.Cosinor>`*`)`](summary.Cosinor.md) : Print and
   summary methods for a Cosinor
 
-- [`summary(`*`<casecross>`*`)`](summary.casecross.md) : Summary of the
-  Results of a Case-crossover Model
+- [`summary(`*`<casecross>`*`)`](summary.casecross.md)
+  [`print(`*`<summary.casecross>`*`)`](summary.casecross.md) : Summary
+  of the Results of a Case-crossover Model
 
 - [`summary(`*`<monthglm>`*`)`](summary.monthglm.md) : Summary for a
   Monthglm
