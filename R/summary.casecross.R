@@ -7,10 +7,7 @@
 #'
 #' @param object a [casecross()] object produced by [casecross()].
 #' @inheritParams print.nsCosinor
-#' @returns The number of control days, the average number of control days per
-#'   case days, and the parameter estimates.
 #' @param x a `summary.casecross` object produced by [summary.casecross()].
-#' @param \dots further arguments passed to or from other methods.
 #' @returns `summary.casecross()` returns a list with the following elements:
 #'   * `stratalength`: length of the strata in days.
 #'   * `stratamonth`: strata are calendar months (TRUE/FALSE).
