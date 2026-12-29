@@ -58,9 +58,7 @@ monthmean <- function(
   } # population adjustment
 
   day_wt_vec <- day_weights(data, adjmonth)
-
-  # lookup expansion of wt by each month
-  adjusted <- data[[resp]] * day_wt_vec[data$month] / adjp
+  adjusted <- data[[resp]] * day_wt_vec / adjp
 
   result <- list(
     mean = stats::aggregate(adjusted, by = list(data$month), FUN = mean)[, 2]
