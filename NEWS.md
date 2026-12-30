@@ -3,6 +3,7 @@
 ## Bug fix
 
 * Fixed `nscosinor()` estimates which were one time-lag out. 
+* `monthmean()` adjusts each month by its length in the year of the observation. It used the month lengths of the first year for all years, so the adjusted mean of February was wrong for data with leap years.
 
 ## New features
 

@@ -32,8 +32,8 @@ three visits are not available for all subjects.
 
 ggplot2::ggplot(data = exercise, ggplot2::aes(x = factor(month), y = walking)) +
   ggplot2::geom_boxplot()+
-  xlab('Month')+
-  ylab('Walking time per week (mins)')
+  ggplot2::xlab('Month')+
+  ggplot2::ylab('Walking time per week (mins)')
 
 }
 \references{

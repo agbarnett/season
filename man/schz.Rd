@@ -33,7 +33,7 @@ January 1960 are missing.
 ggplot2::ggplot(schz, ggplot2::aes(x = yrmon, y = SczBroad))+
   ggplot2::geom_line(linewidth=0.1)+
   ggplot2::geom_point(pch=1)+
-  xlab('Date')+
-  ylab('Number of schizophrenia births')#'
+  ggplot2::xlab('Date')+
+  ggplot2::ylab('Number of schizophrenia births')#'
 }
 \keyword{datasets}

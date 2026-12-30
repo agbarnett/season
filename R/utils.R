@@ -213,20 +213,23 @@ relevel_months_by_ref <- function(monthvar, refmonth) {
   months
 }
 
+# Weight for each row of the data that scales the count to a common month length
 day_weights <- function(data, adjmonth) {
-  # get the number of days in each month
+  # get the number of days in each month of each year
   days <- flagleap(data)
-
-  day_wt_vec <- switch(
-    adjmonth,
-    none = rep(1, 12),
-    thirty = 30 / days$n_days_month[1:12],
-    average = (365.25 / 12) / days$n_days_month[1:12]
+  index <- match(
+    paste(data$year, data$month),
+    paste(days$year, days$month)
   )
+  n_days <- days$n_days_month[index]
 
-  day_wt_vec
+  switch(
+    adjmonth,
+    none = rep(1, nrow(data)),
+    thirty = 30 / n_days,
+    average = (365.25 / 12) / n_days
+  )
 }
-
 
 aaft_third <- function(x_diff, n.boot, n.lag, reglags) {
   # Get n.boot*3 surrogates using the AAFT method
