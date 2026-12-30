@@ -41,6 +41,8 @@
 <div class="section level3">
 <h3 id="bug-fix-1-1-0">Bug fix<a class="anchor" aria-label="anchor" href="#bug-fix-1-1-0"></a></h3>
 <ul><li>Fixed <code><a href="../reference/nscosinor.html">nscosinor()</a></code> estimates which were one time-lag out.</li>
+<li>
+<code><a href="../reference/monthmean.html">monthmean()</a></code> adjusts each month by its length in the year of the observation. It used the month lengths of the first year for all years, so the adjusted mean of February was wrong for data with leap years.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-1-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-1-0"></a></h3>

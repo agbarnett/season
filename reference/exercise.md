@@ -45,7 +45,9 @@ pages 142–9
 
 ggplot2::ggplot(data = exercise, ggplot2::aes(x = factor(month), y = walking)) +
   ggplot2::geom_boxplot()+
-  xlab('Month')+
-  ylab('Walking time per week (mins)')
-#> Error in xlab("Month"): could not find function "xlab"
+  ggplot2::xlab('Month')+
+  ggplot2::ylab('Walking time per week (mins)')
+#> Warning: Removed 146 rows containing non-finite outside the scale range
+#> (`stat_boxplot()`).
+
 ```

@@ -75,7 +75,7 @@ mmean
 #> ── Monthly means ───────────────────────────────────────────────────────────────
 #>      Month  Mean
 #>    January 402.6
-#>   February 366.1
+#>   February 362.3
 #>      March 332.1
 #>      April 316.5
 #>        May 299.2
@@ -99,4 +99,6 @@ mmean <- monthmean(
   adjmonth = 'thirty'
   )
 #> Total number of days: 5114
+plot(mmean)
+
 ```

@@ -7,6 +7,10 @@
 - Fixed
   [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
   estimates which were one time-lag out.
+- [`monthmean()`](https://agbarnett.github.io/season/reference/monthmean.md)
+  adjusts each month by its length in the year of the observation. It
+  used the month lengths of the first year for all years, so the
+  adjusted mean of February was wrong for data with leap years.
 
 ### New features
 

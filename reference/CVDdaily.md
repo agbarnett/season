@@ -63,7 +63,6 @@ Cambridge MA.
 ``` r
 ggplot2::ggplot(CVDdaily, ggplot2::aes(x = date, y = cvd))+
   ggplot2::geom_point(pch=1)+
-  xlab('Date')+
-  ylab('Number of CVD deaths')
-#> Error in xlab("Date"): could not find function "xlab"
+  ggplot2::xlab('Date')+
+  ggplot2::ylab('Number of CVD deaths')
 ```

@@ -51,7 +51,7 @@ Cambridge MA.
 ggplot2::ggplot(CVD, ggplot2::aes(x = yrmon, y = cvd))+
   ggplot2::geom_line()+
   ggplot2::geom_point(pch=1)+
-  xlab('Date')+
-  ylab('Number of CVD deaths per month')
-#> Error in xlab("Date"): could not find function "xlab"
+  ggplot2::xlab('Date')+
+  ggplot2::ylab('Number of CVD deaths per month')
+
 ```
