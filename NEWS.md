@@ -1,8 +1,15 @@
-# season (development version)
+# season 1.1.0
+
+## Bug fix
+
+* Fixed `nscosinor()` estimates which were one time-lag out. 
 
 ## New features
 
 * New names in snake_case: `ci_phase()`, `create_adj()` and `plot_circular()` (#31).
+* All examples now run.
+* Broom tidiers added to all models.
+* `nscosinor()` and `nonlintest()` run faster.
 
 ## Deprecations
 

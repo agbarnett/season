@@ -48,13 +48,11 @@ NULL
 #' @keywords datasets
 #' @examples
 #'
-#' plot(
-#'   CVD$yrmon,
-#'   CVD$cvd,
-#'   type = 'o',
-#'   xlab = 'Date',
-#'   ylab = 'Number of CVD deaths per month'
-#'   )
+#' ggplot2::ggplot(CVD, ggplot2::aes(x = yrmon, y = cvd))+
+#'   ggplot2::geom_line()+
+#'   ggplot2::geom_point(pch=1)+
+#'   ggplot2::xlab('Date')+
+#'   ggplot2::ylab('Number of CVD deaths per month')
 #'
 "CVD"
 NULL
@@ -93,12 +91,10 @@ NULL
 #' @source From the NMMAPS study.
 #' @keywords datasets
 #' @examples
-#' plot(
-#'   CVDdaily$date,
-#'   CVDdaily$cvd,
-#'   type = 'p',
-#'   xlab = 'Date',
-#'   ylab = 'Number of CVD deaths')
+#' ggplot2::ggplot(CVDdaily, ggplot2::aes(x = date, y = cvd))+
+#'   ggplot2::geom_point(pch=1)+
+#'   ggplot2::xlab('Date')+
+#'   ggplot2::ylab('Number of CVD deaths')
 "CVDdaily"
 NULL
 
@@ -126,7 +122,10 @@ NULL
 #' @keywords datasets
 #' @examples
 #'
-#' boxplot(exercise$walking ~ exercise$month)
+#' ggplot2::ggplot(data = exercise, ggplot2::aes(x = factor(month), y = walking)) +
+#'   ggplot2::geom_boxplot()+
+#'   ggplot2::xlab('Month')+
+#'   ggplot2::ylab('Walking time per week (mins)')
 #'
 "exercise"
 NULL
@@ -182,14 +181,11 @@ NULL
 #' @keywords datasets
 #' @examples
 #'
-#' plot(
-#'   schz$yrmon,
-#'   schz$SczBroad,
-#'   type = 'o',
-#'   xlab = 'Date',
-#'   ylab = 'Number of schizophrenia births'
-#' )
-#'
+#' ggplot2::ggplot(schz, ggplot2::aes(x = yrmon, y = SczBroad))+
+#'   ggplot2::geom_line(linewidth=0.1)+
+#'   ggplot2::geom_point(pch=1)+
+#'   ggplot2::xlab('Date')+
+#'   ggplot2::ylab('Number of schizophrenia births')#'
 "schz"
 NULL
 

@@ -1,7 +1,7 @@
 Type: Package
 Package: season
 Title: Seasonal Analysis of Health Data
-Version: 1.0.0
+Version: 1.1.0
 Authors@R: c(
     person("Adrian", "Barnett", , "a.barnett@qut.edu.au", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "https://orcid.org/0000-0001-6339-0374")),

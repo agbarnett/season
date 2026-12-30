@@ -33,13 +33,11 @@ over in Los Angeles for the years 1987 to 2000.
 }
 \examples{
 
-plot(
-  CVD$yrmon,
-  CVD$cvd,
-  type = 'o',
-  xlab = 'Date',
-  ylab = 'Number of CVD deaths per month'
-  )
+ggplot2::ggplot(CVD, ggplot2::aes(x = yrmon, y = cvd))+
+  ggplot2::geom_line()+
+  ggplot2::geom_point(pch=1)+
+  xlab('Date')+
+  ylab('Number of CVD deaths per month')
 
 }
 \references{

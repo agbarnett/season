@@ -30,7 +30,10 @@ three visits are not available for all subjects.
 }
 \examples{
 
-boxplot(exercise$walking ~ exercise$month)
+ggplot2::ggplot(data = exercise, ggplot2::aes(x = factor(month), y = walking)) +
+  ggplot2::geom_boxplot()+
+  xlab('Month')+
+  ylab('Walking time per week (mins)')
 
 }
 \references{

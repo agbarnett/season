@@ -34,11 +34,11 @@ seasrescheck <- function(res) {
   # scatter plot
   plot(res, type = 'p', main = '', xlab = '')
   lines(c(1, length(res)), c(0, 0), lty = 2)
-  # autocovariance
+  # autocorrelation
   stats::acf(res, type = 'correlation', main = '', ylab = 'Autocorrelation')
   # cumulative periodogram
   stats::cpgram(res, main = '')
   par(mfrow = c(1, 1))
-  # box plot?
+  #
   on.exit(par(op)) # restore graphic settings
 }
