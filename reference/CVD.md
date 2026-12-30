@@ -48,12 +48,10 @@ Cambridge MA.
 
 ``` r
 
-plot(
-  CVD$yrmon,
-  CVD$cvd,
-  type = 'o',
-  xlab = 'Date',
-  ylab = 'Number of CVD deaths per month'
-  )
-
+ggplot2::ggplot(CVD, ggplot2::aes(x = yrmon, y = cvd))+
+  ggplot2::geom_line()+
+  ggplot2::geom_point(pch=1)+
+  xlab('Date')+
+  ylab('Number of CVD deaths per month')
+#> Error in xlab("Date"): could not find function "xlab"
 ```

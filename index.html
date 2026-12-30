@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">season</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -167,20 +167,22 @@
 <span>  burnin <span class="op">=</span> <span class="fl">50</span>,</span>
 <span>  tau <span class="op">=</span> <span class="va">tau</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; Sampling ■■■■■■■■■ 25% | ETA: 5sSampling ■■■■■■■■■■■■■■■■ 50% | ETA: 3sSampling</span></span>
+<span><span class="co">#&gt; ■■■■■■■■■■■■■■■■■■■■■■■ 75% | ETA: 2s</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res12</span><span class="op">)</span></span>
 <span><span class="co">#&gt; ── Non-stationary cosinor ──────────────────────────────────────────────────────</span></span>
 <span><span class="co">#&gt; Number of MCMC samples: 150</span></span>
 <span><span class="co">#&gt; Mean and 95% confidence interval from the MCMC chains</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Standard deviations ─────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt;                       mean  lower  upper</span></span>
-<span><span class="co">#&gt; Residual               113    102  125.2</span></span>
-<span><span class="co">#&gt; Season (cycle = 12) 0.1725 0.1009 0.2714</span></span>
+<span><span class="co">#&gt;                      mean   lower  upper</span></span>
+<span><span class="co">#&gt; Residual            113.2   101.5  126.6</span></span>
+<span><span class="co">#&gt; Season (cycle = 12) 0.155 0.07307 0.2069</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Amplitude and phase ─────────────────────────────────────────────────────────</span></span>
 <span><span class="co">#&gt;                                 mean   lower  upper</span></span>
-<span><span class="co">#&gt; Amplitude (cycle = 12)         208.4   183.7    229</span></span>
-<span><span class="co">#&gt; Phase in radians (cycle = 12) 0.1627 0.03537 0.2999</span></span>
+<span><span class="co">#&gt; Amplitude (cycle = 12)         205.9     179  227.2</span></span>
+<span><span class="co">#&gt; Phase in radians (cycle = 12) 0.1609 0.04792 0.2592</span></span>
 <span></span>
 <span><span class="co"># broom tidiers</span></span>
 <span><span class="co">#tidy(res12)</span></span>
@@ -196,13 +198,13 @@
 <span><span class="va">test_res</span></span>
 <span><span class="co">#&gt; ── Third-order moment outside the test limits ──────────────────────────────────</span></span>
 <span><span class="co">#&gt; Largest difference is zero</span></span>
-<span><span class="co">#&gt; Largest negative difference: -361051.9</span></span>
+<span><span class="co">#&gt; Largest negative difference: -321545.8</span></span>
 <span><span class="co">#&gt;   at lags: (2, 2)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Bootstrap test of non-linearity ─────────────────────────────────────────────</span></span>
 <span><span class="co">#&gt; Total area outside the test limits:</span></span>
 <span><span class="co">#&gt;  observed   obs/SD median-null 95%-null p-value</span></span>
-<span><span class="co">#&gt;  719352.2 1.526379           0  1151248   0.101</span></span>
+<span><span class="co">#&gt;    510084 1.024225           0  1314275   0.139</span></span>
 <span><span class="co">#autoplot(test_res)</span></span></code></pre></div>
 </div>
 <div class="section level2">

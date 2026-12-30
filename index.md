@@ -116,20 +116,22 @@ res12 <- nscosinor(
   burnin = 50,
   tau = tau
 )
+#> Sampling ■■■■■■■■■ 25% | ETA: 5sSampling ■■■■■■■■■■■■■■■■ 50% | ETA: 3sSampling
+#> ■■■■■■■■■■■■■■■■■■■■■■■ 75% | ETA: 2s
 summary(res12)
 #> ── Non-stationary cosinor ──────────────────────────────────────────────────────
 #> Number of MCMC samples: 150
 #> Mean and 95% confidence interval from the MCMC chains
 #> 
 #> ── Standard deviations ─────────────────────────────────────────────────────────
-#>                       mean  lower  upper
-#> Residual               113    102  125.2
-#> Season (cycle = 12) 0.1725 0.1009 0.2714
+#>                      mean   lower  upper
+#> Residual            113.2   101.5  126.6
+#> Season (cycle = 12) 0.155 0.07307 0.2069
 #> 
 #> ── Amplitude and phase ─────────────────────────────────────────────────────────
 #>                                 mean   lower  upper
-#> Amplitude (cycle = 12)         208.4   183.7    229
-#> Phase in radians (cycle = 12) 0.1627 0.03537 0.2999
+#> Amplitude (cycle = 12)         205.9     179  227.2
+#> Phase in radians (cycle = 12) 0.1609 0.04792 0.2592
 
 # broom tidiers
 #tidy(res12)
@@ -145,13 +147,13 @@ test_res <- nonlintest(data = CVD$cvd, n.lag = 4, n.boot = 1000)
 test_res
 #> ── Third-order moment outside the test limits ──────────────────────────────────
 #> Largest difference is zero
-#> Largest negative difference: -361051.9
+#> Largest negative difference: -321545.8
 #>   at lags: (2, 2)
 #> 
 #> ── Bootstrap test of non-linearity ─────────────────────────────────────────────
 #> Total area outside the test limits:
 #>  observed   obs/SD median-null 95%-null p-value
-#>  719352.2 1.526379           0  1151248   0.101
+#>    510084 1.024225           0  1314275   0.139
 #autoplot(test_res)
 ```
 

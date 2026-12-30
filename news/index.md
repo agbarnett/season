@@ -1,6 +1,12 @@
 # Changelog
 
-## season (development version)
+## season 1.1.0
+
+### Bug fix
+
+- Fixed
+  [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
+  estimates which were one time-lag out.
 
 ### New features
 
@@ -10,6 +16,12 @@
   and
   [`plot_circular()`](https://agbarnett.github.io/season/reference/plot_circular.md)
   ([\#31](https://github.com/agbarnett/season/issues/31)).
+- All examples now run.
+- Broom tidiers added to all models.
+- [`nscosinor()`](https://agbarnett.github.io/season/reference/nscosinor.md)
+  and
+  [`nonlintest()`](https://agbarnett.github.io/season/reference/nonlintest.md)
+  run faster.
 
 ### Deprecations
 

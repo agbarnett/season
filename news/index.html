@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">season</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,13 +37,21 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="season-development-version">season (development version)<a class="anchor" aria-label="anchor" href="#season-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.1.0" id="season-110">season 1.1.0<a class="anchor" aria-label="anchor" href="#season-110"></a></h2>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
-<ul><li>New names in snake_case: <code><a href="../reference/ci_phase.html">ci_phase()</a></code>, <code><a href="../reference/create_adj.html">create_adj()</a></code> and <code><a href="../reference/plot_circular.html">plot_circular()</a></code> (<a href="https://github.com/agbarnett/season/issues/31" class="external-link">#31</a>).</li>
+<h3 id="bug-fix-1-1-0">Bug fix<a class="anchor" aria-label="anchor" href="#bug-fix-1-1-0"></a></h3>
+<ul><li>Fixed <code><a href="../reference/nscosinor.html">nscosinor()</a></code> estimates which were one time-lag out.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="deprecations-development-version">Deprecations<a class="anchor" aria-label="anchor" href="#deprecations-development-version"></a></h3>
+<h3 id="new-features-1-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-1-0"></a></h3>
+<ul><li>New names in snake_case: <code><a href="../reference/ci_phase.html">ci_phase()</a></code>, <code><a href="../reference/create_adj.html">create_adj()</a></code> and <code><a href="../reference/plot_circular.html">plot_circular()</a></code> (<a href="https://github.com/agbarnett/season/issues/31" class="external-link">#31</a>).</li>
+<li>All examples now run.</li>
+<li>Broom tidiers added to all models.</li>
+<li>
+<code><a href="../reference/nscosinor.html">nscosinor()</a></code> and <code><a href="../reference/nonlintest.html">nonlintest()</a></code> run faster.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="deprecations-1-1-0">Deprecations<a class="anchor" aria-label="anchor" href="#deprecations-1-1-0"></a></h3>
 <ul><li>
 <code><a href="../reference/ci_phase.html">ciPhase()</a></code>, <code><a href="../reference/create_adj.html">createAdj()</a></code> and <code><a href="../reference/plot_circular.html">plotCircular()</a></code> are deprecated in favour of <code><a href="../reference/ci_phase.html">ci_phase()</a></code>, <code><a href="../reference/create_adj.html">create_adj()</a></code> and <code><a href="../reference/plot_circular.html">plot_circular()</a></code> (<a href="https://github.com/agbarnett/season/issues/31" class="external-link">#31</a>). The <code>suffix</code> argument of <code><a href="../reference/create_adj.html">createAdj()</a></code> had no effect, so <code><a href="../reference/create_adj.html">create_adj()</a></code> does not have it.</li>
 </ul></div>

@@ -43,6 +43,9 @@ pages 142–9
 
 ``` r
 
-boxplot(exercise$walking ~ exercise$month)
-
+ggplot2::ggplot(data = exercise, ggplot2::aes(x = factor(month), y = walking)) +
+  ggplot2::geom_boxplot()+
+  xlab('Month')+
+  ylab('Walking time per week (mins)')
+#> Error in xlab("Month"): could not find function "xlab"
 ```
