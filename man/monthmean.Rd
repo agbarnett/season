@@ -55,6 +55,7 @@ mmean <- monthmean(
   offsetpop = expression(pop/100000),
   adjmonth = 'thirty'
   )
+plot(mmean)
 
 }
 \references{
