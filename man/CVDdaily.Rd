@@ -39,8 +39,8 @@ over in Los Angeles for the years 1987 to 2000.
 \examples{
 ggplot2::ggplot(CVDdaily, ggplot2::aes(x = date, y = cvd))+
   ggplot2::geom_point(pch=1)+
-  xlab('Date')+
-  ylab('Number of CVD deaths')
+  ggplot2::xlab('Date')+
+  ggplot2::ylab('Number of CVD deaths')
 }
 \references{
 Samet JM, Dominici F, Zeger SL, Schwartz J, Dockery DW (2000).
